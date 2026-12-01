@@ -37,3 +37,15 @@ export interface QuizBlock {
   intro: string;
   questions: QuizQuestion[];
 }
+
+export interface DetailCard {
+  title: string;
+  paragraphs: string[];
+  /** Optional closing note, e.g. "Recomendación:" followed by text and/or bullets. */
+  note?: { label: string; text?: string; items?: string[] };
+}
+
+export interface DetailCardsBlock {
+  title: string;
+  cards: DetailCard[];
+}

@@ -37,7 +37,7 @@ export const modules: Module[] = [
     title: 'Llega a tu público',
     menuTitle: 'Llega a tu público',
     summary: 'Cómo segmentar y llegar a las personas adecuadas.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/1lyu1KKwC74',
   },
   {
     number: 4,
