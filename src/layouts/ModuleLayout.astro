@@ -1,15 +1,16 @@
 ---
 /**
- * Shell shared by every module page: hero, video, the module's own sections (slot)
- * and the previous/next navigation.
+ * Shell shared by every module page: hero, video, the module's own sections (slot),
+ * an optional closing message and the previous/next navigation.
  */
 import BaseLayout from './BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import VideoSection from '@/components/module/VideoSection.astro';
 import ModuleNav from '@/components/module/ModuleNav.astro';
+import ModuleClosing from '@/components/module/ModuleClosing.astro';
 import { site } from '@/data/site';
 import type { Module } from '@/data/modules';
-import type { VideoCta } from '@/data/content/types';
+import type { ClosingBlock, VideoCta } from '@/data/content/types';
 
 interface Props {
   module: Module;
@@ -19,9 +20,12 @@ interface Props {
   videoTone?: 'blue' | 'yellow';
   /** Optional link shown under the video. */
   videoCta?: VideoCta;
+  /** Closing message in the blue band before the navigation. */
+  closing?: ClosingBlock;
+  closingVariant?: 'module' | 'final';
 }
 
-const { module, intro, videoTone, videoCta } = Astro.props;
+const { module, intro, videoTone, videoCta, closing, closingVariant } = Astro.props;
 const pageTitle = `Módulo ${module.number}: ${module.title}`;
 
 const learningResourceJsonLd = {
@@ -46,5 +50,6 @@ const learningResourceJsonLd = {
   <PageHero label={`Módulo ${module.number}`} title={module.title} intro={intro} />
   <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} cta={videoCta} />
   <slot />
-  <ModuleNav module={module} />
+  {closing && <ModuleClosing content={closing} variant={closingVariant} />}
+  <ModuleNav module={module} tone={closing ? 'dark' : 'blue'} />
 </BaseLayout>

@@ -1,4 +1,4 @@
-import type { DetailCardsBlock, KeyPointsBlock, RecommendationsBlock } from './types';
+import type { ClosingBlock, DetailCardsBlock, KeyPointsBlock, RecommendationsBlock } from './types';
 
 export const intro =
   'Identifica tu público objetivo y aprende a utilizar las herramientas de segmentación de Meta Ads para encontrar públicos relevantes para tu restaurante.';
@@ -90,4 +90,10 @@ export const recommendations: RecommendationsBlock = {
     'Revisa periódicamente si las personas que interactúan con tus anuncios coinciden con el público que deseas alcanzar.',
     'Recuerda que conocer a tus clientes te ayuda a invertir mejor tu presupuesto y a crear anuncios más cercanos a sus gustos y necesidades.',
   ],
+};
+
+export const closing: ClosingBlock = {
+  title: '¡Ya sabes a quién quieres llegar!',
+  text:
+    'Recuerda que conocer a tu público objetivo es el primer paso para crear campañas más relevantes para tu restaurante.',
 };

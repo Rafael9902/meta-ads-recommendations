@@ -1,4 +1,4 @@
-import type { KeyPointsBlock, RecommendationsBlock, StepsBlock, VideoCta } from './types';
+import type { ClosingBlock, KeyPointsBlock, RecommendationsBlock, StepsBlock, VideoCta } from './types';
 
 export const intro =
   'Aprende a analizar los resultados de tus campañas en Meta Ads, interpretar las métricas más importantes y evaluar el rendimiento de tus anuncios.';
@@ -67,4 +67,10 @@ export const nextCampaignTips: StepsBlock = {
     'Registra los aprendizajes.',
     'Aplica mejoras en futuras campañas y vuelve a evaluar.',
   ],
+};
+
+export const closing: ClosingBlock = {
+  title: '¡Completaste la Guía de recomendaciones Meta Ads!',
+  text:
+    'Hacer publicidad en Meta Ads es un proceso de aprendizaje, planeación, ejecución y análisis. Como restaurante MiPyme, puedes ir desarrollando tus conocimientos paso a paso, tomar decisiones más informadas y mejorar tus campañas a partir de la experiencia.',
 };

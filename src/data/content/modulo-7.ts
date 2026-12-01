@@ -1,4 +1,4 @@
-import type { RecommendationsBlock, StepsBlock } from './types';
+import type { ClosingBlock, RecommendationsBlock, StepsBlock } from './types';
 
 export const intro =
   'En este módulo conocerás los errores más comunes al utilizar Meta Ads y crear campañas publicitarias. Aprenderás a identificarlos y evitarlos para optimizar tu inversión, mejorar el rendimiento de tus anuncios y aprovechar al máximo las herramientas de la plataforma.';
@@ -28,4 +28,11 @@ export const recommendations: RecommendationsBlock = {
     'Aprende de cada campaña y registra los resultados.',
     'Recuerda que la publicidad requiere seguimiento y ajustes constantes.',
   ],
+};
+
+// Figma repeats Module 6's message here; this text comes from the first version (artifact). PENDING REVIEW.
+export const closing: ClosingBlock = {
+  title: '¡Ya sabes identificar y corregir los errores más comunes en tus campañas!',
+  text:
+    'Con esta mirada crítica, tus próximos anuncios tendrán más probabilidades de lograr lo que te propones.',
 };

@@ -4,12 +4,12 @@ import DetailCards from '@/components/module/DetailCards.astro';
 import KeyPoints from '@/components/module/KeyPoints.astro';
 import Recommendations from '@/components/module/Recommendations.astro';
 import { getModule } from '@/data/modules';
-import { intro, segmentationTypes, keyPoints, recommendations } from '@/data/content/modulo-3';
+import { intro, segmentationTypes, keyPoints, recommendations, closing } from '@/data/content/modulo-3';
 
 const module = getModule(3);
 ---
 
-<ModuleLayout module={module} intro={intro}>
+<ModuleLayout module={module} intro={intro} closing={closing}>
   <DetailCards content={segmentationTypes} />
   <KeyPoints content={keyPoints} accent="blue" tone="white" />
   <Recommendations content={recommendations} />

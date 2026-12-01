@@ -6,36 +6,50 @@ import { routes } from '@/data/site';
 
 interface Props {
   module: Module;
+  /** `blue` band (original screens) or `dark` band under a closing message (updated Figma). */
+  tone?: 'blue' | 'dark';
 }
 
-const { previous, next } = getAdjacentModules(Astro.props.module);
+const { module, tone = 'blue' } = Astro.props;
+const { previous, next } = getAdjacentModules(module);
 
 // The first module goes back to the home page instead of a previous module.
 const back = previous
   ? { label: 'Módulo anterior', href: moduleHref(previous), title: previous.title }
   : { label: 'Página Inicio', href: routes.home, title: undefined };
+
+// The last module ends the guide with a way back to the home page.
+const forward = next
+  ? { label: 'Siguiente módulo', href: moduleHref(next), title: next.title, rel: 'next' }
+  : { label: 'Volver a la página principal', href: routes.home, title: undefined, rel: undefined };
 ---
 
-<nav class="module-nav" aria-label="Navegación entre módulos">
+<nav class="module-nav" data-tone={tone} aria-label="Navegación entre módulos">
   <div class="container module-nav__inner">
     <a class="module-nav__link module-nav__link--back" href={back.href} rel={previous && 'prev'}>
       <Image class="module-nav__arrow module-nav__arrow--back" src={arrow} width={112} alt="" />
       <span>{back.label}{back.title && <span class="visually-hidden">: {back.title}</span>}</span>
     </a>
-    {
-      next && (
-        <a class="module-nav__link module-nav__link--next" href={moduleHref(next)} rel="next">
-          <span>Siguiente módulo<span class="visually-hidden">: {next.title}</span></span>
-          <Image class="module-nav__arrow" src={arrow} width={112} alt="" />
-        </a>
-      )
-    }
+    <a
+      class:list={['module-nav__link', 'module-nav__link--next', { 'module-nav__link--home': !next }]}
+      href={forward.href}
+      rel={forward.rel}
+    >
+      <span class="module-nav__label">
+        {forward.label}{forward.title && <span class="visually-hidden">: {forward.title}</span>}
+      </span>
+      <Image class="module-nav__arrow" src={arrow} width={112} alt="" />
+    </a>
   </div>
 </nav>
 
 <style>
   .module-nav {
     background: var(--color-blue);
+  }
+
+  .module-nav[data-tone='dark'] {
+    background: var(--color-dark);
   }
 
   .module-nav__inner {
@@ -91,6 +105,14 @@ const back = previous
     background: var(--color-yellow);
   }
 
+  /* "Volver a la página principal" wraps onto two lines inside the pill (Figma, Module 8). */
+  .module-nav__link--home .module-nav__label {
+    display: block;
+    max-width: 8.5em;
+    line-height: 1.1;
+    text-align: center;
+  }
+
   @media (max-width: 899px) {
     .module-nav__inner {
       flex-wrap: nowrap;
@@ -103,6 +125,10 @@ const back = previous
       padding-inline: 1rem;
       text-align: center;
       white-space: nowrap;
+    }
+
+    .module-nav__link--home {
+      white-space: normal;
     }
   }
 

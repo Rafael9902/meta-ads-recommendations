@@ -1,4 +1,4 @@
-import type { BudgetCalculatorCopy, ComparisonBlock, KeyPointsBlock, RecommendationsBlock } from './types';
+import type { BudgetCalculatorCopy, ClosingBlock, ComparisonBlock, KeyPointsBlock, RecommendationsBlock } from './types';
 
 export const intro =
   'En este módulo aprenderás a definir un presupuesto acorde con las posibilidades de tu restaurante.';
@@ -66,4 +66,10 @@ export const calculator: BudgetCalculatorCopy = {
   dailyLabel: '¿Cuánto quieres invertir al día?',
   daysLabel: '¿Durante cuántos días publicarás tus anuncios?',
   submitLabel: 'Calcular mi inversión',
+};
+
+export const closing: ClosingBlock = {
+  title: '¡Ya sabes cómo planificar tu inversión publicitaria!',
+  text:
+    'Recuerda que un presupuesto bien definido te permite administrar mejor los recursos de tu restaurante y tomar decisiones más conscientes.',
 };

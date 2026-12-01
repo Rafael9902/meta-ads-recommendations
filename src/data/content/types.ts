@@ -92,3 +92,9 @@ export interface VideoCta {
   label: string;
   href: string;
 }
+
+/** Closing message in the blue band at the end of a module. */
+export interface ClosingBlock {
+  title: string;
+  text: string;
+}

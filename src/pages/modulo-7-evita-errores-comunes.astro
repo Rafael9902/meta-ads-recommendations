@@ -3,12 +3,12 @@ import ModuleLayout from '@/layouts/ModuleLayout.astro';
 import NumberedSteps from '@/components/module/NumberedSteps.astro';
 import Recommendations from '@/components/module/Recommendations.astro';
 import { getModule } from '@/data/modules';
-import { intro, campaignNotWorking, recommendations } from '@/data/content/modulo-7';
+import { intro, campaignNotWorking, recommendations, closing } from '@/data/content/modulo-7';
 
 const module = getModule(7);
 ---
 
-<ModuleLayout module={module} intro={intro}>
+<ModuleLayout module={module} intro={intro} closing={closing}>
   <NumberedSteps content={campaignNotWorking} layout="tiles" />
   <Recommendations content={recommendations} itemTone="white" />
 </ModuleLayout>

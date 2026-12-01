@@ -13,12 +13,13 @@ import {
   rejectedAd,
   recommendations,
   reviewChecklist,
+  closing,
 } from '@/data/content/modulo-5';
 
 const module = getModule(5);
 ---
 
-<ModuleLayout module={module} intro={intro} videoCta={policiesLink}>
+<ModuleLayout module={module} intro={intro} videoCta={policiesLink} closing={closing}>
   <KeyPoints content={whyPolicies} layout="grid" accent="yellow" cardTone="white" />
   <KeyPoints content={keyPoints} accent="blue" tone="yellow" cardTone="light" />
   <NumberedSteps content={rejectedAd} />

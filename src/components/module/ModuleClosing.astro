@@ -1,0 +1,119 @@
+---
+import CheckIcon from '@/assets/icons/check-black.svg';
+import type { ClosingBlock } from '@/data/content/types';
+
+interface Props {
+  content: ClosingBlock;
+  /**
+   * `module`: one block of display text, the title as its first line (Modules 3–7).
+   * `final`: larger title over a body-font paragraph (Module 8, end of the guide).
+   */
+  variant?: 'module' | 'final';
+}
+
+const { content, variant = 'module' } = Astro.props;
+---
+
+<section class="closing" data-variant={variant} aria-labelledby="cierre-title">
+  <span class="closing__badge" aria-hidden="true">
+    <CheckIcon class="closing__check" />
+  </span>
+  <div class="container closing__inner">
+    <h2 id="cierre-title" class="closing__title">{content.title}</h2>
+    <p class="closing__text">{content.text}</p>
+  </div>
+</section>
+
+<style>
+  /* Blue band with a white check badge straddling its top edge (Figma, end of each module). */
+  .closing {
+    position: relative;
+    padding-block: calc(158 * var(--dpx)) calc(121 * var(--dpx));
+    background: var(--color-blue);
+    color: #f9f9f9;
+    text-align: center;
+  }
+
+  .closing__badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: max(4.5rem, calc(136 * var(--dpx)));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-white);
+    /* 62 of its 136px sit above the band. */
+    translate: -50% -45.6%;
+  }
+
+  .closing__check {
+    width: 30%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .closing__inner {
+    display: grid;
+    max-width: calc(1328 * var(--dpx) + 2 * var(--gutter));
+  }
+
+  .closing__title,
+  .closing__text {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--leading-tight);
+    text-wrap: pretty; /* Figma fills each line; balance would narrow the block. */
+  }
+
+  /* ---- Final variant (Module 8) ---- */
+  [data-variant='final'] {
+    padding-block: calc(89 * var(--dpx)) calc(66 * var(--dpx));
+  }
+
+  [data-variant='final'] .closing__badge {
+    translate: -50% -54.4%; /* 74 of 136px above the band. */
+  }
+
+  [data-variant='final'] .closing__inner {
+    gap: calc(65 * var(--dpx));
+  }
+
+  [data-variant='final'] .closing__title {
+    font-size: var(--fs-h2);
+  }
+
+  [data-variant='final'] .closing__text {
+    max-width: calc(1208 * var(--dpx));
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    line-height: normal;
+    color: var(--color-white);
+  }
+
+  @media (max-width: 899px) {
+    .closing,
+    .closing[data-variant='final'] {
+      padding-block: 3.5rem 2.5rem;
+    }
+
+    .closing__title,
+    .closing__text {
+      font-size: 1.375rem;
+    }
+
+    [data-variant='final'] .closing__inner {
+      gap: 1rem;
+    }
+
+    [data-variant='final'] .closing__title {
+      font-size: 1.75rem;
+    }
+
+    [data-variant='final'] .closing__text {
+      font-size: 1rem;
+    }
+  }
+</style>

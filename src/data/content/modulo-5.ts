@@ -1,10 +1,4 @@
-import type {
-  ChecklistBlock,
-  KeyPointsBlock,
-  RecommendationsBlock,
-  StepsBlock,
-  VideoCta,
-} from './types';
+import type { ChecklistBlock, ClosingBlock, KeyPointsBlock, RecommendationsBlock, StepsBlock, VideoCta } from './types';
 
 export const intro =
   'Aprende qué debes tener en cuenta al diseñar y publicar tus anuncios para evitar inconvenientes y promocionar tu restaurante de manera responsable.';
@@ -144,4 +138,10 @@ export const reviewChecklist: ChecklistBlock = {
       ],
     },
   ],
+};
+
+export const closing: ClosingBlock = {
+  title: '¡Ahora puedes crear anuncios con mayor confianza!',
+  text:
+    'Recuerda que una buena publicidad no solo debe llamar la atención, también debe comunicar de manera clara, responsable y coherente con lo que ofrece tu restaurante.',
 };

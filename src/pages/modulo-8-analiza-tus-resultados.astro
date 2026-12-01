@@ -11,12 +11,13 @@ import {
   keyPoints,
   recommendations,
   nextCampaignTips,
+  closing,
 } from '@/data/content/modulo-8';
 
 const module = getModule(8);
 ---
 
-<ModuleLayout module={module} intro={intro} videoTone="yellow" videoCta={metricsLink}>
+<ModuleLayout module={module} intro={intro} videoTone="yellow" videoCta={metricsLink} closing={closing} closingVariant="final">
   <Recommendations content={effectiveCampaign} tone="white" layout="cards" />
   <KeyPoints content={keyPoints} accent="yellow" cardTone="white" />
   <Recommendations content={recommendations} tone="blue" itemTone="white" />

@@ -11,12 +11,13 @@ import {
   keyPoints,
   recommendations,
   calculator,
+  closing,
 } from '@/data/content/modulo-4';
 
 const module = getModule(4);
 ---
 
-<ModuleLayout module={module} intro={intro} videoTone="yellow">
+<ModuleLayout module={module} intro={intro} videoTone="yellow" closing={closing}>
   <ComparisonTable content={budgetTypes} />
   <KeyPoints content={keyPoints} accent="blue" />
   <Recommendations content={recommendations} tone="blue" />

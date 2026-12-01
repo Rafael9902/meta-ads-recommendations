@@ -1,6 +1,6 @@
 import dishPhoto from '@/assets/images/modulo-6/opcion-a-plato.jpg';
 import burgerPhoto from '@/assets/images/modulo-6/opcion-b-hamburguesa.jpg';
-import type { KeyPointsBlock, QuizBlock, RecommendationsBlock } from './types';
+import type { ClosingBlock, KeyPointsBlock, QuizBlock, RecommendationsBlock } from './types';
 
 export const intro =
   'En este módulo aprenderás a crear anuncios que no solo muestren un plato, sino que comuniquen una propuesta de valor capaz de captar la atención y motivar una acción.';
@@ -87,4 +87,10 @@ export const activity: QuizBlock = {
         'Un llamado a seguir la cuenta, acompañado de un beneficio para el usuario, le da una razón para mantenerse conectado con el restaurante.',
     },
   ],
+};
+
+export const closing: ClosingBlock = {
+  title: '¡Ya sabes cómo construir un anuncio que capte la atención y comunique bien!',
+  text:
+    'Lleva estas ideas a tu propio restaurante y sigue practicando con distintos formatos y mensajes.',
 };
