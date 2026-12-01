@@ -1,4 +1,5 @@
 ---
+import { cleanPath } from '@/utils/url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import GlossaryFilters from '@/components/glossary/GlossaryFilters.astro';
@@ -7,7 +8,7 @@ import GlossaryClosing from '@/components/glossary/GlossaryClosing.astro';
 import { glossary, glossaryByLetter, glossaryIntro } from '@/data/glossary';
 import { site } from '@/data/site';
 
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pageUrl = new URL(cleanPath(Astro.url), Astro.site).href;
 
 const glossaryJsonLd = {
   '@context': 'https://schema.org',

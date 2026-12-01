@@ -16,6 +16,7 @@ Built with [Astro](https://astro.build) and plain CSS. See [`docs/PLAN.md`](docs
 | `pnpm dev`     | Dev server at http://localhost:4321            |
 | `pnpm build`   | Type-check and build the static site to `dist/` |
 | `pnpm preview` | Serve the built site locally                   |
+| `pnpm run deploy` | Build and publish to Cloudflare (needs `wrangler login`) |
 
 ## Where things live
 
@@ -30,3 +31,12 @@ Built with [Astro](https://astro.build) and plain CSS. See [`docs/PLAN.md`](docs
 | `src/assets/`          | Images and icons exported from Figma (optimized at build time)   |
 
 To edit text, change the files in `src/data/` — components only receive data through props.
+
+## Hosting
+
+The site is served by Cloudflare (Workers with static assets) at <https://recomendaciones-meta-ads.com>.
+
+- `wrangler.toml` — project name, custom domains (`recomendaciones-meta-ads.com` and `www`) and asset settings.
+- `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://recomendaciones-meta-ads.com`.
+- `public/_headers` — security headers, HSTS and long-term caching for `/_astro/*`.
+- Unknown URLs are answered with `src/pages/404.astro`.

@@ -1,11 +1,12 @@
 ---
+import { cleanPath } from '@/utils/url';
 import ArrowIcon from '@/assets/icons/arrow-right.svg';
 import BookLargeIcon from '@/assets/icons/book-large.svg';
 import { modules, moduleHref, formatModuleNumber } from '@/data/modules';
 import { routes } from '@/data/site';
 import { MENU_ID } from '@/scripts/menu';
 
-const currentPath = Astro.url.pathname;
+const currentPath = cleanPath(Astro.url);
 ---
 
 <dialog id={MENU_ID} class="menu" aria-labelledby="menu-title">

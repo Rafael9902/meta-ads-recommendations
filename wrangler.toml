@@ -1,0 +1,20 @@
+# Cloudflare Worker + static assets for the site (deploy with `pnpm run deploy`).
+name = "recomendaciones-meta-ads"
+compatibility_date = "2026-12-01"
+# Tiny script that only redirects www → canonical domain; see worker/index.ts.
+main = "worker/index.ts"
+
+routes = [
+  { pattern = "recomendaciones-meta-ads.com", custom_domain = true },
+  { pattern = "www.recomendaciones-meta-ads.com", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# Run the script before serving files so the www redirect also applies to existing pages.
+run_worker_first = true
+# Serve `page.html` at `/page` (no trailing slash), matching the canonical URLs.
+html_handling = "auto-trailing-slash"
+# Unknown URLs get dist/404.html with a 404 status.
+not_found_handling = "404-page"

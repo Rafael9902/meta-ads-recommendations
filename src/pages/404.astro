@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { routes } from '@/data/site';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+  footerAccent="yellow"
+>
+  <PageHero
+    label="Error 404"
+    title="Página no encontrada"
+    intro="La página que buscas no existe o cambió de dirección. Puedes volver al inicio, abrir el menú de módulos o consultar el glosario."
+  />
+  <nav class="not-found" aria-label="Opciones">
+    <a class="not-found__link not-found__link--primary" href={routes.home}>Volver al inicio</a>
+    <a class="not-found__link" href={routes.glossary}>Ir al glosario</a>
+  </nav>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: calc(80 * var(--dpx)) var(--gutter) calc(120 * var(--dpx));
+    background: var(--color-blue);
+  }
+
+  .not-found__link {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(290 * var(--dpx));
+    min-height: max(2.75rem, calc(84 * var(--dpx)));
+    padding: 0.5rem 2rem;
+    border-radius: 100px;
+    background: var(--color-white);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .not-found__link--primary {
+    background: var(--color-yellow);
+  }
+</style>

@@ -26,7 +26,7 @@ UDI thesis project. Design source: Figma file `raaqOf5dV39xRQ6tSvVTiK` ("Page 1"
 - Fonts from Figma: **Righteous** (headings) and **Inder** (body), self-hosted via `@fontsource`.
 - Colors from Figma: blue `#3670FF`, yellow `#F9D602`, dark `#171717`, light `#EFEFEF`.
 - **pnpm** as package manager (no impact on runtime; fast, strict, auto-detected by hosts).
-- Host: Cloudflare Pages / Netlify / Vercel (CDN, auto-deploy on push).
+- Host: Cloudflare Workers with static assets (Cloudflare's successor to Pages), deployed with Wrangler.
 
 ## 3. Structure
 
@@ -103,7 +103,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 3. Modules 2–8 — Modules 2–8 ✅ approved (M8 name pending client review)
 4. Glosario — ✅ approved
 5. Responsive / a11y / performance pass
-6. Deploy
+6. Deploy — ✅ Cloudflare Workers (static assets) via `pnpm run deploy`; tunnel retired
 
 ## 8. Pending from the client (mocked for now)
 
