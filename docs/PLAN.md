@@ -103,7 +103,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 3. Modules 2–8 — Modules 2–8 ✅ approved (M8 name pending client review)
 4. Glosario — ✅ approved
 5. Responsive / a11y / performance pass
-6. Deploy — ✅ Cloudflare Workers (static assets) via `pnpm run deploy`; tunnel retired
+6. Deploy — ✅ Cloudflare Workers (static assets); auto-deploy on push to `main` (Workers Builds, build cache on); tunnel retired
 
 ## 8. Pending from the client (mocked for now)
 

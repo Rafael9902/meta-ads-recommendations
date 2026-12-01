@@ -16,7 +16,7 @@ Built with [Astro](https://astro.build) and plain CSS. See [`docs/PLAN.md`](docs
 | `pnpm dev`     | Dev server at http://localhost:4321            |
 | `pnpm build`   | Type-check and build the static site to `dist/` |
 | `pnpm preview` | Serve the built site locally                   |
-| `pnpm run deploy` | Build and publish to Cloudflare (needs `wrangler login`) |
+| `pnpm run deploy` | Manual build and publish to Cloudflare (needs `wrangler login`) |
 
 ## Where things live
 
@@ -35,6 +35,11 @@ To edit text, change the files in `src/data/` — components only receive data t
 ## Hosting
 
 The site is served by Cloudflare (Workers with static assets) at <https://recomendaciones-meta-ads.com>.
+
+**Every push to `main` deploys automatically** (Cloudflare Workers Builds, connected to this GitHub
+repo, with build cache enabled): Cloudflare runs `pnpm build` and then `npx wrangler deploy`.
+Builds, logs and rollbacks are in the Cloudflare dashboard under Workers & Pages →
+`recomendaciones-meta-ads` → Deployments.
 
 - `wrangler.toml` — project name, custom domains (`recomendaciones-meta-ads.com` and `www`) and asset settings.
 - `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://recomendaciones-meta-ads.com`.
