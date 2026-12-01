@@ -116,8 +116,8 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
 
   /*
    * At least the full content width, as in Figma (x=83 to 1837 on the 1920px artboard).
-   * On screens wider than the 1920px page it keeps growing with the window, up to the
-   * full height below the sticky header (the whole 16:9 video stays visible). Centered.
+   * On screens wider than the 1920px page it fills the window width (minus the side
+   * margins), centered; it may be taller than the visible area.
    */
   .video-section__frame {
     --video-w: 100%;
@@ -125,12 +125,10 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     margin-left: calc((100% - var(--video-w)) / 2);
   }
 
+  /* Wider than the 1920px page: the video ignores the page max width and fills the window. */
   @media (min-width: 1921px) {
     .video-section__frame {
-      --video-w: max(
-        100%,
-        min(100vw - 2 * var(--gutter), (100svh - var(--header-height)) * 16 / 9)
-      );
+      --video-w: calc(100vw - 2 * var(--gutter));
     }
   }
 
