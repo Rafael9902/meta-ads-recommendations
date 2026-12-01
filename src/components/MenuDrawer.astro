@@ -60,9 +60,10 @@ const currentPath = Astro.url.pathname;
 </dialog>
 
 <script>
+  import { onPageLoad } from '@/scripts/lifecycle';
   import { initMenu } from '@/scripts/menu';
 
-  initMenu();
+  onPageLoad(initMenu);
 </script>
 
 <style>

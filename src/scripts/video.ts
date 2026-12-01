@@ -1,8 +1,8 @@
+import { enhance } from './lifecycle';
+
 /** Swaps each video thumbnail link for the YouTube player when clicked. */
 export function initVideoFacades(): void {
-  const facades = document.querySelectorAll<HTMLAnchorElement>('a[data-embed-src]');
-
-  facades.forEach((facade) => {
+  enhance<HTMLAnchorElement>('a[data-embed-src]', (facade) => {
     facade.addEventListener(
       'click',
       (event) => {

@@ -29,7 +29,7 @@ export const modules: Module[] = [
     title: 'Elige tu objetivo',
     menuTitle: 'Elige tu objetivo',
     summary: 'Qué objetivo publicitario elegir según lo que quieres lograr.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/qGD-OmfQUbQ',
   },
   {
     number: 3,

@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import Seo, { type Props as SeoProps } from '@/components/Seo.astro';
 import Header from '@/components/Header.astro';
 import MenuDrawer from '@/components/MenuDrawer.astro';
@@ -11,10 +12,25 @@ export type Props = SeoProps & {
 };
 
 const { footerAccent, ...seo } = Astro.props;
+
+/**
+ * Page-change animation: the old content fades up and out, the new one rises in.
+ * Keyframes live in global.css. The header stays still between pages.
+ */
+const pageTransition = {
+  forwards: {
+    old: { name: 'page-out', duration: '160ms', easing: 'ease-in', fillMode: 'both' },
+    new: { name: 'page-in', duration: '320ms', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fillMode: 'both' },
+  },
+  backwards: {
+    old: { name: 'page-out', duration: '160ms', easing: 'ease-in', fillMode: 'both' },
+    new: { name: 'page-in', duration: '320ms', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fillMode: 'both' },
+  },
+};
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={site.lang} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,14 +38,15 @@ const { footerAccent, ...seo } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo {...seo} />
+    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header />
+    <Header transition:name="site-header" transition:animate="none" />
     <MenuDrawer />
-    <main id="contenido">
+    <main id="contenido" transition:animate={pageTransition}>
       <slot />
     </main>
-    <Footer accent={footerAccent} />
+    <Footer accent={footerAccent} transition:animate={pageTransition} />
   </body>
 </html>

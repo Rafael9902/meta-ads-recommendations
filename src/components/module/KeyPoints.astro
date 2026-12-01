@@ -3,13 +3,29 @@ import type { KeyPointsBlock } from '@/data/content/types';
 
 interface Props {
   content: KeyPointsBlock;
+  /**
+   * `columns`: four tall cards in a row, mark above the title (Module 1).
+   * `grid`: two-by-two wide cards, mark beside the title (Module 2).
+   */
+  layout?: 'columns' | 'grid';
+  /** Color of the square mark on each card. */
+  accent?: 'yellow' | 'blue';
+  /** Section background. */
+  tone?: 'light' | 'white';
 }
 
-const { title, items } = Astro.props.content;
+const { content, layout = 'columns', accent = 'yellow', tone = 'light' } = Astro.props;
+const { title, items } = content;
 ---
 
-<section class="key-points" aria-labelledby="key-points-title">
-  <div class="container">
+<section
+  class="key-points"
+  data-layout={layout}
+  data-accent={accent}
+  data-tone={tone}
+  aria-labelledby="key-points-title"
+>
+  <div class="container key-points__inner">
     <h2 id="key-points-title" class="section-title">{title}</h2>
 
     <ul class="key-points__list" role="list">
@@ -28,36 +44,26 @@ const { title, items } = Astro.props.content;
 
 <style>
   .key-points {
-    padding-block: calc(109 * var(--dpx)) calc(176 * var(--dpx));
+    --mark-color: var(--color-yellow);
     background: var(--color-light);
   }
 
-  .key-points__list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: calc(22 * var(--dpx));
-    margin-top: calc(81 * var(--dpx));
-    padding-inline: calc(10 * var(--dpx));
+  .key-points[data-tone='white'] {
+    background: var(--color-white);
   }
 
-  /* Subgrid keeps titles and texts aligned across cards. */
+  .key-points[data-accent='blue'] {
+    --mark-color: var(--color-blue);
+  }
+
   .key-point {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: calc(20 * var(--dpx));
-    min-height: calc(474 * var(--dpx));
-    padding: calc(33 * var(--dpx)) calc(26 * var(--dpx)) calc(40 * var(--dpx)) calc(28 * var(--dpx));
     border: 2px solid var(--color-text);
-    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
   }
 
   .key-point__mark {
-    width: calc(72 * var(--dpx));
     aspect-ratio: 1;
-    margin-bottom: calc(5 * var(--dpx));
     border-radius: 5px;
-    background: var(--color-yellow);
+    background: var(--mark-color);
   }
 
   .key-point__title {
@@ -69,8 +75,73 @@ const { title, items } = Astro.props.content;
     font-size: var(--fs-xs);
   }
 
+  /* ---- Columns layout (Module 1) ---- */
+  [data-layout='columns'] {
+    padding-block: calc(109 * var(--dpx)) calc(176 * var(--dpx));
+  }
+
+  [data-layout='columns'] .key-points__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(22 * var(--dpx));
+    margin-top: calc(81 * var(--dpx));
+    padding-inline: calc(10 * var(--dpx));
+  }
+
+  /* Subgrid keeps titles and texts aligned across cards. */
+  [data-layout='columns'] .key-point {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: calc(20 * var(--dpx));
+    min-height: calc(474 * var(--dpx));
+    padding: calc(33 * var(--dpx)) calc(26 * var(--dpx)) calc(40 * var(--dpx)) calc(28 * var(--dpx));
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+  }
+
+  [data-layout='columns'] .key-point__mark {
+    width: calc(72 * var(--dpx));
+    margin-bottom: calc(5 * var(--dpx));
+  }
+
+  /* ---- Grid layout (Module 2) ---- */
+  [data-layout='grid'] {
+    padding-block: calc(115 * var(--dpx)) calc(97 * var(--dpx));
+  }
+
+  [data-layout='grid'] .key-points__inner {
+    /* Content starts at x=147 on the 1920px artboard (container gutter is 83). */
+    padding-inline: calc(var(--gutter) + 64 * var(--dpx));
+  }
+
+  [data-layout='grid'] .key-points__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(77 * var(--dpx)) calc(68 * var(--dpx));
+    margin-top: calc(77 * var(--dpx));
+  }
+
+  [data-layout='grid'] .key-point {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    align-content: start;
+    gap: calc(14 * var(--dpx)) calc(14 * var(--dpx));
+    min-height: calc(194 * var(--dpx));
+    padding: calc(27 * var(--dpx)) calc(30 * var(--dpx));
+    border-radius: clamp(0.5rem, 0.625vw, 0.75rem); /* 12 */
+  }
+
+  [data-layout='grid'] .key-point__mark {
+    width: calc(66 * var(--dpx));
+  }
+
+  [data-layout='grid'] .key-point__text {
+    grid-column: 1 / -1;
+  }
+
   @media (max-width: 1099px) {
-    .key-points__list {
+    [data-layout='columns'] .key-points__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       padding-inline: 0;
@@ -78,27 +149,32 @@ const { title, items } = Astro.props.content;
   }
 
   @media (max-width: 899px) {
-    .key-points {
+    .key-points[data-layout] {
       padding-block: 3rem;
     }
 
-    .key-points__list {
+    [data-layout='grid'] .key-points__inner {
+      padding-inline: var(--gutter);
+    }
+
+    .key-points[data-layout] .key-points__list {
+      gap: 1rem;
       margin-top: 1.5rem;
     }
 
-    .key-point {
+    .key-points[data-layout] .key-point {
       min-height: 0;
       row-gap: 0.75rem;
       padding: 1.25rem;
     }
 
-    .key-point__mark {
+    .key-points[data-layout] .key-point__mark {
       width: 2.5rem;
     }
   }
 
   @media (max-width: 559px) {
-    .key-points__list {
+    .key-points[data-layout] .key-points__list {
       grid-template-columns: 1fr;
     }
   }

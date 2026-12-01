@@ -4,9 +4,12 @@ import UsersIcon from '@/assets/icons/users.svg';
 import BookIcon from '@/assets/icons/book.svg';
 import { routes } from '@/data/site';
 import { MENU_ID } from '@/scripts/menu';
+
+// Forwards attributes such as Astro's view-transition markers to the root element.
+const attributes = Astro.props;
 ---
 
-<header class="header">
+<header class="header" {...attributes}>
   <div class="header__inner">
     <button
       class="header__menu-button"

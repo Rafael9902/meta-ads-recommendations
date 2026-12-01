@@ -34,8 +34,10 @@ const { title, intro, items } = content;
 </section>
 
 <script>
+  import { onPageLoad } from '@/scripts/lifecycle';
   import { initChecklists } from '@/scripts/checklist';
-  initChecklists();
+
+  onPageLoad(initChecklists);
 </script>
 
 <style>

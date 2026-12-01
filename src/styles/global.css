@@ -124,3 +124,18 @@ ol[role='list'] {
 .section-title {
   font-size: var(--fs-h3);
 }
+
+/* Page-change animation used by BaseLayout (Astro view transitions). */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

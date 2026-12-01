@@ -40,6 +40,9 @@ src/
 public/assets/     exported Figma images/icons
 ```
 
+Scripts register through `src/scripts/lifecycle.ts` (`onPageLoad` + `enhance`) so they re-run after each
+client-side navigation without binding twice.
+
 Principles: one source of truth for content (`src/data`), components get data via props,
 no hardcoded colors/sizes outside `tokens.css`, JS only where interaction is needed.
 
@@ -56,12 +59,17 @@ wrapping the module's own sections from `src/components/module/`. The text lives
 | `KeyPoints` | "Qué debes tener en cuenta" cards |
 | `Recommendations` | Yellow band with check list |
 | `Checklist` | Checklist saved in `localStorage` |
+| `Quiz` | "Juega y Aprende" (one or more correct options per question) |
 | `ModuleNav` | "Página Inicio" / "Módulo anterior" / "Siguiente módulo" |
+
+Sections take color/layout props because modules alternate themes (e.g. M1 blue video + yellow
+recommendations, M2 yellow video + blue recommendations, M2 key points in a 2×2 grid).
 
 ## 4. Interactive features (vanilla JS, small)
 
 | Feature | Where | Behavior |
 |---|---|---|
+| Page navigation | Global | Astro `ClientRouter`: swaps pages without reload + view-transition animation; links prefetched on hover |
 | Menu drawer | Global | Open/close, Esc, focus trap |
 | Checklist | M1, M5 | Persist in `localStorage` |
 | Quiz | M2 | Correct / try-again feedback |
@@ -86,8 +94,8 @@ full-screen menu.
 Page by page, each reviewed and approved before the next:
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
-2. Module 1 (defines the module template) — ✅ built, awaiting review
-3. Modules 2–8
+2. Module 1 (defines the module template) — ✅ approved
+3. Modules 2–8 — Module 2 ✅ built, awaiting review
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy

@@ -6,10 +6,11 @@ interface Props {
   accent?: 'blue' | 'yellow';
 }
 
-const { accent = 'blue' } = Astro.props;
+// Other attributes (e.g. Astro's view-transition markers) go on the root element.
+const { accent = 'blue', ...attributes } = Astro.props;
 ---
 
-<footer class="footer" data-accent={accent}>
+<footer class="footer" data-accent={accent} {...attributes}>
   <div class="container footer__inner">
     <div class="footer__brand">
       <p class="footer__title">{site.name}</p>

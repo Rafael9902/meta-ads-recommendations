@@ -20,3 +20,20 @@ export interface ChecklistBlock {
   intro: string;
   items: string[];
 }
+
+export interface QuizOption {
+  label: string;
+  correct?: boolean;
+}
+
+export interface QuizQuestion {
+  prompt: string;
+  /** One or more options can be correct. */
+  options: QuizOption[];
+}
+
+export interface QuizBlock {
+  title: string;
+  intro: string;
+  questions: QuizQuestion[];
+}

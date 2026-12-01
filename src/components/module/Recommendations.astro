@@ -1,15 +1,20 @@
 ---
-import CheckIcon from '@/assets/icons/check.svg';
+import CheckBlueIcon from '@/assets/icons/check.svg';
+import CheckYellowIcon from '@/assets/icons/check-yellow.svg';
 import type { RecommendationsBlock } from '@/data/content/types';
 
 interface Props {
   content: RecommendationsBlock;
+  /** `yellow`: yellow band with blue checks. `blue`: blue band, white title, yellow checks. */
+  tone?: 'yellow' | 'blue';
 }
 
-const { title, items } = Astro.props.content;
+const { content, tone = 'yellow' } = Astro.props;
+const { title, items } = content;
+const CheckIcon = tone === 'blue' ? CheckYellowIcon : CheckBlueIcon;
 ---
 
-<section class="recommendations" aria-labelledby="recommendations-title">
+<section class="recommendations" data-tone={tone} aria-labelledby="recommendations-title">
   <div class="container">
     <h2 id="recommendations-title" class="section-title">{title}</h2>
 
@@ -30,6 +35,14 @@ const { title, items } = Astro.props.content;
   .recommendations {
     padding-block: calc(73 * var(--dpx)) calc(88 * var(--dpx));
     background: var(--color-yellow);
+  }
+
+  .recommendations[data-tone='blue'] {
+    background: var(--color-blue);
+  }
+
+  .recommendations[data-tone='blue'] .section-title {
+    color: var(--color-white);
   }
 
   .recommendations__list {

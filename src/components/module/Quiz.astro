@@ -1,0 +1,165 @@
+---
+import type { QuizBlock } from '@/data/content/types';
+
+interface Props {
+  content: QuizBlock;
+}
+
+const { title, intro, questions } = Astro.props.content;
+---
+
+<section class="quiz" aria-labelledby="quiz-title">
+  <div class="container">
+    <div class="quiz__inner">
+      <h2 id="quiz-title" class="section-title quiz__title">{title}</h2>
+      <p class="quiz__intro">{intro}</p>
+
+      <ol class="quiz__questions" role="list">
+        {
+          questions.map((question, index) => {
+            const promptId = `quiz-q${index + 1}`;
+            return (
+              <li class="quiz__card" role="group" aria-labelledby={promptId} data-quiz-question>
+                <h3 id={promptId} class="quiz__prompt">
+                  {index + 1}. {question.prompt}
+                </h3>
+                <ul class="quiz__options" role="list">
+                  {question.options.map((option) => (
+                    <li>
+                      <button
+                        class="quiz__option"
+                        type="button"
+                        data-correct={String(Boolean(option.correct))}
+                      >
+                        <span class="quiz__label">{option.label}</span>
+                        <span class="quiz__feedback" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p class="visually-hidden" aria-live="polite" data-quiz-status />
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPageLoad } from '@/scripts/lifecycle';
+  import { initQuizzes } from '@/scripts/quiz';
+
+  onPageLoad(initQuizzes);
+</script>
+
+<style>
+  .quiz {
+    padding-block: calc(122 * var(--dpx)) calc(98 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  .quiz__inner {
+    /* Title starts at x=127 on the 1920px artboard (container gutter is 83). */
+    padding-inline: calc(44 * var(--dpx));
+  }
+
+  .quiz__intro {
+    margin-top: calc(40 * var(--dpx));
+    font-size: var(--fs-sm);
+  }
+
+  .quiz__questions {
+    display: grid;
+    gap: calc(42 * var(--dpx));
+    margin-top: calc(60 * var(--dpx));
+  }
+
+  .quiz__card {
+    padding: calc(45 * var(--dpx)) calc(40 * var(--dpx)) calc(56 * var(--dpx));
+    border-radius: clamp(1.5rem, 3.125vw, 3.75rem); /* 60 */
+    background: var(--color-light);
+  }
+
+  .quiz__prompt {
+    padding-left: calc(22 * var(--dpx));
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+  }
+
+  .quiz__options {
+    display: grid;
+    gap: calc(16 * var(--dpx));
+    margin-top: calc(44 * var(--dpx));
+  }
+
+  .quiz__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: max(2.75rem, calc(68 * var(--dpx)));
+    padding: 0.5rem calc(36 * var(--dpx)) 0.5rem calc(51 * var(--dpx));
+    border: 2px solid transparent;
+    border-radius: 100px;
+    background: var(--color-white);
+    font-size: var(--fs-sm);
+    text-align: left;
+    transition: border-color var(--duration) var(--ease);
+  }
+
+  .quiz__option:hover {
+    border-color: var(--color-gray);
+  }
+
+  .quiz__feedback {
+    flex-shrink: 0;
+    color: var(--color-dark);
+  }
+
+  .quiz__option[data-state='correct'] {
+    border-color: var(--color-blue);
+  }
+
+  .quiz__option[data-state='correct'] .quiz__feedback {
+    color: var(--color-blue);
+  }
+
+  @media (max-width: 899px) {
+    .quiz {
+      padding-block: 3rem;
+    }
+
+    .quiz__inner {
+      padding-inline: 0;
+    }
+
+    .quiz__intro {
+      margin-top: 0.75rem;
+    }
+
+    .quiz__questions {
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .quiz__card {
+      padding: 1.25rem 1rem 1.5rem;
+    }
+
+    .quiz__prompt {
+      padding-left: 0.25rem;
+    }
+
+    .quiz__options {
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .quiz__option {
+      padding-inline: 1.25rem;
+    }
+  }
+</style>

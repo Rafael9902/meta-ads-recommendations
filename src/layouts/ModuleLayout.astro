@@ -14,9 +14,11 @@ interface Props {
   module: Module;
   /** Hero paragraph; also used as the page's meta description. */
   intro: string;
+  /** Color of the video band. */
+  videoTone?: 'blue' | 'yellow';
 }
 
-const { module, intro } = Astro.props;
+const { module, intro, videoTone } = Astro.props;
 const pageTitle = `Módulo ${module.number}: ${module.title}`;
 
 const learningResourceJsonLd = {
@@ -39,7 +41,7 @@ const learningResourceJsonLd = {
   footerAccent="yellow"
 >
   <ModuleHero number={module.number} title={module.title} intro={intro} />
-  <VideoSection url={module.videoUrl} title={pageTitle} />
+  <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} />
   <slot />
   <ModuleNav module={module} />
 </BaseLayout>

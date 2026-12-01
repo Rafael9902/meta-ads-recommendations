@@ -36,8 +36,10 @@ const id = getYouTubeId(url);
 </div>
 
 <script>
+  import { onPageLoad } from '@/scripts/lifecycle';
   import { initVideoFacades } from '@/scripts/video';
-  initVideoFacades();
+
+  onPageLoad(initVideoFacades);
 </script>
 
 <style>

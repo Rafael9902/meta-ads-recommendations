@@ -1,3 +1,5 @@
+import { enhance } from './lifecycle';
+
 /** Shared id for the learning-path menu dialog. */
 export const MENU_ID = 'menu-aprendizaje';
 
@@ -6,19 +8,23 @@ export function initMenu(): void {
   const menu = document.getElementById(MENU_ID);
   if (!(menu instanceof HTMLDialogElement)) return;
 
-  const close = () => menu.close();
-
-  document.querySelectorAll('[data-menu-open]').forEach((button) => {
-    button.addEventListener('click', () => menu.showModal());
+  enhance('[data-menu-open]', (button) => {
+    button.addEventListener('click', () => {
+      if (!menu.open) menu.showModal();
+    });
   });
 
-  menu.querySelector('[data-menu-close]')?.addEventListener('click', close);
+  enhance<HTMLDialogElement>(`#${MENU_ID}`, (dialog) => {
+    const close = () => dialog.close();
 
-  // Close when clicking the backdrop (outside the panel).
-  menu.addEventListener('click', (event) => {
-    if (event.target === menu) close();
+    dialog.querySelector('[data-menu-close]')?.addEventListener('click', close);
+
+    // Close when clicking the backdrop (outside the panel).
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    // Close after choosing a link so in-page anchors (/#creadoras) work too.
+    dialog.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
   });
-
-  // Close after choosing a link so in-page anchors (/#creadoras) work too.
-  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
 }

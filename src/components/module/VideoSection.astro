@@ -4,12 +4,14 @@ import VideoEmbed from '@/components/VideoEmbed.astro';
 interface Props {
   url: string;
   title: string;
+  /** Background color of the band (alternates between modules in the design). */
+  tone?: 'blue' | 'yellow';
 }
 
-const { url, title } = Astro.props;
+const { url, title, tone = 'blue' } = Astro.props;
 ---
 
-<section class="video-section" aria-label="Video del módulo">
+<section class="video-section" data-tone={tone} aria-label="Video del módulo">
   <div class="container">
     <div class="video-section__frame">
       <VideoEmbed url={url} title={title} />
@@ -21,6 +23,10 @@ const { url, title } = Astro.props;
   .video-section {
     padding-block: calc(92 * var(--dpx)) calc(115 * var(--dpx));
     background: var(--color-blue);
+  }
+
+  .video-section[data-tone='yellow'] {
+    background: var(--color-yellow);
   }
 
   .video-section__frame {

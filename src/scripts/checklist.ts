@@ -2,6 +2,8 @@
  * Remembers which checklist items the visitor ticked, per checklist, in localStorage.
  * Markup: <ul data-checklist="key"> with <input type="checkbox" value="index"> inside.
  */
+import { enhance } from './lifecycle';
+
 const storageKeyFor = (key: string): string => `checklist:${key}`;
 
 function readChecked(key: string): Set<string> {
@@ -23,7 +25,7 @@ function writeChecked(key: string, checked: Set<string>): void {
 }
 
 export function initChecklists(): void {
-  document.querySelectorAll<HTMLElement>('[data-checklist]').forEach((list) => {
+  enhance('[data-checklist]', (list) => {
     const key = list.dataset.checklist;
     if (!key) return;
 

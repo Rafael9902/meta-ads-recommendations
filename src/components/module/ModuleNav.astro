@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import arrow from '@/assets/icons/arrow-nav.png';
 import { getAdjacentModules, moduleHref, type Module } from '@/data/modules';
 import { routes } from '@/data/site';
 
@@ -17,12 +19,14 @@ const back = previous
 <nav class="module-nav" aria-label="Navegación entre módulos">
   <div class="container module-nav__inner">
     <a class="module-nav__link module-nav__link--back" href={back.href} rel={previous && 'prev'}>
-      {back.label}{back.title && <span class="visually-hidden">: {back.title}</span>}
+      <Image class="module-nav__arrow module-nav__arrow--back" src={arrow} width={112} alt="" />
+      <span>{back.label}{back.title && <span class="visually-hidden">: {back.title}</span>}</span>
     </a>
     {
       next && (
         <a class="module-nav__link module-nav__link--next" href={moduleHref(next)} rel="next">
-          Siguiente módulo<span class="visually-hidden">: {next.title}</span>
+          <span>Siguiente módulo<span class="visually-hidden">: {next.title}</span></span>
+          <Image class="module-nav__arrow" src={arrow} width={112} alt="" />
         </a>
       )
     }
@@ -45,8 +49,10 @@ const back = previous
   }
 
   .module-nav__link {
-    display: inline-grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(4 * var(--dpx));
     min-width: calc(290 * var(--dpx));
     min-height: max(2.75rem, calc(84 * var(--dpx)));
     padding: 0.5rem 1.5rem;
@@ -62,6 +68,18 @@ const back = previous
   .module-nav__link:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgb(0 0 0 / 0.2);
+  }
+
+  .module-nav__arrow {
+    flex-shrink: 0;
+    width: max(2.25rem, calc(56 * var(--dpx)));
+    aspect-ratio: 56 / 29;
+    object-fit: cover;
+    mix-blend-mode: multiply; /* The exported PNG has a white backdrop. */
+  }
+
+  .module-nav__arrow--back {
+    scale: -1 1;
   }
 
   .module-nav__link--back {
@@ -80,10 +98,28 @@ const back = previous
     }
 
     .module-nav__link {
-      flex: 0 1 12rem;
+      flex: 0 1 13rem;
       min-width: 0;
       padding-inline: 1rem;
       text-align: center;
+      white-space: nowrap;
+    }
+  }
+
+  /* Not enough room for arrow + label on small phones; the label alone is clear. */
+  @media (max-width: 479px) {
+    .module-nav__arrow {
+      display: none;
+    }
+
+    .module-nav__link {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .module-nav__link {
+      white-space: normal;
     }
   }
 </style>
