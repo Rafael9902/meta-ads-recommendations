@@ -1,3 +1,6 @@
+// MOCK: test video used by every module until the real videos are provided.
+const TEST_VIDEO_URL = 'https://youtu.be/heNNrEaCp_M';
+
 export interface Module {
   number: number;
   slug: string;
@@ -7,6 +10,8 @@ export interface Module {
   menuTitle: string;
   /** One-line summary shown in the learning-path menu. */
   summary: string;
+  /** YouTube URL of the module video. */
+  videoUrl: string;
 }
 
 export const modules: Module[] = [
@@ -16,6 +21,7 @@ export const modules: Module[] = [
     title: 'Configura tu cuenta publicitaria',
     menuTitle: 'Configura tu cuenta',
     summary: 'Cómo crear y preparar tu cuenta publicitaria.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 2,
@@ -23,6 +29,7 @@ export const modules: Module[] = [
     title: 'Elige tu objetivo',
     menuTitle: 'Elige tu objetivo',
     summary: 'Qué objetivo publicitario elegir según lo que quieres lograr.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 3,
@@ -30,6 +37,7 @@ export const modules: Module[] = [
     title: 'Llega a tu público',
     menuTitle: 'Llega a tu público',
     summary: 'Cómo segmentar y llegar a las personas adecuadas.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 4,
@@ -37,6 +45,7 @@ export const modules: Module[] = [
     title: 'Define tu presupuesto',
     menuTitle: 'Define tu presupuesto',
     summary: 'Cómo definir tu presupuesto para anuncios y campañas.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 5,
@@ -44,6 +53,7 @@ export const modules: Module[] = [
     title: 'Anúnciate con confianza',
     menuTitle: 'Anúnciate con confianza',
     summary: 'Reglas de Meta para publicar anuncios correctamente.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 6,
@@ -51,6 +61,7 @@ export const modules: Module[] = [
     title: 'Crea contenido atractivo',
     menuTitle: 'Crear contenido atractivo',
     summary: 'Cómo crear anuncios atractivos para tu restaurante.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 7,
@@ -58,6 +69,7 @@ export const modules: Module[] = [
     title: 'Evita errores comunes',
     menuTitle: 'Evita errores comunes',
     summary: 'Errores frecuentes en campañas y cómo evitarlos.',
+    videoUrl: TEST_VIDEO_URL,
   },
   {
     number: 8,
@@ -66,8 +78,21 @@ export const modules: Module[] = [
     title: 'Analiza tus resultados',
     menuTitle: 'Mide tus resultados',
     summary: 'Cómo medir tus anuncios y mejorar sus resultados.',
+    videoUrl: TEST_VIDEO_URL,
   },
 ];
+
+export function getModule(number: number): Module {
+  const module = modules.find((m) => m.number === number);
+  if (!module) throw new Error(`Unknown module: ${number}`);
+  return module;
+}
+
+/** Previous and next modules, `undefined` at the ends of the path. */
+export const getAdjacentModules = (module: Module) => ({
+  previous: modules.find((m) => m.number === module.number - 1),
+  next: modules.find((m) => m.number === module.number + 1),
+});
 
 export const moduleHref = (module: Module): string => `/${module.slug}`;
 

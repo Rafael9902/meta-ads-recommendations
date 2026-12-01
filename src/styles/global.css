@@ -119,3 +119,8 @@ ol[role='list'] {
 .skip-link:focus {
   transform: none;
 }
+
+/* Section heading used across module pages (48px in Figma). */
+.section-title {
+  font-size: var(--fs-h3);
+}

@@ -1,0 +1,89 @@
+---
+import { getAdjacentModules, moduleHref, type Module } from '@/data/modules';
+import { routes } from '@/data/site';
+
+interface Props {
+  module: Module;
+}
+
+const { previous, next } = getAdjacentModules(Astro.props.module);
+
+// The first module goes back to the home page instead of a previous module.
+const back = previous
+  ? { label: 'Módulo anterior', href: moduleHref(previous), title: previous.title }
+  : { label: 'Página Inicio', href: routes.home, title: undefined };
+---
+
+<nav class="module-nav" aria-label="Navegación entre módulos">
+  <div class="container module-nav__inner">
+    <a class="module-nav__link module-nav__link--back" href={back.href} rel={previous && 'prev'}>
+      {back.label}{back.title && <span class="visually-hidden">: {back.title}</span>}
+    </a>
+    {
+      next && (
+        <a class="module-nav__link module-nav__link--next" href={moduleHref(next)} rel="next">
+          Siguiente módulo<span class="visually-hidden">: {next.title}</span>
+        </a>
+      )
+    }
+  </div>
+</nav>
+
+<style>
+  .module-nav {
+    background: var(--color-blue);
+  }
+
+  .module-nav__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    /* Buttons sit at x=169 on the 1920px artboard (container gutter is 83). */
+    padding-block: calc(76 * var(--dpx)) calc(55 * var(--dpx));
+    padding-inline: max(var(--gutter), calc(169 * var(--dpx)));
+  }
+
+  .module-nav__link {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(290 * var(--dpx));
+    min-height: max(2.75rem, calc(84 * var(--dpx)));
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    font-size: var(--fs-xs);
+    text-decoration: none;
+    color: var(--color-text);
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  .module-nav__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.2);
+  }
+
+  .module-nav__link--back {
+    background: var(--color-gray);
+  }
+
+  .module-nav__link--next {
+    margin-left: auto;
+    background: var(--color-yellow);
+  }
+
+  @media (max-width: 899px) {
+    .module-nav__inner {
+      flex-wrap: nowrap;
+      padding: 2rem var(--gutter);
+    }
+
+    .module-nav__link {
+      flex: 0 1 12rem;
+      min-width: 0;
+      padding-inline: 1rem;
+      text-align: center;
+    }
+  }
+</style>

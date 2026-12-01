@@ -1,0 +1,76 @@
+---
+import CheckIcon from '@/assets/icons/check.svg';
+import type { RecommendationsBlock } from '@/data/content/types';
+
+interface Props {
+  content: RecommendationsBlock;
+}
+
+const { title, items } = Astro.props.content;
+---
+
+<section class="recommendations" aria-labelledby="recommendations-title">
+  <div class="container">
+    <h2 id="recommendations-title" class="section-title">{title}</h2>
+
+    <ul class="recommendations__list" role="list">
+      {
+        items.map((item) => (
+          <li class="recommendation">
+            <CheckIcon class="recommendation__icon" aria-hidden="true" />
+            <p>{item}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .recommendations {
+    padding-block: calc(73 * var(--dpx)) calc(88 * var(--dpx));
+    background: var(--color-yellow);
+  }
+
+  .recommendations__list {
+    display: grid;
+    gap: calc(21 * var(--dpx));
+    margin-top: calc(70 * var(--dpx));
+    /* Cards are 10px wider than the content column on each side. */
+    margin-inline: calc(-10 * var(--dpx));
+  }
+
+  .recommendation {
+    display: flex;
+    align-items: center;
+    gap: calc(17 * var(--dpx));
+    min-height: calc(144 * var(--dpx));
+    padding: calc(24 * var(--dpx)) calc(38 * var(--dpx));
+    border-radius: clamp(1rem, 1.56vw, 1.875rem); /* 30 */
+    background: var(--color-light);
+    font-size: var(--fs-sm);
+  }
+
+  .recommendation__icon {
+    flex-shrink: 0;
+    width: calc(41 * var(--dpx));
+    height: auto;
+    min-width: 1.25rem;
+  }
+
+  @media (max-width: 899px) {
+    .recommendations {
+      padding-block: 3rem;
+    }
+
+    .recommendations__list {
+      gap: 0.75rem;
+      margin: 1.5rem 0 0;
+    }
+
+    .recommendation {
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+  }
+</style>

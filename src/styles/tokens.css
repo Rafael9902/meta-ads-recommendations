@@ -12,6 +12,8 @@
   --color-light: #efefef;
   --color-white: #ffffff;
   --color-text: #000000;
+  --color-gray: #d9d9d9;
+  --color-gray-dark: #595959;
 
   /* Typography */
   --font-display: 'Righteous', system-ui, sans-serif;
@@ -19,6 +21,7 @@
   --leading-tight: 1.06;
 
   --fs-display: clamp(2.75rem, 6.667vw, 8rem); /* 128 */
+  --fs-title: clamp(2.25rem, 5vw, 6rem); /* 96 */
   --fs-h1: clamp(2.25rem, 4.583vw, 5.5rem); /* 88 */
   --fs-h2: clamp(1.875rem, 3.385vw, 4.0625rem); /* 65 */
   --fs-h3: clamp(1.5rem, 2.5vw, 3rem); /* 48 */
@@ -26,6 +29,7 @@
   --fs-lg: clamp(1.0625rem, 1.875vw, 2.25rem); /* 36 */
   --fs-md: clamp(1rem, 1.667vw, 2rem); /* 32 */
   --fs-sm: clamp(0.9375rem, 1.458vw, 1.75rem); /* 28 */
+  --fs-xs: clamp(0.875rem, 1.25vw, 1.5rem); /* 24 */
 
   /* Layout */
   --page-max: 1920px;

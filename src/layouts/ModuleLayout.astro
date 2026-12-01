@@ -1,0 +1,45 @@
+---
+/**
+ * Shell shared by every module page: hero, video, the module's own sections (slot)
+ * and the previous/next navigation.
+ */
+import BaseLayout from './BaseLayout.astro';
+import ModuleHero from '@/components/module/ModuleHero.astro';
+import VideoSection from '@/components/module/VideoSection.astro';
+import ModuleNav from '@/components/module/ModuleNav.astro';
+import { site } from '@/data/site';
+import type { Module } from '@/data/modules';
+
+interface Props {
+  module: Module;
+  /** Hero paragraph; also used as the page's meta description. */
+  intro: string;
+}
+
+const { module, intro } = Astro.props;
+const pageTitle = `Módulo ${module.number}: ${module.title}`;
+
+const learningResourceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: pageTitle,
+  description: intro,
+  inLanguage: site.lang,
+  learningResourceType: 'Módulo',
+  position: module.number,
+  isAccessibleForFree: true,
+  isPartOf: { '@type': 'Course', name: site.name, url: new URL('/', Astro.site).href },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={intro}
+  jsonLd={[learningResourceJsonLd]}
+  footerAccent="yellow"
+>
+  <ModuleHero number={module.number} title={module.title} intro={intro} />
+  <VideoSection url={module.videoUrl} title={pageTitle} />
+  <slot />
+  <ModuleNav module={module} />
+</BaseLayout>

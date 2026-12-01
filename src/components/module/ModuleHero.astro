@@ -1,0 +1,70 @@
+---
+import HeroBackground from '@/components/HeroBackground.astro';
+
+interface Props {
+  number: number;
+  title: string;
+  intro: string;
+}
+
+const { number, title, intro } = Astro.props;
+---
+
+<section class="module-hero" aria-labelledby="module-title">
+  <HeroBackground />
+  <div class="container module-hero__inner">
+    <p class="module-hero__label">Módulo {number}</p>
+    <h1 id="module-title" class="module-hero__title">{title}</h1>
+    <p class="module-hero__intro">{intro}</p>
+  </div>
+</section>
+
+<style>
+  .module-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .module-hero__inner {
+    display: grid;
+    gap: calc(26 * var(--dpx));
+    min-height: calc(508 * var(--dpx));
+    align-content: center;
+    padding-block: calc(96 * var(--dpx));
+  }
+
+  .module-hero__label,
+  .module-hero__title,
+  .module-hero__intro {
+    /* Text starts at x=162 on the 1920px artboard (container gutter is 83). */
+    padding-left: calc(79 * var(--dpx));
+  }
+
+  .module-hero__label {
+    font-size: var(--fs-lg);
+    text-transform: uppercase;
+  }
+
+  .module-hero__title {
+    font-size: var(--fs-title);
+  }
+
+  .module-hero__intro {
+    max-width: calc(1575px + 79 * var(--dpx));
+    font-size: var(--fs-lg);
+  }
+
+  @media (max-width: 899px) {
+    .module-hero__inner {
+      gap: 1rem;
+      padding-block: 3rem;
+    }
+
+    .module-hero__label,
+    .module-hero__title,
+    .module-hero__intro {
+      padding-left: 0;
+    }
+  }
+</style>

@@ -6,9 +6,11 @@ import MenuDrawer from '@/components/MenuDrawer.astro';
 import Footer from '@/components/Footer.astro';
 import { site } from '@/data/site';
 
-export type Props = SeoProps;
+export type Props = SeoProps & {
+  footerAccent?: 'blue' | 'yellow';
+};
 
-const seo = Astro.props;
+const { footerAccent, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,6 +30,6 @@ const seo = Astro.props;
     <main id="contenido">
       <slot />
     </main>
-    <Footer />
+    <Footer accent={footerAccent} />
   </body>
 </html>

@@ -1,0 +1,105 @@
+---
+import type { KeyPointsBlock } from '@/data/content/types';
+
+interface Props {
+  content: KeyPointsBlock;
+}
+
+const { title, items } = Astro.props.content;
+---
+
+<section class="key-points" aria-labelledby="key-points-title">
+  <div class="container">
+    <h2 id="key-points-title" class="section-title">{title}</h2>
+
+    <ul class="key-points__list" role="list">
+      {
+        items.map((item) => (
+          <li class="key-point">
+            <span class="key-point__mark" aria-hidden="true" />
+            <h3 class="key-point__title">{item.title}</h3>
+            <p class="key-point__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .key-points {
+    padding-block: calc(109 * var(--dpx)) calc(176 * var(--dpx));
+    background: var(--color-light);
+  }
+
+  .key-points__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(22 * var(--dpx));
+    margin-top: calc(81 * var(--dpx));
+    padding-inline: calc(10 * var(--dpx));
+  }
+
+  /* Subgrid keeps titles and texts aligned across cards. */
+  .key-point {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: calc(20 * var(--dpx));
+    min-height: calc(474 * var(--dpx));
+    padding: calc(33 * var(--dpx)) calc(26 * var(--dpx)) calc(40 * var(--dpx)) calc(28 * var(--dpx));
+    border: 2px solid var(--color-text);
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+  }
+
+  .key-point__mark {
+    width: calc(72 * var(--dpx));
+    aspect-ratio: 1;
+    margin-bottom: calc(5 * var(--dpx));
+    border-radius: 5px;
+    background: var(--color-yellow);
+  }
+
+  .key-point__title {
+    font-size: var(--fs-md);
+    text-wrap: wrap; /* Figma wraps these normally, not balanced. */
+  }
+
+  .key-point__text {
+    font-size: var(--fs-xs);
+  }
+
+  @media (max-width: 1099px) {
+    .key-points__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .key-points {
+      padding-block: 3rem;
+    }
+
+    .key-points__list {
+      margin-top: 1.5rem;
+    }
+
+    .key-point {
+      min-height: 0;
+      row-gap: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .key-point__mark {
+      width: 2.5rem;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .key-points__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

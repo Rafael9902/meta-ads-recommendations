@@ -43,6 +43,21 @@ public/assets/     exported Figma images/icons
 Principles: one source of truth for content (`src/data`), components get data via props,
 no hardcoded colors/sizes outside `tokens.css`, JS only where interaction is needed.
 
+### Module template
+
+Each module page is `src/pages/<slug>.astro`: `ModuleLayout` (hero + video + prev/next nav)
+wrapping the module's own sections from `src/components/module/`. The text lives in
+`src/data/content/modulo-N.ts`, typed by `src/data/content/types.ts`.
+
+| Component | Figma section |
+|---|---|
+| `ModuleHero` | "MÓDULO N", title, intro |
+| `VideoSection` + `VideoEmbed` | Blue band with the video (YouTube facade, loads on click) |
+| `KeyPoints` | "Qué debes tener en cuenta" cards |
+| `Recommendations` | Yellow band with check list |
+| `Checklist` | Checklist saved in `localStorage` |
+| `ModuleNav` | "Página Inicio" / "Módulo anterior" / "Siguiente módulo" |
+
 ## 4. Interactive features (vanilla JS, small)
 
 | Feature | Where | Behavior |
@@ -70,8 +85,8 @@ full-screen menu.
 
 Page by page, each reviewed and approved before the next:
 
-1. Setup + shared shell (header, menu, footer) + **Home** — ✅ built, awaiting review
-2. Module 1 (defines the module template)
+1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
+2. Module 1 (defines the module template) — ✅ built, awaiting review
 3. Modules 2–8
 4. Glosario
 5. Responsive / a11y / performance pass
@@ -79,7 +94,7 @@ Page by page, each reviewed and approved before the next:
 
 ## 8. Pending from the client (mocked for now)
 
-- Video URLs per module — will be mocked in `src/data/` when modules are built.
+- Video URLs per module — every module uses a test YouTube video (`TEST_VIDEO_URL` in `src/data/modules.ts`).
 - Valentina Avendaño's email — mocked in `src/data/creators.ts` (other social links come from Figma).
 - Meta policies / metrics links — will be mocked when modules 5 and 8 are built.
 - Production domain — placeholder in `astro.config.mjs` and `public/robots.txt`.

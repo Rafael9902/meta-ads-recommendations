@@ -1,8 +1,15 @@
 ---
 import { site, footerLinks } from '@/data/site';
+
+interface Props {
+  /** Color of the top stripe: blue on the home page, yellow under the module navigation. */
+  accent?: 'blue' | 'yellow';
+}
+
+const { accent = 'blue' } = Astro.props;
 ---
 
-<footer class="footer">
+<footer class="footer" data-accent={accent}>
   <div class="container footer__inner">
     <div class="footer__brand">
       <p class="footer__title">{site.name}</p>
@@ -33,6 +40,10 @@ import { site, footerLinks } from '@/data/site';
     border-top: clamp(6px, 0.625vw, 12px) solid var(--color-blue);
     background: var(--color-dark);
     color: var(--color-white);
+  }
+
+  .footer[data-accent='yellow'] {
+    border-top-color: var(--color-yellow);
   }
 
   .footer__inner {

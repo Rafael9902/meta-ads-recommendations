@@ -4,6 +4,8 @@ import BookLargeIcon from '@/assets/icons/book-large.svg';
 import { modules, moduleHref, formatModuleNumber } from '@/data/modules';
 import { routes } from '@/data/site';
 import { MENU_ID } from '@/scripts/menu';
+
+const currentPath = Astro.url.pathname;
 ---
 
 <dialog id={MENU_ID} class="menu" aria-labelledby="menu-title">
@@ -25,7 +27,11 @@ import { MENU_ID } from '@/scripts/menu';
       {
         modules.map((module) => (
           <li>
-            <a class="menu__item" href={moduleHref(module)}>
+            <a
+              class="menu__item"
+              href={moduleHref(module)}
+              aria-current={currentPath === moduleHref(module) ? 'page' : undefined}
+            >
               <span class="menu__number" aria-hidden="true">
                 {formatModuleNumber(module.number)}
               </span>
@@ -217,6 +223,7 @@ import { MENU_ID } from '@/scripts/menu';
     translate: 6px 0;
   }
 
+  .menu__item[aria-current='page'] .menu__item-title,
   .menu__item:hover .menu__item-title {
     color: var(--color-blue);
   }

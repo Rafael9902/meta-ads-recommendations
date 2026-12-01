@@ -1,0 +1,16 @@
+---
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import KeyPoints from '@/components/module/KeyPoints.astro';
+import Recommendations from '@/components/module/Recommendations.astro';
+import Checklist from '@/components/module/Checklist.astro';
+import { getModule } from '@/data/modules';
+import { intro, keyPoints, recommendations, checklist } from '@/data/content/modulo-1';
+
+const module = getModule(1);
+---
+
+<ModuleLayout module={module} intro={intro}>
+  <KeyPoints content={keyPoints} />
+  <Recommendations content={recommendations} />
+  <Checklist content={checklist} storageKey={module.slug} />
+</ModuleLayout>

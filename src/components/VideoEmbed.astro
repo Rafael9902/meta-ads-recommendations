@@ -1,0 +1,101 @@
+---
+/**
+ * YouTube "facade": shows the thumbnail and loads the real player only on click,
+ * so the page stays fast. Without JavaScript the link opens the video on YouTube.
+ */
+import {
+  getYouTubeId,
+  youTubeEmbedUrl,
+  youTubeThumbnailUrl,
+  youTubeWatchUrl,
+} from '@/utils/youtube';
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const id = getYouTubeId(url);
+---
+
+<div class="video">
+  <a class="video__facade" href={youTubeWatchUrl(id)} data-embed-src={youTubeEmbedUrl(id)} data-title={title}>
+    <img
+      class="video__thumbnail"
+      src={youTubeThumbnailUrl(id)}
+      alt=""
+      width="480"
+      height="360"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="video__play" aria-hidden="true"></span>
+    <span class="visually-hidden">Reproducir video: {title}</span>
+  </a>
+</div>
+
+<script>
+  import { initVideoFacades } from '@/scripts/video';
+  initVideoFacades();
+</script>
+
+<style>
+  .video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: clamp(0.75rem, 1.3vw, 1.5625rem); /* 25 */
+    background: var(--color-white);
+  }
+
+  .video__facade,
+  .video :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video__facade {
+    display: grid;
+    place-items: center;
+  }
+
+  .video__thumbnail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video__play {
+    position: relative;
+    width: clamp(4rem, 7vw, 8.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+    transition: transform var(--duration) var(--ease);
+  }
+
+  /* Triangle "play" glyph. */
+  .video__play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 32%;
+    height: 36%;
+    translate: 10% 0;
+    background: var(--color-dark);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .video__facade:hover .video__play,
+  .video__facade:focus-visible .video__play {
+    transform: scale(1.08);
+  }
+</style>

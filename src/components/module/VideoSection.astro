@@ -1,0 +1,41 @@
+---
+import VideoEmbed from '@/components/VideoEmbed.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+---
+
+<section class="video-section" aria-label="Video del módulo">
+  <div class="container">
+    <div class="video-section__frame">
+      <VideoEmbed url={url} title={title} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .video-section {
+    padding-block: calc(92 * var(--dpx)) calc(115 * var(--dpx));
+    background: var(--color-blue);
+  }
+
+  .video-section__frame {
+    /* Same 785px height as the Figma frame, at the video's real 16:9 ratio. */
+    max-width: calc(1396 * var(--dpx));
+    margin-inline: auto;
+  }
+
+  @media (max-width: 899px) {
+    .video-section {
+      padding-block: 2rem;
+    }
+
+    .video-section__frame {
+      max-width: none;
+    }
+  }
+</style>
