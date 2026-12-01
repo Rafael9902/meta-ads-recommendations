@@ -56,9 +56,8 @@ export const creators: Creator[] = [
         href: 'https://www.linkedin.com/in/valentina-avenda%C3%B1o-g%C3%B3mez-92049a302/',
       },
       {
-        // MOCK: no email link in the design yet.
         network: 'email',
-        href: 'mailto:correo@ejemplo.com',
+        href: 'mailto:vale.brandx@gmail.com',
       },
     ],
   },

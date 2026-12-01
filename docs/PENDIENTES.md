@@ -8,7 +8,6 @@ Estado al 1 de diciembre de 2026: **todas las páginas del diseño de Figma est�
 
 | Tema | Situación actual |
 |---|---|
-| **Correo de Valentina Avendaño** | Sigue un correo de ejemplo (`correo@ejemplo.com`) **en el sitio publicado**. Es lo más urgente. |
 | **Nombre del Módulo 8** | La página dice "Analiza tus resultados" y el menú dice "Mide tus resultados". Pendiente de revisión. |
 | **Definición de "Presupuesto total"** (Glosario) | En Figma tenía por error el texto del ROI. Redactamos una a partir de la tabla del Módulo 4; hay que confirmarla. |
 | **Videos** | La mayoría de los enlaces parecen videos musicales (Vevo). Confirmar si son los videos finales o todavía de prueba. |
@@ -44,4 +43,3 @@ Estado al 1 de diciembre de 2026: **todas las páginas del diseño de Figma est�
 
 1. Revisión de accesibilidad y rendimiento (sección 2).
 2. Migración a Cloudflare Pages.
-3. Mientras tanto: enviar el correo de Valentina Avendaño para quitar el correo de ejemplo del sitio publicado.
