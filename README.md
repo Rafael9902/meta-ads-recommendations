@@ -1,0 +1,31 @@
+# Guía de recomendaciones Meta Ads
+
+Static educational site for restaurant MIPYMES in Bucaramanga (UDI thesis project).
+Built with [Astro](https://astro.build) and plain CSS. See [`docs/PLAN.md`](docs/PLAN.md) for the full plan.
+
+## Requirements
+
+- Node.js 22 (`.nvmrc`)
+- pnpm 10
+
+## Commands
+
+| Command        | What it does                                   |
+| -------------- | ---------------------------------------------- |
+| `pnpm install` | Install dependencies                           |
+| `pnpm dev`     | Dev server at http://localhost:4321            |
+| `pnpm build`   | Type-check and build the static site to `dist/` |
+| `pnpm preview` | Serve the built site locally                   |
+
+## Where things live
+
+| Path                   | Contents                                                         |
+| ---------------------- | ---------------------------------------------------------------- |
+| `src/data/`            | All content and config: site info, modules, creators, links      |
+| `src/styles/tokens.css`| Design tokens (colors, fonts, sizes) taken from Figma            |
+| `src/layouts/`         | Page shells (`BaseLayout` = SEO + header + menu + footer)        |
+| `src/components/`      | Reusable UI pieces; page-specific ones in subfolders (`home/`)   |
+| `src/scripts/`         | Small client-side scripts (menu)                                 |
+| `src/assets/`          | Images and icons exported from Figma (optimized at build time)   |
+
+To edit text, change the files in `src/data/` — components only receive data through props.

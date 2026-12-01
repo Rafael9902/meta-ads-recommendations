@@ -1,0 +1,90 @@
+# Plan — Guía de recomendaciones Meta Ads (static site)
+
+Static, Spanish-language educational site for restaurant MIPYMES in Bucaramanga.
+UDI thesis project. Design source: Figma file `raaqOf5dV39xRQ6tSvVTiK` ("Page 1").
+
+## 1. Sitemap
+
+| Route | Figma frame | Node | Notes |
+|---|---|---|---|
+| `/` | Frame 2 | `17:33` | Hero, Nuestro Propósito, Creadoras (`#creadoras`), footer |
+| `/modulo-1-configura-tu-cuenta` | Frame 7 | `105:52` | Checklist |
+| `/modulo-2-elige-tu-objetivo` | Frame 8 | `110:85` | Quiz "Juega y Aprende" |
+| `/modulo-3-llega-a-tu-publico` | Frame 9 | `130:52` | |
+| `/modulo-4-define-tu-presupuesto` | Frame 10 | `175:90` | Budget calculator (`182:52`) |
+| `/modulo-5-anunciate-con-confianza` | Frame 11 | `183:94` | Checklist, steps |
+| `/modulo-6-crea-contenido-atractivo` | Frame 12 | `190:89` | |
+| `/modulo-7-evita-errores-comunes` | Frame 13 | `190:165` | |
+| `/modulo-8-analiza-tus-resultados` | Frame 14 | `190:241` | Tips |
+| `/glosario` | Frame 15 | `235:88` | Search, A–Z filter |
+| (menu, global) | Frame 6 | `86:620` | "Tu ruta de aprendizaje" drawer |
+
+## 2. Stack
+
+- **Astro 6** (static output, zero JS by default) + **plain CSS** with custom properties.
+  Astro 7 requires Node ≥ 22.23; Astro 6 runs on the installed Node 22. Upgrade later if needed.
+- Fonts from Figma: **Righteous** (headings) and **Inder** (body), self-hosted via `@fontsource`.
+- Colors from Figma: blue `#3670FF`, yellow `#F9D602`, dark `#171717`, light `#EFEFEF`.
+- **pnpm** as package manager (no impact on runtime; fast, strict, auto-detected by hosts).
+- Host: Cloudflare Pages / Netlify / Vercel (CDN, auto-deploy on push).
+
+## 3. Structure
+
+```
+src/
+  styles/          tokens.css (design tokens), global.css (reset + base)
+  layouts/         BaseLayout (head/SEO + header + menu + footer), ModuleLayout
+  components/      small reusable UI pieces (one responsibility each)
+  data/            site config, modules list, glossary, mocked links/videos
+  pages/           one file per route
+public/assets/     exported Figma images/icons
+```
+
+Principles: one source of truth for content (`src/data`), components get data via props,
+no hardcoded colors/sizes outside `tokens.css`, JS only where interaction is needed.
+
+## 4. Interactive features (vanilla JS, small)
+
+| Feature | Where | Behavior |
+|---|---|---|
+| Menu drawer | Global | Open/close, Esc, focus trap |
+| Checklist | M1, M5 | Persist in `localStorage` |
+| Quiz | M2 | Correct / try-again feedback |
+| Budget calculator | M4 | daily × days, `Intl.NumberFormat('es-CO')` COP |
+| Glossary | /glosario | Live search, A–Z filter, clear |
+
+## 5. Responsive
+
+Desktop design is 1920px; content capped ~1280–1400px. Tablet 2-col grids, mobile single column,
+full-screen menu.
+
+## 6. Performance & SEO
+
+- Static HTML per page, one `<h1>`, semantic sections, `lang="es-CO"`.
+- Unique `<title>`/description, Open Graph, canonical, `sitemap.xml`, `robots.txt`.
+- JSON-LD: `Course` (+ modules) and `DefinedTermSet` (glossary).
+- Optimized images (Astro `<Image>`, WebP/AVIF, explicit sizes), self-hosted fonts with `font-display: swap`.
+- Videos as click-to-load facades. Target Lighthouse ≥ 95.
+
+## 7. Workflow
+
+Page by page, each reviewed and approved before the next:
+
+1. Setup + shared shell (header, menu, footer) + **Home** — ✅ built, awaiting review
+2. Module 1 (defines the module template)
+3. Modules 2–8
+4. Glosario
+5. Responsive / a11y / performance pass
+6. Deploy
+
+## 8. Pending from the client (mocked for now)
+
+- Video URLs per module — will be mocked in `src/data/` when modules are built.
+- Valentina Avendaño's email — mocked in `src/data/creators.ts` (other social links come from Figma).
+- Meta policies / metrics links — will be mocked when modules 5 and 8 are built.
+- Production domain — placeholder in `astro.config.mjs` and `public/robots.txt`.
+- Footer differs between frames (Home has no copyright; Module 1 has only copyright).
+  Unified to: brand + links + copyright on every page.
+- Glosario label says "MÓDULO 8" — to confirm.
+- Module 8 name: "Analiza tus resultados" (page) vs "Mide tus resultados" (menu) — to confirm.
+- Hosting / domain.

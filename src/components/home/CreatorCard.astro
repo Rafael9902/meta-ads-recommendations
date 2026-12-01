@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import SocialLink from '@/components/SocialLink.astro';
+import type { Creator } from '@/data/creators';
+
+export interface Props {
+  creator: Creator;
+}
+
+const { creator } = Astro.props;
+---
+
+<article class="creator">
+  <Image
+    class="creator__photo"
+    src={creator.photo}
+    alt={`Retrato de ${creator.name}`}
+    widths={[305, 610]}
+    sizes="(max-width: 479px) 60vw, 305px"
+    style={{ objectPosition: creator.photoPosition }}
+  />
+
+  <div class="creator__info">
+    <h3 class="creator__name">{creator.name}</h3>
+    <p class="creator__role">{creator.role}</p>
+
+    <ul class="creator__socials" role="list" aria-label={`Redes de ${creator.name}`}>
+      {
+        creator.socials.map((social) => (
+          <li>
+            <SocialLink social={social} theme={creator.theme} ownerName={creator.name} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .creator {
+    display: grid;
+    grid-template-columns: clamp(7.5rem, 15.885vw, 19.0625rem) minmax(0, 1fr);
+    gap: calc(30 * var(--dpx));
+    column-gap: max(1rem, calc(30 * var(--dpx)));
+  }
+
+  .creator__photo {
+    width: 100%;
+    aspect-ratio: 305 / 336;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .creator__info {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(37 * var(--dpx));
+  }
+
+  .creator__name {
+    font-size: var(--fs-h3);
+  }
+
+  .creator__role {
+    max-width: 438px;
+    margin-top: calc(14 * var(--dpx));
+    font-size: var(--fs-md);
+  }
+
+  .creator__socials {
+    display: flex;
+    align-items: center;
+    gap: calc(36 * var(--dpx));
+    margin-top: auto;
+    padding-top: 1rem;
+    padding-bottom: calc(21 * var(--dpx));
+  }
+
+  @media (max-width: 479px) {
+    .creator {
+      grid-template-columns: 1fr;
+      row-gap: 1.25rem;
+    }
+
+    .creator__photo {
+      width: 60%;
+    }
+
+    .creator__info {
+      padding-top: 0;
+    }
+
+    .creator__role {
+      margin-top: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Purpose from '@/components/home/Purpose.astro';
+import Creators from '@/components/home/Creators.astro';
+import { site } from '@/data/site';
+import { modules, moduleHref } from '@/data/modules';
+
+const courseJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: site.name,
+  description: site.description,
+  inLanguage: site.lang,
+  isAccessibleForFree: true,
+  provider: { '@type': 'CollegeOrUniversity', name: 'UDI' },
+  hasPart: modules.map((module) => ({
+    '@type': 'LearningResource',
+    name: `Módulo ${module.number}: ${module.title}`,
+    url: new URL(moduleHref(module), Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout jsonLd={[courseJsonLd]}>
+  <Hero />
+  <Purpose />
+  <Creators />
+</BaseLayout>

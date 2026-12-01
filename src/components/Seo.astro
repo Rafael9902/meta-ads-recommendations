@@ -1,0 +1,33 @@
+---
+import { site } from '@/data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Absolute or root-relative path to the social preview image. */
+  image?: string;
+  /** Structured data (JSON-LD) objects for this page. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description = site.description, image, jsonLd = [] } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.shortName}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+
+{jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}

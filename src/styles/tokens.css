@@ -1,0 +1,48 @@
+/*
+ * Design tokens extracted from Figma (file "Untitled", Page 1).
+ * The design is drawn at 1920px wide. Fluid sizes use clamp(min, vw, max)
+ * where `max` is the Figma value and `vw` = figmaPx / 19.2, so the page
+ * matches Figma at 1920px and scales down smoothly.
+ */
+:root {
+  /* Colors */
+  --color-blue: #3670ff;
+  --color-yellow: #f9d602;
+  --color-dark: #171717;
+  --color-light: #efefef;
+  --color-white: #ffffff;
+  --color-text: #000000;
+
+  /* Typography */
+  --font-display: 'Righteous', system-ui, sans-serif;
+  --font-body: 'Inder', system-ui, sans-serif;
+  --leading-tight: 1.06;
+
+  --fs-display: clamp(2.75rem, 6.667vw, 8rem); /* 128 */
+  --fs-h1: clamp(2.25rem, 4.583vw, 5.5rem); /* 88 */
+  --fs-h2: clamp(1.875rem, 3.385vw, 4.0625rem); /* 65 */
+  --fs-h3: clamp(1.5rem, 2.5vw, 3rem); /* 48 */
+  --fs-xl: clamp(1.125rem, 2.083vw, 2.5rem); /* 40 */
+  --fs-lg: clamp(1.0625rem, 1.875vw, 2.25rem); /* 36 */
+  --fs-md: clamp(1rem, 1.667vw, 2rem); /* 32 */
+  --fs-sm: clamp(0.9375rem, 1.458vw, 1.75rem); /* 28 */
+
+  /* Layout */
+  --page-max: 1920px;
+  --gutter: clamp(1.25rem, 4.323vw, 5.1875rem); /* 83 */
+  --header-height: clamp(4rem, 5.417vw, 6.5rem); /* 104 */
+  --section-pad: clamp(3.5rem, 10.156vw, 12.1875rem); /* 195 */
+
+  /* Shapes */
+  --radius-xl: clamp(2rem, 4.948vw, 5.9375rem); /* 95 */
+  --radius-lg: clamp(1.5rem, 2.344vw, 2.8125rem); /* 45 */
+  --radius-md: 1.5rem; /* 24 */
+  --radius-sm: 0.5rem; /* 8 */
+
+  /* One Figma pixel, scaled with the viewport (never below half a px). */
+  --dpx: clamp(0.5px, calc(100vw / 1920), 1px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 240ms;
+}

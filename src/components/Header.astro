@@ -1,0 +1,108 @@
+---
+import MenuIcon from '@/assets/icons/menu.svg';
+import UsersIcon from '@/assets/icons/users.svg';
+import BookIcon from '@/assets/icons/book.svg';
+import { routes } from '@/data/site';
+import { MENU_ID } from '@/scripts/menu';
+---
+
+<header class="header">
+  <div class="header__inner">
+    <button
+      class="header__menu-button"
+      type="button"
+      aria-controls={MENU_ID}
+      aria-haspopup="dialog"
+      data-menu-open
+    >
+      <MenuIcon class="header__menu-icon" aria-hidden="true" />
+      <span class="visually-hidden">Abrir menú de aprendizaje</span>
+    </button>
+
+    <nav class="header__nav" aria-label="Accesos rápidos">
+      <a class="header__link" href={routes.home}>Inicio</a>
+      <a class="header__icon-link" href={routes.creators}>
+        <UsersIcon width="28" height="28" aria-hidden="true" />
+        <span class="visually-hidden">Conoce a las creadoras</span>
+      </a>
+      <a class="header__icon-link" href={routes.glossary}>
+        <BookIcon width="48" height="48" aria-hidden="true" />
+        <span class="visually-hidden">Glosario de publicidad</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-dark);
+    color: var(--color-white);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.24vw, 2.6875rem) clamp(1rem, 2.86vw, 3.4375rem);
+  }
+
+  .header__menu-button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-left: -6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .header__menu-icon {
+    width: 30px;
+    height: 34px;
+    overflow: visible;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header__link {
+    margin-right: 15px;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+  }
+
+  .header__icon-link {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+  }
+
+  .header__link:hover,
+  .header__icon-link:hover {
+    color: var(--color-yellow);
+  }
+
+  .header__icon-link :global(svg) {
+    flex: none;
+  }
+
+  @media (max-width: 480px) {
+    .header__nav {
+      gap: 4px;
+    }
+
+    .header__link {
+      margin-right: 8px;
+    }
+  }
+</style>

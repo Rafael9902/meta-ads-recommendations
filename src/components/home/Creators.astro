@@ -1,0 +1,64 @@
+---
+import CreatorCard from './CreatorCard.astro';
+import { creators } from '@/data/creators';
+---
+
+<section id="creadoras" class="creators" aria-labelledby="creators-title">
+  <div class="container">
+    <h2 id="creators-title" class="creators__title">Conoce a las creadoras</h2>
+
+    <ul class="creators__list" role="list">
+      {
+        creators.map((creator) => (
+          <li class="creators__item">
+            <CreatorCard creator={creator} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .creators {
+    padding-block: calc(145 * var(--dpx)) calc(216 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  .creators__title {
+    font-size: var(--fs-h2);
+    text-align: center;
+  }
+
+  .creators__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(56 * var(--dpx));
+    margin-top: calc(53 * var(--dpx));
+    /* Divider lines start at x=112 on the 1920px artboard. */
+    padding-inline: calc(29 * var(--dpx));
+  }
+
+  .creators__item {
+    padding-top: calc(112 * var(--dpx));
+    border-top: 1px solid var(--color-text);
+  }
+
+  @media (max-width: 1099px) {
+    .creators {
+      padding-block: 3.5rem 4rem;
+    }
+
+    .creators__list {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      max-width: 40rem;
+      margin: 2rem auto 0;
+      padding-inline: 0;
+    }
+
+    .creators__item {
+      padding-top: 2rem;
+    }
+  }
+</style>

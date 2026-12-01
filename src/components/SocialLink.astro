@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { SocialLink } from '@/data/creators';
+import { socialIcons, socialLabels, type SocialTheme } from '@/data/social-icons';
+
+export interface Props {
+  social: SocialLink;
+  theme: SocialTheme;
+  ownerName: string;
+}
+
+const { social, theme, ownerName } = Astro.props;
+const { width, height, scale = 1 } = social.box;
+const isExternal = social.href.startsWith('http');
+const label = `${socialLabels[social.network]} de ${ownerName}`;
+---
+
+<a
+  class="social"
+  href={social.href}
+  style={{ '--w': width, '--h': height, '--scale': scale }}
+  {...isExternal && { target: '_blank', rel: 'noopener noreferrer' }}
+>
+  <Image class="social__icon" src={socialIcons[theme][social.network]} alt="" width={176} />
+  <span class="visually-hidden">{label}{isExternal && ' (se abre en una pestaña nueva)'}</span>
+</a>
+
+<style>
+  .social {
+    display: block;
+    width: calc(var(--w) * var(--dpx));
+    height: calc(var(--h) * var(--dpx));
+    min-width: 28px;
+    min-height: 28px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    transition: translate var(--duration) var(--ease);
+  }
+
+  .social:hover {
+    translate: 0 -3px;
+  }
+
+  .social__icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: var(--scale);
+  }
+</style>

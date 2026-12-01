@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: update the domain once it is defined.
+Sitemap: https://guia-meta-ads.example.com/sitemap-index.xml

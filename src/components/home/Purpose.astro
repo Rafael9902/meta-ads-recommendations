@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import restaurant from '@/assets/images/home/restaurant.png';
+---
+
+<section id="proposito" class="purpose" aria-labelledby="purpose-title">
+  <div class="container purpose__inner">
+    <div class="purpose__content">
+      <h2 id="purpose-title" class="purpose__title">Nuestro <br />Propósito</h2>
+      <p class="purpose__text">
+        Esta guía tiene como propósito fortalecer los conocimientos de las MIPYMES del sector
+        gastronómico de Bucaramanga sobre el uso de Meta Ads mediante videos explicativos, recursos
+        prácticos y actividades interactivas que faciliten el aprendizaje y la aplicación de la
+        publicidad digital en sus negocios.
+      </p>
+    </div>
+
+    <div class="purpose__media">
+      <Image
+        class="purpose__image"
+        src={restaurant}
+        alt="Interior de un restaurante con mesas de madera, sillas tejidas y lámparas colgantes."
+        widths={[480, 636]}
+        sizes="(max-width: 899px) 90vw, 45vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .purpose {
+    background: var(--color-yellow);
+  }
+
+  .purpose__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(900 / 1754 * 100%));
+    gap: 2.5rem;
+    padding-block: var(--section-pad) calc(169 * var(--dpx));
+  }
+
+  .purpose__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    /* Text starts at x=159 on the 1920px artboard. */
+    padding-left: calc(76 * var(--dpx));
+  }
+
+  .purpose__title {
+    font-size: var(--fs-h1);
+  }
+
+  .purpose__text {
+    max-width: 647px;
+    font-size: var(--fs-xl);
+  }
+
+  .purpose__media {
+    position: relative;
+    isolation: isolate;
+    /* Leaves room for the offset blue shape behind the photo. */
+    margin-right: calc(28 * var(--dpx));
+    margin-bottom: calc(27 * var(--dpx));
+  }
+
+  .purpose__media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-blue);
+    border-radius: var(--radius-xl);
+    translate: calc(28 * var(--dpx)) calc(27 * var(--dpx));
+  }
+
+  .purpose__image {
+    width: 100%;
+    aspect-ratio: 872 / 720;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+  }
+
+  @media (max-width: 899px) {
+    .purpose__inner {
+      grid-template-columns: 1fr;
+      padding-bottom: var(--section-pad);
+    }
+
+    .purpose__content {
+      padding-left: 0;
+      justify-content: flex-start;
+    }
+
+    .purpose__media {
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .purpose__media::before {
+      translate: 10px 10px;
+    }
+  }
+</style>
