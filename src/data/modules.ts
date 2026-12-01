@@ -1,3 +1,6 @@
+import type { ImageMetadata } from 'astro';
+import guideCover from '@/assets/images/videos/portada-guia.jpg';
+
 export interface Module {
   number: number;
   slug: string;
@@ -9,6 +12,11 @@ export interface Module {
   summary: string;
   /** YouTube URL of the module video. */
   videoUrl: string;
+  /**
+   * Local preview image, for videos whose HD YouTube thumbnail is a video frame instead of
+   * the cover (the cover uploaded to YouTube is smaller than 1280px). Others use YouTube's.
+   */
+  videoCover?: ImageMetadata;
 }
 
 export const modules: Module[] = [
@@ -27,6 +35,7 @@ export const modules: Module[] = [
     menuTitle: 'Elige tu objetivo',
     summary: 'Qué objetivo publicitario elegir según lo que quieres lograr.',
     videoUrl: 'https://youtu.be/7X632R9oNNE',
+    videoCover: guideCover,
   },
   {
     number: 3,
@@ -35,6 +44,7 @@ export const modules: Module[] = [
     menuTitle: 'Llega a tu público',
     summary: 'Cómo segmentar y llegar a las personas adecuadas.',
     videoUrl: 'https://youtu.be/sKqa4q0DjpY',
+    videoCover: guideCover,
   },
   {
     number: 4,

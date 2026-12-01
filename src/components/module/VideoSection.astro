@@ -1,6 +1,7 @@
 ---
 import VideoEmbed from '@/components/VideoEmbed.astro';
 import ArrowIcon from '@/assets/icons/arrow-cta.svg';
+import type { ImageMetadata } from 'astro';
 import type { VideoCta } from '@/data/content/types';
 
 interface Props {
@@ -10,15 +11,17 @@ interface Props {
   tone?: 'blue' | 'yellow';
   /** Optional external link shown under the video. */
   cta?: VideoCta;
+  /** Local preview image instead of the YouTube thumbnail. */
+  cover?: ImageMetadata;
 }
 
-const { url, title, tone = 'blue', cta } = Astro.props;
+const { url, title, tone = 'blue', cta, cover } = Astro.props;
 ---
 
 <section class="video-section" data-tone={tone} aria-label="Video del módulo">
   <div class="container">
     <div class="video-section__frame">
-      <VideoEmbed url={url} title={title} />
+      <VideoEmbed url={url} title={title} cover={cover} />
     </div>
     {
       cta && (

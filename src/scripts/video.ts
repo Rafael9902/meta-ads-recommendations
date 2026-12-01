@@ -1,9 +1,9 @@
 import { enhance } from './lifecycle';
 
-/** YouTube serves this tiny gray image when a video has no HD thumbnail. */
+/** YouTube serves this tiny gray image when a video has no larger thumbnail. */
 const PLACEHOLDER_WIDTH = 120;
 
-/** Falls back to the always-available thumbnail when the HD one is missing. */
+/** Falls back to the always-available thumbnail when the larger one is missing. */
 function initThumbnailFallbacks(): void {
   enhance<HTMLImageElement>('img[data-fallback-src]', (img) => {
     const fallback = () => {

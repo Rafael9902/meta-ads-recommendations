@@ -25,8 +25,10 @@ export const youTubeThumbnailUrl = (id: string): string =>
   `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 /**
- * 1280×720; sharper on wide screens but missing for some videos, where YouTube
- * answers with a 120×90 gray placeholder. Use it with `youTubeThumbnailUrl` as fallback.
+ * 1280×720; sharp on wide screens but missing for some videos, where YouTube answers with
+ * a 120×90 gray placeholder: pair it with `youTubeThumbnailUrl` as fallback.
+ * When the uploaded cover is smaller than 1280px, YouTube shows an auto-picked video frame
+ * here instead of the cover; give that module a local `videoCover` (see modules.ts).
  */
 export const youTubeHdThumbnailUrl = (id: string): string =>
   `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;

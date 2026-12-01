@@ -48,7 +48,13 @@ const learningResourceJsonLd = {
   footerAccent="yellow"
 >
   <PageHero label={`Módulo ${module.number}`} title={module.title} intro={intro} />
-  <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} cta={videoCta} />
+  <VideoSection
+    url={module.videoUrl}
+    title={pageTitle}
+    tone={videoTone}
+    cta={videoCta}
+    cover={module.videoCover}
+  />
   <slot />
   {closing && <ModuleClosing content={closing} variant={closingVariant} />}
   <ModuleNav module={module} tone={closing ? 'dark' : 'blue'} />
