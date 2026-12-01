@@ -9,18 +9,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Define tu meta',
       text: 'Identifica si quieres dar a conocer tu restaurante, atraer visitas, recibir mensajes o aumentar las ventas.',
+      icon: 'flag',
     },
     {
       title: 'Conoce los seis objetivos',
       text: 'Reconocimiento, tráfico, interacción, clientes potenciales, promoción de aplicaciones y ventas.',
+      icon: 'category',
     },
     {
       title: 'Piensa en tus clientes',
       text: 'Determina qué acción quieres que realicen las personas después de ver tu anuncio.',
+      icon: 'groups',
     },
     {
       title: 'Elige el objetivo adecuado',
       text: 'Selecciona el que mejor se ajuste a las necesidades de tu restaurante y a los resultados que buscas.',
+      icon: 'target',
     },
   ],
 };

@@ -1,5 +1,6 @@
 ---
 import { slugify } from '@/utils/slug';
+import { materialIcons } from '@/components/icons/material';
 import type { KeyPointsBlock } from '@/data/content/types';
 
 interface Props {
@@ -41,13 +42,18 @@ const headingId = `${slugify(title)}-title`;
 
     <ul class="key-points__list" role="list">
       {
-        items.map((item) => (
+        items.map((item) => {
+          const Icon = item.icon && materialIcons[item.icon];
+          return (
           <li class="key-point lift-on-hover">
-            <span class="key-point__mark" aria-hidden="true" />
+            <span class="key-point__mark" aria-hidden="true">
+              {Icon && <Icon class="key-point__icon" fill="currentColor" />}
+            </span>
             <h3 class="key-point__title">{item.title}</h3>
             <p class="key-point__text">{item.text}</p>
           </li>
-        ))
+          );
+        })
       }
     </ul>
   </div>
@@ -56,6 +62,7 @@ const headingId = `${slugify(title)}-title`;
 <style>
   .key-points {
     --mark-color: var(--color-yellow);
+    --mark-icon-color: var(--color-dark);
     background: var(--color-light);
   }
 
@@ -77,6 +84,7 @@ const headingId = `${slugify(title)}-title`;
 
   .key-points[data-accent='blue'] {
     --mark-color: var(--color-blue);
+    --mark-icon-color: var(--color-white);
   }
 
   .key-point {
@@ -84,9 +92,17 @@ const headingId = `${slugify(title)}-title`;
   }
 
   .key-point__mark {
+    display: grid;
+    place-items: center;
     aspect-ratio: 1;
     border-radius: 5px;
     background: var(--mark-color);
+    color: var(--mark-icon-color);
+  }
+
+  .key-point__icon {
+    width: 62%;
+    height: auto;
   }
 
   .key-point__title {

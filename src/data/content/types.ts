@@ -1,10 +1,13 @@
 import type { ImageMetadata } from 'astro';
+import type { MaterialIconName } from '@/components/icons/material';
 
 /** Shapes of the content blocks shared by the module pages. */
 
 export interface KeyPoint {
   title: string;
   text: string;
+  /** Material Symbols icon shown in the card's colored square. */
+  icon?: MaterialIconName;
 }
 
 export interface KeyPointsBlock {

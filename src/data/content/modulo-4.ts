@@ -31,18 +31,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Define cuánto puedes invertir',
       text: 'Establece un presupuesto que se ajuste a la capacidad económica de tu restaurante.',
+      icon: 'savings',
     },
     {
       title: 'Elige el tipo de presupuesto',
       text: 'Puedes establecer un presupuesto diario o uno total para toda la duración de tu campaña.',
+      icon: 'account_balance_wallet',
     },
     {
       title: 'Determina el tiempo de duración',
       text: 'Define cuántos días estará activa tu campaña según tus objetivos.',
+      icon: 'calendar_month',
     },
     {
       title: 'Monitorea tu inversión',
       text: 'Revisa periódicamente los resultados para identificar si tu presupuesto está generando el rendimiento esperado.',
+      icon: 'monitoring',
     },
   ],
 };

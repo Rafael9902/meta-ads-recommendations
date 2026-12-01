@@ -15,18 +15,22 @@ export const whyPolicies: KeyPointsBlock = {
     {
       title: '¿Por qué existen?',
       text: 'Buscan proteger a las personas que usan la plataforma y mantener la confianza en la publicidad que ven todos los días.',
+      icon: 'handshake',
     },
     {
       title: '¿Por qué deben cumplirlas los anuncios?',
       text: 'Un anuncio que no las cumple puede afectar la experiencia de las personas y la reputación del propio restaurante.',
+      icon: 'verified',
     },
     {
       title: '¿Qué puede pasar si un anuncio las incumple?',
       text: 'El anuncio puede ser rechazado o retirado, y las infracciones repetidas pueden afectar el estado de toda la cuenta publicitaria.',
+      icon: 'block',
     },
     {
       title: 'Relación con la seguridad de los usuarios',
       text: 'Evitan que la publicidad engañe, exponga información sensible o genere una mala experiencia a quien la ve.',
+      icon: 'verified_user',
     },
   ],
 };
@@ -37,18 +41,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Contenido permitido',
       text: 'Evita anuncios con contenido engañoso, ofensivo, discriminatorio o que incumpla las normas comunitarias.',
+      icon: 'rule',
     },
     {
       title: 'Publicidad de alimentos',
       text: 'Presenta tus productos de forma responsable, sin afirmaciones falsas o beneficios nutricionales y de salud sin sustento.',
+      icon: 'restaurant',
     },
     {
       title: 'Derechos de autor',
       text: 'Utiliza imágenes, videos, música y diseños propios o con autorización para uso comercial.',
+      icon: 'copyright',
     },
     {
       title: 'Cumplimiento de las normas',
       text: 'Revisa las políticas de publicidad de Meta antes de publicar y consulta el estado de tus anuncios para identificar posibles rechazos o restricciones.',
+      icon: 'gavel',
     },
   ],
 };

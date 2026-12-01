@@ -28,18 +28,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Revisa las métricas',
       text: 'Analiza el alcance, las impresiones, las interacciones, los clics y los mensajes recibidos.',
+      icon: 'bar_chart',
     },
     {
       title: 'Evalúa el rendimiento de tu inversión',
       text: 'Identifica cuánto estás gastando y qué resultados estás obteniendo con tu presupuesto.',
+      icon: 'paid',
     },
     {
       title: 'Compara los resultados con tus objetivos',
       text: 'Verifica si tus anuncios están generando visitas, consultas por WhatsApp o pedidos.',
+      icon: 'fact_check',
     },
     {
       title: 'Identifica oportunidades de mejora',
       text: 'Analiza qué anuncios funcionan mejor y ajusta tus campañas para obtener mejores resultados.',
+      icon: 'trending_up',
     },
   ],
 };

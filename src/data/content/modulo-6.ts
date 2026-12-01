@@ -11,18 +11,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Cuida la calidad visual',
       text: 'Utiliza fotografías y videos bien iluminados que destaquen tus platos y productos.',
+      icon: 'photo_camera',
     },
     {
       title: 'Captura la atención',
       text: 'Comienza con imágenes, frases o videos llamativos que despierten el interés de tus clientes.',
+      icon: 'visibility',
     },
     {
       title: 'Comunica lo que te hace diferente',
       text: 'Destaca tus platos especiales, ingredientes, promociones y la experiencia que ofrece tu restaurante.',
+      icon: 'star_shine',
     },
     {
       title: 'Incluye un llamado a la acción',
       text: 'Invita a las personas a consultar el menú, escribir por WhatsApp, visitar tu restaurante o realizar un pedido.',
+      icon: 'touch_app',
     },
   ],
 };

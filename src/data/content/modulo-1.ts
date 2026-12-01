@@ -9,18 +9,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Crea la página de Facebook de tu restaurante',
       text: 'Es el perfil público del negocio: la que ven tus clientes. Toda publicidad en Facebook se publica a nombre de una página, nunca de un perfil personal.',
+      icon: 'storefront',
     },
     {
       title: 'Crea o accede a tu portafolio comercial',
       text: 'Centraliza los activos digitales de tu restaurante en un mismo lugar.',
+      icon: 'business_center',
     },
     {
       title: 'Vincula tus redes sociales',
       text: 'Conecta tu página de Facebook y tu cuenta profesional de Instagram.',
+      icon: 'link',
     },
     {
       title: 'Configura tu cuenta publicitaria',
       text: 'Asigna un nombre a tu negocio y selecciona correctamente la moneda (COP) y la zona horaria (Bogotá).',
+      icon: 'manage_accounts',
     },
   ],
 };

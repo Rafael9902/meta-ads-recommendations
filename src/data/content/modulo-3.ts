@@ -64,18 +64,22 @@ export const keyPoints: KeyPointsBlock = {
     {
       title: 'Ubicación geográfica',
       text: 'Selecciona la ciudad, los barrios o las zonas cercanas a tu restaurante para llegar a clientes potenciales.',
+      icon: 'location_on',
     },
     {
       title: 'Edad y características del público',
       text: 'Define el rango de edad y los datos demográficos de las personas que quieres alcanzar.',
+      icon: 'diversity_3',
     },
     {
       title: 'Conoce los tipos de segmentación',
       text: 'Existen diferentes opciones, como la segmentación detallada, personalizada y similar, que te permiten llegar a distintos grupos de personas.',
+      icon: 'filter_alt',
     },
     {
       title: 'Define tu público ideal',
       text: 'Identifica quiénes tienen mayor probabilidad de visitar tu restaurante, consultar tu menú o realizar un pedido.',
+      icon: 'person_check',
     },
   ],
 };
