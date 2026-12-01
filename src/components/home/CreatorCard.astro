@@ -76,10 +76,13 @@ const { creator } = Astro.props;
     padding-bottom: calc(21 * var(--dpx));
   }
 
+  /* Phones: one centered column (photo, name, role, social links). */
   @media (max-width: 479px) {
     .creator {
       grid-template-columns: 1fr;
+      justify-items: center;
       row-gap: 1.25rem;
+      text-align: center;
     }
 
     .creator__photo {
@@ -87,11 +90,16 @@ const { creator } = Astro.props;
     }
 
     .creator__info {
+      align-items: center;
       padding-top: 0;
     }
 
     .creator__role {
       margin-top: 0.5rem;
+    }
+
+    .creator__socials {
+      justify-content: center;
     }
   }
 </style>
