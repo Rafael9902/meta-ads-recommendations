@@ -97,7 +97,7 @@ Page by page, each reviewed and approved before the next:
 - Video URLs per module — every module uses a test YouTube video (`TEST_VIDEO_URL` in `src/data/modules.ts`).
 - Valentina Avendaño's email — mocked in `src/data/creators.ts` (other social links come from Figma).
 - Meta policies / metrics links — will be mocked when modules 5 and 8 are built.
-- Production domain — placeholder in `astro.config.mjs` and `public/robots.txt`.
+- Production domain — `recomendaciones-meta-ads.com` (set in `astro.config.mjs`); shared for now through a Cloudflare tunnel from a local machine.
 - Footer differs between frames (Home has no copyright; Module 1 has only copyright).
   Unified to: brand + links + copyright on every page.
 - Glosario label says "MÓDULO 8" — to confirm.
