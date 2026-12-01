@@ -114,13 +114,24 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     transform: translateY(-2px);
   }
 
+  /*
+   * At least the full content width, as in Figma (x=83 to 1837 on the 1920px artboard).
+   * On screens wider than the 1920px page it keeps growing with the window, up to the
+   * full height below the sticky header (the whole 16:9 video stays visible). Centered.
+   */
   .video-section__frame {
-    /*
-     * Full content width (client feedback: a wider, player-like box), capped so the
-     * whole 16:9 video still fits on screen below the header.
-     */
-    max-width: calc((100svh - var(--header-height) - 4rem) * 16 / 9);
-    margin-inline: auto;
+    --video-w: 100%;
+    width: var(--video-w);
+    margin-left: calc((100% - var(--video-w)) / 2);
+  }
+
+  @media (min-width: 1921px) {
+    .video-section__frame {
+      --video-w: max(
+        100%,
+        min(100vw - 2 * var(--gutter), (100svh - var(--header-height)) * 16 / 9)
+      );
+    }
   }
 
   @media (max-width: 899px) {
@@ -135,10 +146,6 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
 
     .video-section__cta-arrow {
       display: none;
-    }
-
-    .video-section__frame {
-      max-width: none;
     }
   }
 </style>
