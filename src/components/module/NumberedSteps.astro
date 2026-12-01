@@ -238,6 +238,11 @@ const framed = layout === 'tiles';
       flex-basis: calc(50% - 0.75rem);
     }
 
+    /* More room between cards so each yellow offset block stays clear of the next card. */
+    .steps[data-layout='cards'] .steps__list {
+      gap: 1.2rem;
+    }
+
     [data-layout='cards'] .step__body {
       gap: 0.75rem;
       min-height: 0;

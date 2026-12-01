@@ -132,18 +132,21 @@ const forward = next
     }
   }
 
-  /* Not enough room for arrow + label on small phones; the label alone is clear. */
+  /* Small phones: a smaller arrow and tighter spacing so arrow + label still fit. */
   @media (max-width: 479px) {
-    .module-nav__arrow {
-      display: none;
+    .module-nav__link {
+      gap: 0.375rem;
+      padding-inline: 0.75rem;
+      line-height: 1.15;
     }
 
-    .module-nav__link {
-      padding-inline: 0.75rem;
+    .module-nav__arrow {
+      width: 1.5rem;
     }
   }
 
-  @media (max-width: 359px) {
+  /* Narrow phones: a label wraps to two lines instead of overflowing the pill. */
+  @media (max-width: 374px) {
     .module-nav__link {
       white-space: normal;
     }

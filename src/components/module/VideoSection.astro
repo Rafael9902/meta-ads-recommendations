@@ -137,9 +137,17 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
       padding-block: 2rem;
     }
 
+    /* Phones and tablets: text and button stacked and centered under the video. */
     .video-section__cta {
+      flex-direction: column;
+      justify-content: center;
       margin-top: 1.5rem;
       padding-inline: 0;
+      text-align: center;
+    }
+
+    .video-section__cta-text {
+      justify-content: center;
     }
 
     .video-section__cta-arrow {
