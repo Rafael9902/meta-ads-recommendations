@@ -121,7 +121,11 @@ const currentPath = cleanPath(Astro.url);
     display: flex;
     align-items: center;
     height: var(--header-height);
-    padding-left: 40px;
+    /*
+     * Same spot as the header's menu button: its 48px box starts 6px before the header
+     * padding, so its center is at padding + 18px. This 52px button gets the same center.
+     */
+    padding-left: calc(var(--header-pad-left) - 8px);
     background: var(--color-dark);
   }
 
@@ -141,22 +145,30 @@ const currentPath = cleanPath(Astro.url);
     color: var(--color-yellow);
   }
 
-  /* X drawn with two 6px white strokes, as in the Figma close icon. */
+  /*
+   * X drawn with two strokes, sized like the header icons (26–30px across) with the same
+   * stroke weight as the menu icon (5/39 of its height).
+   */
+  .menu__close-icon {
+    --x-size: clamp(26px, 1.5625vw, 30px);
+  }
+
   .menu__close-icon::before,
   .menu__close-icon::after {
     content: '';
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 49.5px;
-    height: 6px;
+    width: calc(var(--x-size) * 1.3);
+    height: calc(var(--x-size) * 5 / 39);
+    border-radius: 999px;
     background: currentColor;
     translate: -50% -50%;
-    rotate: 46.64deg;
+    rotate: 45deg;
   }
 
   .menu__close-icon::after {
-    rotate: -46.64deg;
+    rotate: -45deg;
   }
 
   .menu__body {

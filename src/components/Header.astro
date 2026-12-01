@@ -51,7 +51,7 @@ const attributes = Astro.props;
     justify-content: space-between;
     height: var(--header-height);
     /* No max-width: the menu button and shortcuts stay in the corners on wide screens. */
-    padding-inline: clamp(1rem, 2.24vw, 2.6875rem) clamp(1rem, 2.86vw, 3.4375rem);
+    padding-inline: var(--header-pad-left) clamp(1rem, 2.86vw, 3.4375rem);
   }
 
   .header__menu-button {
@@ -66,9 +66,11 @@ const attributes = Astro.props;
       background-color var(--duration) var(--ease);
   }
 
+  /* Same height as the shortcut icons (26–30px), keeping the drawing's 35:39 shape. */
   .header__menu-icon {
-    width: 30px;
-    height: 34px;
+    width: auto;
+    height: clamp(26px, 1.5625vw, 30px);
+    aspect-ratio: 35 / 39;
     overflow: visible;
   }
 
@@ -80,7 +82,8 @@ const attributes = Astro.props;
 
   .header__link {
     margin-right: 15px;
-    font-size: var(--fs-sm);
+    /* Like --fs-sm (28px at 1920) but never below 18px, so it stays in proportion with the icons on phones. */
+    font-size: clamp(1.125rem, 1.458vw, 1.75rem);
     text-decoration: none;
   }
 
@@ -116,8 +119,8 @@ const attributes = Astro.props;
 
   /* Both shortcut icons are cropped to their drawing, so equal boxes look equal in size. */
   .header__icon {
-    width: 30px;
-    height: 30px;
+    width: clamp(26px, 1.5625vw, 30px);
+    height: clamp(26px, 1.5625vw, 30px);
     overflow: visible;
   }
 

@@ -37,6 +37,8 @@
   --page-max: 1920px;
   --gutter: clamp(1.25rem, 4.323vw, 5.1875rem); /* 83 */
   --header-height: clamp(4rem, 5.417vw, 6.5rem); /* 104 */
+  /* Left padding of the header; the menu's close button lines up with the menu button. */
+  --header-pad-left: clamp(1rem, 2.24vw, 2.6875rem); /* 43 */
   --section-pad: clamp(3.5rem, 10.156vw, 12.1875rem); /* 195 */
 
   /* Shapes */
