@@ -61,6 +61,8 @@ export const activity: QuizBlock = {
           },
         },
       ],
+      explanation:
+        'Una fotografía atractiva, bien iluminada y que resalte los detalles del plato puede despertar el apetito y captar la atención de tus clientes.',
     },
     {
       prompt:
@@ -70,6 +72,8 @@ export const activity: QuizBlock = {
         { label: 'B. ¿Se te antojó? Escríbenos por WhatsApp y pide el tuyo.', correct: true },
         { label: 'C. Mira esta fotografía.' },
       ],
+      explanation:
+        'Un llamado a la acción invita directamente a las personas a interactuar y facilita que pasen del interés a realizar un pedido.',
     },
     {
       prompt:
@@ -79,6 +83,8 @@ export const activity: QuizBlock = {
         { label: 'B. Tenemos muchos platos deliciosos.' },
         { label: 'C. Gracias por visitarnos.' },
       ],
+      explanation:
+        'Un llamado a seguir la cuenta, acompañado de un beneficio para el usuario, le da una razón para mantenerse conectado con el restaurante.',
     },
   ],
 };

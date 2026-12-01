@@ -41,6 +41,11 @@ export interface QuizQuestion {
   prompt: string;
   /** One or more options can be correct. */
   options: QuizOption[];
+  /**
+   * Shown under the options once the visitor picks a correct option (never after a
+   * wrong one). Write it without the "¡Correcto!" prefix: the quiz adds it.
+   */
+  explanation?: string;
 }
 
 export interface QuizBlock {

@@ -44,19 +44,20 @@ export const quiz: QuizBlock = {
     {
       prompt: '"Quiero que más personas conozcan mi restaurante."',
       options: [{ label: 'Interacción' }, { label: 'Reconocimiento', correct: true }, { label: 'Tráfico' }],
+      explanation:
+        'El objetivo de reconocimiento permite que más personas descubran tu restaurante y conozcan tu marca.',
     },
     {
-      // Figma marks both Reconocimiento and Interacción as correct here.
       prompt: '"Quiero promocionar un nuevo plato o producto."',
-      options: [
-        { label: 'Reconocimiento', correct: true },
-        { label: 'Interacción', correct: true },
-        { label: 'Ventas' },
-      ],
+      options: [{ label: 'Reconocimiento' }, { label: 'Interacción', correct: true }, { label: 'Ventas' }],
+      explanation:
+        'El objetivo de interacción ayuda a generar interés en tu nuevo producto y motivar a las personas a reaccionar, comentar o compartir tu publicación.',
     },
     {
       prompt: '"Quiero conseguir pedidos y compras."',
       options: [{ label: 'Ventas', correct: true }, { label: 'Tráfico' }, { label: 'Clientes potenciales' }],
+      explanation:
+        'El objetivo de ventas busca incentivar acciones de compra, como realizar pedidos o adquirir tus productos.',
     },
     {
       prompt: '"Quiero captar personas interesadas en un servicio o evento gastronómico."',
@@ -65,6 +66,8 @@ export const quiz: QuizBlock = {
         { label: 'Clientes potenciales', correct: true },
         { label: 'Interacción' },
       ],
+      explanation:
+        'El objetivo de clientes potenciales permite recopilar información de personas interesadas en tu servicio, evento o propuesta gastronómica.',
     },
   ],
 };

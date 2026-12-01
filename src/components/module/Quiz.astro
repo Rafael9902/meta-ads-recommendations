@@ -63,6 +63,12 @@ const headingId = `${slugify(title)}-title`;
                     </li>
                   ))}
                 </ul>
+                {question.explanation && (
+                  <p class="quiz__explanation" hidden data-quiz-explanation>
+                    <strong class="quiz__verdict" data-quiz-verdict />
+                    {question.explanation}
+                  </p>
+                )}
                 <p class="visually-hidden" aria-live="polite" data-quiz-status />
               </li>
             );
@@ -220,12 +226,43 @@ const headingId = `${slugify(title)}-title`;
     color: var(--color-dark);
   }
 
+  .quiz__feedback:empty {
+    display: none;
+  }
+
+  /* Chosen and correct: soft blue fill, blue border and label. */
   .quiz__option[data-state='correct'] .quiz__bar {
     border-color: var(--color-blue);
+    background: var(--color-blue-soft);
+  }
+
+  /* Chosen but wrong: darker gray fill with a dark border. */
+  .quiz__option[data-state='wrong'] .quiz__bar {
+    border-color: var(--color-dark);
+    background: var(--color-gray);
   }
 
   .quiz__option[data-state='correct'] .quiz__feedback {
     color: var(--color-blue);
+  }
+
+  .quiz__explanation {
+    margin-top: calc(32 * var(--dpx));
+    padding-left: calc(22 * var(--dpx));
+    font-size: var(--fs-xs);
+    color: var(--color-gray-dark);
+  }
+
+  .quiz__explanation[hidden] {
+    display: none;
+  }
+
+  .quiz__verdict {
+    color: var(--color-text);
+  }
+
+  [data-variant='activity'] .quiz__explanation {
+    padding-left: calc(52 * var(--dpx));
   }
 
   /* ---- Activity variant (Module 6) ---- */
@@ -315,6 +352,12 @@ const headingId = `${slugify(title)}-title`;
     .quiz__bar,
     [data-variant='activity'] .quiz__bar {
       padding-inline: 1.25rem;
+    }
+
+    .quiz__explanation,
+    [data-variant='activity'] .quiz__explanation {
+      margin-top: 1rem;
+      padding-left: 0.25rem;
     }
 
     .quiz__footer {
