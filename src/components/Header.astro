@@ -50,8 +50,7 @@ const attributes = Astro.props;
     align-items: center;
     justify-content: space-between;
     height: var(--header-height);
-    max-width: var(--page-max);
-    margin-inline: auto;
+    /* No max-width: the menu button and shortcuts stay in the corners on wide screens. */
     padding-inline: clamp(1rem, 2.24vw, 2.6875rem) clamp(1rem, 2.86vw, 3.4375rem);
   }
 
@@ -62,6 +61,9 @@ const attributes = Astro.props;
     height: 48px;
     margin-left: -6px;
     border-radius: var(--radius-sm);
+    transition:
+      color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
   }
 
   .header__menu-icon {
@@ -88,11 +90,24 @@ const attributes = Astro.props;
     width: 48px;
     height: 48px;
     border-radius: var(--radius-sm);
+    transition:
+      color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+  }
+
+  .header__link {
+    transition: color var(--duration) var(--ease);
   }
 
   .header__link:hover,
-  .header__icon-link:hover {
+  .header__icon-link:hover,
+  .header__menu-button:hover {
     color: var(--color-yellow);
+  }
+
+  .header__menu-button:hover,
+  .header__icon-link:hover {
+    background: rgb(255 255 255 / 0.08);
   }
 
   .header__icon-link :global(svg) {

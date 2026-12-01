@@ -42,8 +42,8 @@ export interface QuizQuestion {
   /** One or more options can be correct. */
   options: QuizOption[];
   /**
-   * Shown under the options once the visitor picks a correct option (never after a
-   * wrong one). Write it without the "¡Correcto!" prefix: the quiz adds it.
+   * Shown under the options once the visitor answers. Write it without the
+   * "¡Correcto!" prefix: the quiz adds it only when the answer was right.
    */
   explanation?: string;
 }

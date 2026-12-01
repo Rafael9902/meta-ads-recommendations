@@ -44,7 +44,7 @@ const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
     <ul class="recommendations__list" role="list">
       {
         items.map((item) => (
-          <li class="recommendation">
+          <li class="recommendation lift-on-hover">
             <CheckIcon class="recommendation__icon" aria-hidden="true" />
             <p>{item}</p>
           </li>
@@ -130,6 +130,15 @@ const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
     padding-left: calc(51 * var(--dpx));
     box-shadow: calc(16 * var(--dpx)) calc(19 * var(--dpx)) 0 var(--color-blue);
     font-size: var(--fs-md);
+  }
+
+  /* Keep the blue offset block while hovering, adding the soft shadow on top. */
+  @media (hover: hover) {
+    [data-layout='cards'] .recommendation:hover {
+      box-shadow:
+        calc(16 * var(--dpx)) calc(19 * var(--dpx)) 0 var(--color-blue),
+        var(--shadow-hover);
+    }
   }
 
   @media (max-width: 899px) {

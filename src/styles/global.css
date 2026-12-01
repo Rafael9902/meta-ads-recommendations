@@ -71,6 +71,25 @@ ol[role='list'] {
   outline-offset: 3px;
 }
 
+/* Cards: lift slightly with a soft shadow on hover (mouse/trackpad only). */
+.lift-on-hover {
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+@media (hover: hover) {
+  .lift-on-hover:hover {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift-on-hover:hover {
+    transform: translateY(-4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

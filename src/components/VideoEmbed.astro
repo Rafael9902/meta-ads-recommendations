@@ -6,6 +6,7 @@
 import {
   getYouTubeId,
   youTubeEmbedUrl,
+  youTubeHdThumbnailUrl,
   youTubeThumbnailUrl,
   youTubeWatchUrl,
 } from '@/utils/youtube';
@@ -23,10 +24,11 @@ const id = getYouTubeId(url);
   <a class="video__facade" href={youTubeWatchUrl(id)} data-embed-src={youTubeEmbedUrl(id)} data-title={title}>
     <img
       class="video__thumbnail"
-      src={youTubeThumbnailUrl(id)}
+      src={youTubeHdThumbnailUrl(id)}
+      data-fallback-src={youTubeThumbnailUrl(id)}
       alt=""
-      width="480"
-      height="360"
+      width="1280"
+      height="720"
       loading="lazy"
       decoding="async"
     />

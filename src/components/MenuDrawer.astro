@@ -130,6 +130,15 @@ const currentPath = cleanPath(Astro.url);
     width: 52px;
     height: 52px;
     border-radius: var(--radius-sm);
+    color: var(--color-white);
+    transition:
+      color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+  }
+
+  .menu__close:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--color-yellow);
   }
 
   /* X drawn with two 6px white strokes, as in the Figma close icon. */
@@ -141,7 +150,7 @@ const currentPath = cleanPath(Astro.url);
     left: 50%;
     width: 49.5px;
     height: 6px;
-    background: var(--color-white);
+    background: currentColor;
     translate: -50% -50%;
     rotate: 46.64deg;
   }

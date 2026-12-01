@@ -1,8 +1,9 @@
 /**
- * Quizzes ("Juega y Aprende", "Actividad interactiva"): clicking an option marks it
- * "Correcto" or "Intenta de nuevo". A wrong answer never reveals the right one: the
- * visitor keeps trying, and the explanation ("¡Correcto! …") appears only once they
- * pick a correct option. Results are announced to screen readers.
+ * Quizzes ("Juega y Aprende", "Actividad interactiva"): each question keeps one answer;
+ * clicking another option replaces it. The chosen option shows "Correcto" or
+ * "Intenta de nuevo"; after a wrong answer the correct option is revealed
+ * ("Respuesta correcta"). The question's explanation then appears, prefixed with
+ * "¡Correcto!" only when the answer was right. Results are announced to screen readers.
  *
  * Answers are saved in localStorage per quiz, so they are still shown after leaving
  * the module and coming back. A "Reiniciar actividad" button clears them.
@@ -18,6 +19,7 @@ import { loadProgress, saveProgress } from './storage';
 const FEEDBACK = {
   correct: 'Correcto',
   wrong: 'Intenta de nuevo',
+  answer: 'Respuesta correcta',
 } as const;
 
 const VERDICT = '¡Correcto!';
@@ -25,7 +27,7 @@ const RESET_MESSAGE = 'Actividad reiniciada. Puedes responder de nuevo.';
 
 type OptionState = keyof typeof FEEDBACK;
 
-/** Saved answers: question index → indexes of the options the visitor clicked. */
+/** Saved answers: question index → [chosen option index]. Older saves may hold several; the last wins. */
 type QuizProgress = Record<string, number[]>;
 
 const storageKeyFor = (key: string): string => `quiz:${key}`;
@@ -40,22 +42,26 @@ function setState(option: HTMLButtonElement, state: OptionState | null): void {
   if (feedback) feedback.textContent = state ? FEEDBACK[state] : '';
 }
 
-/** Paints one question from the set of options the visitor has chosen. */
+/** Paints one question from the visitor's saved answer (empty: unanswered). */
 function renderQuestion(
   question: HTMLElement,
   options: HTMLButtonElement[],
   answered: number[],
 ): void {
-  const chosen = answered.map((index) => options[index]).filter(Boolean);
+  const last = answered.at(-1);
+  const chosen = last === undefined ? undefined : options[last];
+  const gotItRight = chosen ? isCorrect(chosen) : false;
+
   options.forEach((option) => {
-    setState(option, chosen.includes(option) ? (isCorrect(option) ? 'correct' : 'wrong') : null);
+    if (option === chosen) setState(option, gotItRight ? 'correct' : 'wrong');
+    else setState(option, chosen && !gotItRight && isCorrect(option) ? 'answer' : null);
   });
 
   const explanation = question.querySelector<HTMLElement>('[data-quiz-explanation]');
   if (!explanation) return;
-  explanation.hidden = !chosen.some(isCorrect);
+  explanation.hidden = !chosen;
   const verdict = explanation.querySelector('[data-quiz-verdict]');
-  if (verdict) verdict.textContent = VERDICT;
+  if (verdict) verdict.textContent = gotItRight ? VERDICT : '';
 }
 
 export function initQuizzes(): void {
@@ -87,9 +93,7 @@ export function initQuizzes(): void {
         const option = event.target.closest<HTMLButtonElement>('button[data-correct]');
         if (!option) return;
 
-        const answered = new Set(progress[questionIndex] ?? []);
-        answered.add(options.indexOf(option));
-        progress[questionIndex] = [...answered];
+        progress[questionIndex] = [options.indexOf(option)];
         saveProgress(storageKeyFor(key), progress);
 
         renderQuestion(question, options, progress[questionIndex]);
@@ -98,12 +102,18 @@ export function initQuizzes(): void {
 
         if (status) {
           const label = option.querySelector('.quiz__label')?.textContent ?? '';
-          const correct = isCorrect(option);
+          const result = FEEDBACK[isCorrect(option) ? 'correct' : 'wrong'];
+          const answer = options.find((o) => o.dataset.state === 'answer');
+          const answerLabel = answer?.querySelector('.quiz__label')?.textContent;
           // The verdict would repeat "Correcto", so announce only the explanation text.
-          const explanation = correct
-            ? (question.querySelector('[data-quiz-explanation]')?.lastChild?.textContent ?? '')
-            : '';
-          status.textContent = `${label}: ${FEEDBACK[correct ? 'correct' : 'wrong']}. ${explanation.trim()}`.trim();
+          const explanation = question.querySelector('[data-quiz-explanation]')?.lastChild?.textContent ?? '';
+          status.textContent = [
+            `${label}: ${result}.`,
+            answerLabel ? `${FEEDBACK.answer}: ${answerLabel}.` : '',
+            explanation.trim(),
+          ]
+            .filter(Boolean)
+            .join(' ');
         }
       });
     });

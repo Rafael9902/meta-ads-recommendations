@@ -20,6 +20,13 @@ export const youTubeWatchUrl = (id: string): string => `https://www.youtube.com/
 export const youTubeEmbedUrl = (id: string): string =>
   `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
 
-/** hqdefault exists for every video (maxresdefault does not). */
+/** 480×360; exists for every video. */
 export const youTubeThumbnailUrl = (id: string): string =>
   `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/**
+ * 1280×720; sharper on wide screens but missing for some videos, where YouTube
+ * answers with a 120×90 gray placeholder. Use it with `youTubeThumbnailUrl` as fallback.
+ */
+export const youTubeHdThumbnailUrl = (id: string): string =>
+  `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;

@@ -213,7 +213,7 @@ const headingId = `${slugify(title)}-title`;
   }
 
   .quiz__option:hover .quiz__bar {
-    border-color: var(--color-gray);
+    border-color: var(--color-blue);
   }
 
   .quiz__options--images .quiz__label {
@@ -242,7 +242,12 @@ const headingId = `${slugify(title)}-title`;
     background: var(--color-gray);
   }
 
-  .quiz__option[data-state='correct'] .quiz__feedback {
+  /* Not chosen, revealed after a wrong answer: blue border only. */
+  .quiz__option[data-state='answer'] .quiz__bar {
+    border-color: var(--color-blue);
+  }
+
+  .quiz__option:is([data-state='correct'], [data-state='answer']) .quiz__feedback {
     color: var(--color-blue);
   }
 

@@ -112,8 +112,11 @@ const { url, title, tone = 'blue', cta } = Astro.props;
   }
 
   .video-section__frame {
-    /* Same 785px height as the Figma frame, at the video's real 16:9 ratio. */
-    max-width: calc(1396 * var(--dpx));
+    /*
+     * Full content width (client feedback: a wider, player-like box), capped so the
+     * whole 16:9 video still fits on screen below the header.
+     */
+    max-width: calc((100svh - var(--header-height) - 4rem) * 16 / 9);
     margin-inline: auto;
   }
 

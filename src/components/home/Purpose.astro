@@ -42,8 +42,9 @@ import restaurant from '@/assets/images/home/restaurant.png';
   .purpose__content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
+    /* Title lines up with the top of the photo; the text follows 33px below (Figma). */
+    justify-content: flex-start;
+    gap: max(1.25rem, calc(33 * var(--dpx)));
     /* Text starts at x=159 on the 1920px artboard. */
     padding-left: calc(76 * var(--dpx));
   }

@@ -17,7 +17,7 @@ const headingId = `${slugify(title)}-title`;
     <ul class="detail-cards__list" role="list">
       {
         cards.map((card) => (
-          <li class="detail-card">
+          <li class="detail-card lift-on-hover">
             <h3 class="detail-card__title">{card.title}</h3>
             <div class="detail-card__body">
               {card.paragraphs.map((paragraph) => (

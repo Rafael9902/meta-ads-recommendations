@@ -17,6 +17,8 @@ const { title, steps } = content;
 const headingId = `${slugify(title)}-title`;
 // Pills read top-to-bottom in two columns (1-2-3 | 4-5-6).
 const rows = Math.ceil(steps.length / 2);
+// The hover lift goes on whichever element draws the rounded box: the white frame for tiles.
+const framed = layout === 'tiles';
 ---
 
 <section class="steps" data-layout={layout} aria-labelledby={headingId}>
@@ -26,8 +28,8 @@ const rows = Math.ceil(steps.length / 2);
     <ol class="steps__list" role="list" style={`--rows: ${rows}`}>
       {
         steps.map((step, index) => (
-          <li class="step">
-            <div class="step__body">
+          <li class:list={['step', { 'lift-on-hover': framed }]}>
+            <div class:list={['step__body', { 'lift-on-hover': !framed }]}>
               <span class="step__number" aria-hidden="true">
                 {index + 1}
               </span>
@@ -169,6 +171,15 @@ const rows = Math.ceil(steps.length / 2);
     background: var(--color-light);
     box-shadow: calc(16 * var(--dpx)) calc(21 * var(--dpx)) 0 var(--color-yellow);
     text-align: center;
+  }
+
+  /* Keep the yellow offset block while hovering, adding the soft shadow on top. */
+  @media (hover: hover) {
+    [data-layout='cards'] .step__body:hover {
+      box-shadow:
+        calc(16 * var(--dpx)) calc(21 * var(--dpx)) 0 var(--color-yellow),
+        var(--shadow-hover);
+    }
   }
 
   [data-layout='cards'] .step__number {
