@@ -4,15 +4,21 @@ import type { StepsBlock } from '@/data/content/types';
 
 interface Props {
   content: StepsBlock;
+  /**
+   * `pills`: gray pills in two columns read top-to-bottom, on white (Module 5).
+   * `tiles`: blue tiles in a white frame, three columns read left-to-right, on gray (Module 7).
+   */
+  layout?: 'pills' | 'tiles';
 }
 
-const { title, steps } = Astro.props.content;
+const { content, layout = 'pills' } = Astro.props;
+const { title, steps } = content;
 const headingId = `${slugify(title)}-title`;
-// Steps read top-to-bottom in two columns (1-2-3 | 4-5-6), as in the design.
+// Pills read top-to-bottom in two columns (1-2-3 | 4-5-6).
 const rows = Math.ceil(steps.length / 2);
 ---
 
-<section class="steps" aria-labelledby={headingId}>
+<section class="steps" data-layout={layout} aria-labelledby={headingId}>
   <div class="container">
     <h2 id={headingId} class="section-title steps__title">{title}</h2>
 
@@ -20,11 +26,13 @@ const rows = Math.ceil(steps.length / 2);
       {
         steps.map((step, index) => (
           <li class="step">
-            <span class="step__number" aria-hidden="true">
-              {index + 1}
-            </span>
-            <span class="visually-hidden">Paso {index + 1}: </span>
-            <p class="step__text">{step}</p>
+            <div class="step__body">
+              <span class="step__number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span class="visually-hidden">Paso {index + 1}: </span>
+              <p class="step__text">{step}</p>
+            </div>
           </li>
         ))
       }
@@ -33,17 +41,31 @@ const rows = Math.ceil(steps.length / 2);
 </section>
 
 <style>
-  .steps {
+  .step__body {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .step__number {
+    flex-shrink: 0;
+    min-width: 1ch;
+    font-family: var(--font-display);
+    color: var(--color-yellow);
+  }
+
+  /* ---- Pills (Module 5) ---- */
+  [data-layout='pills'] {
     padding-block: calc(78 * var(--dpx)) calc(137 * var(--dpx));
     background: var(--color-white);
   }
 
-  .steps__title {
+  [data-layout='pills'] .steps__title {
     /* Title starts at x=136 on the 1920px artboard (container gutter is 83). */
     padding-left: calc(53 * var(--dpx));
   }
 
-  .steps__list {
+  [data-layout='pills'] .steps__list {
     display: grid;
     grid-auto-flow: column;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -53,9 +75,7 @@ const rows = Math.ceil(steps.length / 2);
     padding-inline: calc(44 * var(--dpx));
   }
 
-  .step {
-    display: flex;
-    align-items: center;
+  [data-layout='pills'] .step__body {
     gap: calc(30 * var(--dpx));
     min-height: calc(134 * var(--dpx));
     padding: 0.75rem calc(48 * var(--dpx)) 0.75rem calc(57 * var(--dpx));
@@ -63,40 +83,105 @@ const rows = Math.ceil(steps.length / 2);
     background: var(--color-light);
   }
 
-  .step__number {
-    flex-shrink: 0;
-    min-width: 1ch;
-    font-family: var(--font-display);
+  [data-layout='pills'] .step__number {
     font-size: var(--fs-h3);
-    color: var(--color-yellow);
   }
 
-  .step__text {
+  [data-layout='pills'] .step__text {
     font-size: var(--fs-sm);
   }
 
+  /* ---- Tiles (Module 7) ---- */
+  [data-layout='tiles'] {
+    padding-block: calc(99 * var(--dpx)) calc(119 * var(--dpx));
+    background: var(--color-light);
+  }
+
+  [data-layout='tiles'] .steps__title {
+    /* Title starts at x=151 on the 1920px artboard (container gutter is 83). */
+    padding-left: calc(68 * var(--dpx));
+  }
+
+  [data-layout='tiles'] .steps__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(47 * var(--dpx)) calc(49 * var(--dpx));
+    margin-top: calc(84 * var(--dpx));
+    padding-inline: calc(66 * var(--dpx));
+  }
+
+  /* White frame around a blue tile. */
+  [data-layout='tiles'] .step {
+    padding-block: calc(26 * var(--dpx));
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    background: var(--color-white);
+  }
+
+  [data-layout='tiles'] .step__body {
+    gap: calc(28 * var(--dpx));
+    min-height: calc(100 * var(--dpx));
+    padding: 0.625rem calc(24 * var(--dpx)) 0.625rem calc(41 * var(--dpx));
+    border-radius: 5px;
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  [data-layout='tiles'] .step__number {
+    font-size: var(--fs-lg);
+  }
+
+  [data-layout='tiles'] .step__text {
+    font-size: var(--fs-xs);
+  }
+
+  @media (max-width: 1099px) {
+    [data-layout='tiles'] .steps__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-inline: 0;
+    }
+  }
+
   @media (max-width: 899px) {
-    .steps {
+    .steps[data-layout] {
       padding-block: 3rem;
     }
 
-    .steps__title {
+    .steps[data-layout] .steps__title {
       padding-left: 0;
     }
 
-    .steps__list {
+    [data-layout='pills'] .steps__list {
       grid-auto-flow: row;
       grid-template-columns: 1fr;
       grid-template-rows: none;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
       padding-inline: 0;
     }
 
-    .step {
+    .steps[data-layout] .steps__list {
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    [data-layout='pills'] .step__body {
       gap: 1rem;
       padding: 1rem 1.5rem;
       border-radius: var(--radius-md);
+    }
+
+    [data-layout='tiles'] .step {
+      padding-block: 0.625rem;
+    }
+
+    [data-layout='tiles'] .step__body {
+      gap: 1rem;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    [data-layout='tiles'] .steps__list {
+      grid-template-columns: 1fr;
     }
   }
 </style>

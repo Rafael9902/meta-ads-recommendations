@@ -69,7 +69,7 @@ export const modules: Module[] = [
     title: 'Evita errores comunes',
     menuTitle: 'Evita errores comunes',
     summary: 'Errores frecuentes en campañas y cómo evitarlos.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/a3hOeU7w59o',
   },
   {
     number: 8,

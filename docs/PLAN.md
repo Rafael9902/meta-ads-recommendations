@@ -62,7 +62,7 @@ wrapping the module's own sections from `src/components/module/`. The text lives
 | `Quiz` | "Juega y Aprende" (M2) / "Actividad interactiva" (M6, `variant="activity"`, photo answers) |
 | `ComparisonTable` | Real `<table>` comparing options; stacked cards on phones (M4 budget types) |
 | `BudgetCalculator` | Daily COP × days form with live thousands formatting (M4, Figma node `182:52`) |
-| `NumberedSteps` | Numbered steps in two columns (M5 "¿Qué hacer si Meta rechaza tu anuncio?") |
+| `NumberedSteps` | `pills`: 2 columns (M5) · `tiles`: blue tiles in 3 columns (M7) |
 | `DetailCards` | White cards with yellow title strip, paragraphs and optional note (M3 segmentation types) |
 | `ModuleNav` | "Página Inicio" / "Módulo anterior" / "Siguiente módulo" |
 
@@ -100,7 +100,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
-3. Modules 2–8 — Modules 2–6 ✅ approved
+3. Modules 2–8 — Modules 2–7 ✅ approved
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy

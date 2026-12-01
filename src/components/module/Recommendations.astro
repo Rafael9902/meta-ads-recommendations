@@ -58,6 +58,11 @@ const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : Ch
     background: var(--color-white);
   }
 
+  /* White cards on yellow get a thin outline (Module 7). */
+  .recommendations[data-tone='yellow'][data-item-tone='white'] .recommendation {
+    border: 0.5px solid var(--color-text);
+  }
+
   .recommendations__list {
     display: grid;
     gap: calc(21 * var(--dpx));
