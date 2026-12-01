@@ -1,4 +1,5 @@
 ---
+import { slugify } from '@/utils/slug';
 import CheckBlueIcon from '@/assets/icons/check.svg';
 import CheckYellowIcon from '@/assets/icons/check-yellow.svg';
 import type { RecommendationsBlock } from '@/data/content/types';
@@ -7,16 +8,24 @@ interface Props {
   content: RecommendationsBlock;
   /** `yellow`: yellow band with blue checks. `blue`: blue band, white title, yellow checks. */
   tone?: 'yellow' | 'blue';
+  /** Item card fill. With `white` cards the checks are blue on either band (Module 5). */
+  itemTone?: 'light' | 'white';
 }
 
-const { content, tone = 'yellow' } = Astro.props;
+const { content, tone = 'yellow', itemTone = 'light' } = Astro.props;
 const { title, items } = content;
-const CheckIcon = tone === 'blue' ? CheckYellowIcon : CheckBlueIcon;
+const headingId = `${slugify(title)}-title`;
+const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : CheckBlueIcon;
 ---
 
-<section class="recommendations" data-tone={tone} aria-labelledby="recommendations-title">
+<section
+  class="recommendations"
+  data-tone={tone}
+  data-item-tone={itemTone}
+  aria-labelledby={headingId}
+>
   <div class="container">
-    <h2 id="recommendations-title" class="section-title">{title}</h2>
+    <h2 id={headingId} class="section-title">{title}</h2>
 
     <ul class="recommendations__list" role="list">
       {
@@ -43,6 +52,10 @@ const CheckIcon = tone === 'blue' ? CheckYellowIcon : CheckBlueIcon;
 
   .recommendations[data-tone='blue'] .section-title {
     color: var(--color-white);
+  }
+
+  .recommendations[data-item-tone='white'] .recommendation {
+    background: var(--color-white);
   }
 
   .recommendations__list {

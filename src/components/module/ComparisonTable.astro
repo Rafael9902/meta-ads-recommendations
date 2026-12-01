@@ -1,4 +1,5 @@
 ---
+import { slugify } from '@/utils/slug';
 import type { ComparisonBlock } from '@/data/content/types';
 
 interface Props {
@@ -6,13 +7,14 @@ interface Props {
 }
 
 const { title, columns, rows } = Astro.props.content;
+const headingId = `${slugify(title)}-title`;
 ---
 
-<section class="comparison" aria-labelledby="comparison-title">
+<section class="comparison" aria-labelledby={headingId}>
   <div class="container">
-    <h2 id="comparison-title" class="section-title comparison__title">{title}</h2>
+    <h2 id={headingId} class="section-title comparison__title">{title}</h2>
 
-    <table class="comparison__table" aria-labelledby="comparison-title">
+    <table class="comparison__table" aria-labelledby={headingId}>
       <colgroup>
         <col class="comparison__col-label" />
         {columns.map(() => <col />)}

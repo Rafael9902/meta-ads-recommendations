@@ -53,7 +53,7 @@ export const modules: Module[] = [
     title: 'Anúnciate con confianza',
     menuTitle: 'Anúnciate con confianza',
     summary: 'Reglas de Meta para publicar anuncios correctamente.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/K7l5ZeVVoCA',
   },
   {
     number: 6,

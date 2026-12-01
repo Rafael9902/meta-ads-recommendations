@@ -1,0 +1,27 @@
+---
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import KeyPoints from '@/components/module/KeyPoints.astro';
+import NumberedSteps from '@/components/module/NumberedSteps.astro';
+import Recommendations from '@/components/module/Recommendations.astro';
+import Checklist from '@/components/module/Checklist.astro';
+import { getModule } from '@/data/modules';
+import {
+  intro,
+  policiesLink,
+  whyPolicies,
+  keyPoints,
+  rejectedAd,
+  recommendations,
+  reviewChecklist,
+} from '@/data/content/modulo-5';
+
+const module = getModule(5);
+---
+
+<ModuleLayout module={module} intro={intro} videoCta={policiesLink}>
+  <KeyPoints content={whyPolicies} layout="grid" accent="yellow" cardTone="white" />
+  <KeyPoints content={keyPoints} accent="blue" tone="yellow" cardTone="light" />
+  <NumberedSteps content={rejectedAd} />
+  <Recommendations content={recommendations} tone="blue" itemTone="white" />
+  <Checklist content={reviewChecklist} storageKey={module.slug} variant="detailed" numbered />
+</ModuleLayout>

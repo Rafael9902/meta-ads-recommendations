@@ -62,6 +62,7 @@ wrapping the module's own sections from `src/components/module/`. The text lives
 | `Quiz` | "Juega y Aprende" (one or more correct options per question) |
 | `ComparisonTable` | Real `<table>` comparing options; stacked cards on phones (M4 budget types) |
 | `BudgetCalculator` | Daily COP × days form with live thousands formatting (M4, Figma node `182:52`) |
+| `NumberedSteps` | Numbered steps in two columns (M5 "¿Qué hacer si Meta rechaza tu anuncio?") |
 | `DetailCards` | White cards with yellow title strip, paragraphs and optional note (M3 segmentation types) |
 | `ModuleNav` | "Página Inicio" / "Módulo anterior" / "Siguiente módulo" |
 
@@ -99,7 +100,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
-3. Modules 2–8 — Modules 2–4 ✅ approved
+3. Modules 2–8 — Modules 2–5 ✅ approved
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy
@@ -108,7 +109,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 - Video URLs per module — every module uses a test YouTube video (`TEST_VIDEO_URL` in `src/data/modules.ts`).
 - Valentina Avendaño's email — mocked in `src/data/creators.ts` (other social links come from Figma).
-- Meta policies / metrics links — will be mocked when modules 5 and 8 are built.
+- Meta policies link — real URL taken from Figma (M5). Metrics link for module 8 still to come.
 - Production domain — `recomendaciones-meta-ads.com` (set in `astro.config.mjs`); shared for now through a Cloudflare tunnel from a local machine.
 - Footer differs between frames (Home has no copyright; Module 1 has only copyright).
   Unified to: brand + links + copyright on every page.

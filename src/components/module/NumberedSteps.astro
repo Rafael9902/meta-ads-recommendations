@@ -1,0 +1,102 @@
+---
+import { slugify } from '@/utils/slug';
+import type { StepsBlock } from '@/data/content/types';
+
+interface Props {
+  content: StepsBlock;
+}
+
+const { title, steps } = Astro.props.content;
+const headingId = `${slugify(title)}-title`;
+// Steps read top-to-bottom in two columns (1-2-3 | 4-5-6), as in the design.
+const rows = Math.ceil(steps.length / 2);
+---
+
+<section class="steps" aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId} class="section-title steps__title">{title}</h2>
+
+    <ol class="steps__list" role="list" style={`--rows: ${rows}`}>
+      {
+        steps.map((step, index) => (
+          <li class="step">
+            <span class="step__number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span class="visually-hidden">Paso {index + 1}: </span>
+            <p class="step__text">{step}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    padding-block: calc(78 * var(--dpx)) calc(137 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  .steps__title {
+    /* Title starts at x=136 on the 1920px artboard (container gutter is 83). */
+    padding-left: calc(53 * var(--dpx));
+  }
+
+  .steps__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), auto);
+    gap: calc(45 * var(--dpx)) calc(23 * var(--dpx));
+    margin-top: calc(72 * var(--dpx));
+    padding-inline: calc(44 * var(--dpx));
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: calc(30 * var(--dpx));
+    min-height: calc(134 * var(--dpx));
+    padding: 0.75rem calc(48 * var(--dpx)) 0.75rem calc(57 * var(--dpx));
+    border-radius: 100px;
+    background: var(--color-light);
+  }
+
+  .step__number {
+    flex-shrink: 0;
+    min-width: 1ch;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    color: var(--color-yellow);
+  }
+
+  .step__text {
+    font-size: var(--fs-sm);
+  }
+
+  @media (max-width: 899px) {
+    .steps {
+      padding-block: 3rem;
+    }
+
+    .steps__title {
+      padding-left: 0;
+    }
+
+    .steps__list {
+      grid-auto-flow: row;
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-inline: 0;
+    }
+
+    .step {
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+    }
+  }
+</style>

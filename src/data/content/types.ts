@@ -15,10 +15,17 @@ export interface RecommendationsBlock {
   items: string[];
 }
 
+export interface ChecklistItem {
+  title: string;
+  /** Extra lines under the title, e.g. "Por qué importa: …" and "Ejemplo: …". */
+  details?: string[];
+}
+
 export interface ChecklistBlock {
   title: string;
   intro: string;
-  items: string[];
+  /** Plain strings for one-line items, or objects for items with details. */
+  items: (string | ChecklistItem)[];
 }
 
 export interface QuizOption {
@@ -63,4 +70,16 @@ export interface BudgetCalculatorCopy {
   dailyLabel: string;
   daysLabel: string;
   submitLabel: string;
+}
+
+export interface StepsBlock {
+  title: string;
+  steps: string[];
+}
+
+/** Call to action shown under a module video (e.g. a link to Meta's policies). */
+export interface VideoCta {
+  text: string;
+  label: string;
+  href: string;
 }

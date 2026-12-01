@@ -1,4 +1,5 @@
 ---
+import { slugify } from '@/utils/slug';
 import type { DetailCardsBlock } from '@/data/content/types';
 
 interface Props {
@@ -6,11 +7,12 @@ interface Props {
 }
 
 const { title, cards } = Astro.props.content;
+const headingId = `${slugify(title)}-title`;
 ---
 
-<section class="detail-cards" aria-labelledby="detail-cards-title">
+<section class="detail-cards" aria-labelledby={headingId}>
   <div class="container">
-    <h2 id="detail-cards-title" class="section-title detail-cards__title">{title}</h2>
+    <h2 id={headingId} class="section-title detail-cards__title">{title}</h2>
 
     <ul class="detail-cards__list" role="list">
       {

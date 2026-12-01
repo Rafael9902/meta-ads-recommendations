@@ -1,4 +1,5 @@
 ---
+import { slugify } from '@/utils/slug';
 import type { QuizBlock } from '@/data/content/types';
 
 interface Props {
@@ -6,12 +7,13 @@ interface Props {
 }
 
 const { title, intro, questions } = Astro.props.content;
+const headingId = `${slugify(title)}-title`;
 ---
 
-<section class="quiz" aria-labelledby="quiz-title">
+<section class="quiz" aria-labelledby={headingId}>
   <div class="container">
     <div class="quiz__inner">
-      <h2 id="quiz-title" class="section-title quiz__title">{title}</h2>
+      <h2 id={headingId} class="section-title quiz__title">{title}</h2>
       <p class="quiz__intro">{intro}</p>
 
       <ol class="quiz__questions" role="list">

@@ -1,14 +1,18 @@
 ---
 import VideoEmbed from '@/components/VideoEmbed.astro';
+import ArrowIcon from '@/assets/icons/arrow-cta.svg';
+import type { VideoCta } from '@/data/content/types';
 
 interface Props {
   url: string;
   title: string;
   /** Background color of the band (alternates between modules in the design). */
   tone?: 'blue' | 'yellow';
+  /** Optional external link shown under the video. */
+  cta?: VideoCta;
 }
 
-const { url, title, tone = 'blue' } = Astro.props;
+const { url, title, tone = 'blue', cta } = Astro.props;
 ---
 
 <section class="video-section" data-tone={tone} aria-label="Video del módulo">
@@ -16,6 +20,20 @@ const { url, title, tone = 'blue' } = Astro.props;
     <div class="video-section__frame">
       <VideoEmbed url={url} title={title} />
     </div>
+    {
+      cta && (
+        <div class="video-section__cta">
+          <p class="video-section__cta-text">
+            {cta.text}
+            <span class="video-section__cta-arrow" aria-hidden="true"><ArrowIcon /></span>
+          </p>
+          <a class="video-section__cta-link" href={cta.href} target="_blank" rel="noopener noreferrer">
+            {cta.label}
+            <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -29,6 +47,60 @@ const { url, title, tone = 'blue' } = Astro.props;
     background: var(--color-yellow);
   }
 
+  .video-section__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: calc(36 * var(--dpx));
+    /* Text starts at x=137 on the 1920px artboard (container gutter is 83). */
+    padding-inline: calc(54 * var(--dpx)) calc(34 * var(--dpx));
+  }
+
+  .video-section__cta-text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    color: var(--color-white);
+  }
+
+  .video-section[data-tone='yellow'] .video-section__cta-text {
+    color: var(--color-text);
+  }
+
+  /* Wrapper so it can be hidden: the Figma SVG carries an inline display style. */
+  .video-section__cta-arrow {
+    flex-shrink: 0;
+    width: calc(43 * var(--dpx));
+    min-width: 1.5rem;
+  }
+
+  .video-section__cta-arrow :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .video-section__cta-link {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(288 * var(--dpx));
+    min-height: max(2.75rem, calc(66 * var(--dpx)));
+    padding: 0.5rem 1.5rem;
+    border-radius: 40px;
+    background: var(--color-yellow);
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    color: var(--color-text);
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .video-section__cta-link:hover {
+    transform: translateY(-2px);
+  }
+
   .video-section__frame {
     /* Same 785px height as the Figma frame, at the video's real 16:9 ratio. */
     max-width: calc(1396 * var(--dpx));
@@ -38,6 +110,15 @@ const { url, title, tone = 'blue' } = Astro.props;
   @media (max-width: 899px) {
     .video-section {
       padding-block: 2rem;
+    }
+
+    .video-section__cta {
+      margin-top: 1.5rem;
+      padding-inline: 0;
+    }
+
+    .video-section__cta-arrow {
+      display: none;
     }
 
     .video-section__frame {

@@ -1,4 +1,5 @@
 ---
+import { slugify } from '@/utils/slug';
 import type { KeyPointsBlock } from '@/data/content/types';
 
 interface Props {
@@ -11,11 +12,20 @@ interface Props {
   /** Color of the square mark on each card. */
   accent?: 'yellow' | 'blue';
   /** Section background. */
-  tone?: 'light' | 'white';
+  tone?: 'light' | 'white' | 'yellow';
+  /** Card fill: see-through (default), white or light gray. */
+  cardTone?: 'none' | 'white' | 'light';
 }
 
-const { content, layout = 'columns', accent = 'yellow', tone = 'light' } = Astro.props;
+const {
+  content,
+  layout = 'columns',
+  accent = 'yellow',
+  tone = 'light',
+  cardTone = 'none',
+} = Astro.props;
 const { title, items } = content;
+const headingId = `${slugify(title)}-title`;
 ---
 
 <section
@@ -23,10 +33,11 @@ const { title, items } = content;
   data-layout={layout}
   data-accent={accent}
   data-tone={tone}
-  aria-labelledby="key-points-title"
+  data-card-tone={cardTone}
+  aria-labelledby={headingId}
 >
   <div class="container key-points__inner">
-    <h2 id="key-points-title" class="section-title">{title}</h2>
+    <h2 id={headingId} class="section-title">{title}</h2>
 
     <ul class="key-points__list" role="list">
       {
@@ -50,6 +61,18 @@ const { title, items } = content;
 
   .key-points[data-tone='white'] {
     background: var(--color-white);
+  }
+
+  .key-points[data-tone='yellow'] {
+    background: var(--color-yellow);
+  }
+
+  [data-card-tone='white'] .key-point {
+    background: var(--color-white);
+  }
+
+  [data-card-tone='light'] .key-point {
+    background: var(--color-light);
   }
 
   .key-points[data-accent='blue'] {

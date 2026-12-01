@@ -9,6 +9,7 @@ import VideoSection from '@/components/module/VideoSection.astro';
 import ModuleNav from '@/components/module/ModuleNav.astro';
 import { site } from '@/data/site';
 import type { Module } from '@/data/modules';
+import type { VideoCta } from '@/data/content/types';
 
 interface Props {
   module: Module;
@@ -16,9 +17,11 @@ interface Props {
   intro: string;
   /** Color of the video band. */
   videoTone?: 'blue' | 'yellow';
+  /** Optional link shown under the video. */
+  videoCta?: VideoCta;
 }
 
-const { module, intro, videoTone } = Astro.props;
+const { module, intro, videoTone, videoCta } = Astro.props;
 const pageTitle = `Módulo ${module.number}: ${module.title}`;
 
 const learningResourceJsonLd = {
@@ -41,7 +44,7 @@ const learningResourceJsonLd = {
   footerAccent="yellow"
 >
   <ModuleHero number={module.number} title={module.title} intro={intro} />
-  <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} />
+  <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} cta={videoCta} />
   <slot />
   <ModuleNav module={module} />
 </BaseLayout>
