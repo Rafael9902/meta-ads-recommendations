@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import GlossaryFilters from '@/components/glossary/GlossaryFilters.astro';
+import GlossaryList from '@/components/glossary/GlossaryList.astro';
+import GlossaryClosing from '@/components/glossary/GlossaryClosing.astro';
+import { glossary, glossaryByLetter, glossaryIntro } from '@/data/glossary';
+import { site } from '@/data/site';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const glossaryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: `Glosario de ${site.name}`,
+  description: glossaryIntro,
+  inLanguage: site.lang,
+  url: pageUrl,
+  hasDefinedTerm: glossary.map((entry) => ({
+    '@type': 'DefinedTerm',
+    name: entry.term,
+    description: entry.definition,
+  })),
+};
+---
+
+<BaseLayout
+  title="Glosario"
+  description={glossaryIntro}
+  jsonLd={[glossaryJsonLd]}
+  footerAccent="yellow"
+>
+  <PageHero title="Glosario" intro={glossaryIntro} />
+
+  <div data-glossary>
+    <GlossaryFilters activeLetters={glossaryByLetter.map((group) => group.letter)} />
+    <GlossaryList groups={glossaryByLetter} />
+  </div>
+
+  <GlossaryClosing />
+</BaseLayout>
+
+<script>
+  import { onPageLoad } from '@/scripts/lifecycle';
+  import { initGlossary } from '@/scripts/glossary';
+
+  onPageLoad(initGlossary);
+</script>

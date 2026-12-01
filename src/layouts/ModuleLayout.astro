@@ -4,7 +4,7 @@
  * and the previous/next navigation.
  */
 import BaseLayout from './BaseLayout.astro';
-import ModuleHero from '@/components/module/ModuleHero.astro';
+import PageHero from '@/components/PageHero.astro';
 import VideoSection from '@/components/module/VideoSection.astro';
 import ModuleNav from '@/components/module/ModuleNav.astro';
 import { site } from '@/data/site';
@@ -43,7 +43,7 @@ const learningResourceJsonLd = {
   jsonLd={[learningResourceJsonLd]}
   footerAccent="yellow"
 >
-  <ModuleHero number={module.number} title={module.title} intro={intro} />
+  <PageHero label={`Módulo ${module.number}`} title={module.title} intro={intro} />
   <VideoSection url={module.videoUrl} title={pageTitle} tone={videoTone} cta={videoCta} />
   <slot />
   <ModuleNav module={module} />

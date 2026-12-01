@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import searchIcon from '@/assets/icons/search.png';
+import { ALPHABET } from '@/data/glossary';
+
+interface Props {
+  /** Letters that have at least one term; the rest are shown disabled. */
+  activeLetters: string[];
+}
+
+const { activeLetters } = Astro.props;
+const available = new Set(activeLetters);
+---
+
+<section class="glossary-filters" aria-label="Buscar en el glosario">
+  <div class="container">
+    <div class="glossary-filters__inner">
+      <form class="glossary-filters__search" role="search" data-glossary-search>
+        <label class="glossary-filters__field">
+          <span class="visually-hidden">Buscar un término</span>
+          <Image class="glossary-filters__icon" src={searchIcon} width={156} alt="" />
+          <input
+            class="glossary-filters__input"
+            type="search"
+            name="q"
+            placeholder="Buscar un término"
+            autocomplete="off"
+            data-glossary-input
+          />
+        </label>
+        <button class="glossary-filters__clear" type="button" data-glossary-clear>
+          Limpiar búsqueda
+        </button>
+      </form>
+
+      <div class="glossary-filters__letters" role="group" aria-label="Filtrar por letra">
+        {
+          ALPHABET.map((letter) =>
+            available.has(letter) ? (
+              <button
+                class="glossary-filters__letter"
+                type="button"
+                aria-pressed="false"
+                data-letter-filter={letter}
+              >
+                {letter}
+              </button>
+            ) : (
+              <button
+                class="glossary-filters__letter"
+                type="button"
+                disabled
+                title={`No hay términos con la letra ${letter}`}
+              >
+                {letter}
+              </button>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .glossary-filters {
+    padding-block: calc(83 * var(--dpx)) calc(56 * var(--dpx));
+    background: var(--color-yellow);
+  }
+
+  .glossary-filters__inner {
+    /* Controls start at x=58 on the 1920px artboard (container gutter is 83). */
+    max-width: calc(1812 * var(--dpx));
+    margin-inline: calc(-25 * var(--dpx));
+  }
+
+  .glossary-filters__search {
+    display: flex;
+    gap: calc(28 * var(--dpx));
+  }
+
+  .glossary-filters__field {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .glossary-filters__icon {
+    position: absolute;
+    left: calc(2 * var(--dpx));
+    width: max(2.5rem, calc(78 * var(--dpx)));
+    height: auto;
+    pointer-events: none;
+  }
+
+  .glossary-filters__input {
+    width: 100%;
+    min-height: max(2.75rem, calc(67 * var(--dpx)));
+    padding: 0.5rem 1rem 0.5rem max(2.75rem, calc(71 * var(--dpx)));
+    border: 1px solid var(--color-text);
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    background: var(--color-white);
+    font: inherit;
+    font-size: var(--fs-xs);
+    color: var(--color-dark);
+  }
+
+  .glossary-filters__input::placeholder {
+    color: var(--color-dark);
+    opacity: 1;
+  }
+
+  .glossary-filters__input:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  .glossary-filters__clear {
+    flex-shrink: 0;
+    min-width: calc(287 * var(--dpx));
+    min-height: max(2.75rem, calc(67 * var(--dpx)));
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-text);
+    border-radius: 100px;
+    background: var(--color-white);
+    font-size: var(--fs-xs);
+    color: var(--color-dark);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  .glossary-filters__clear:hover {
+    background: var(--color-dark);
+    color: var(--color-white);
+  }
+
+  .glossary-filters__letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(15 * var(--dpx));
+    margin-top: calc(19 * var(--dpx));
+  }
+
+  .glossary-filters__letter {
+    display: grid;
+    place-items: center;
+    width: max(2rem, calc(41 * var(--dpx)));
+    aspect-ratio: 1;
+    border: 0.5px solid var(--color-text);
+    border-radius: 5px;
+    background: var(--color-white);
+    font-size: clamp(0.9375rem, 1.04vw, 1.25rem); /* 20 */
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  .glossary-filters__letter:not(:disabled):hover {
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+  }
+
+  .glossary-filters__letter[aria-pressed='true'] {
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  .glossary-filters__letter:disabled {
+    border-color: var(--color-border);
+    color: var(--color-border);
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 899px) {
+    .glossary-filters {
+      padding-block: 2rem;
+    }
+
+    .glossary-filters__inner {
+      margin-inline: 0;
+    }
+
+    .glossary-filters__letters {
+      gap: 0.375rem;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .glossary-filters__search {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .glossary-filters__clear {
+      min-width: 0;
+    }
+  }
+</style>

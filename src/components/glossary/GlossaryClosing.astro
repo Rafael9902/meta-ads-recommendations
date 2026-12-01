@@ -1,0 +1,99 @@
+---
+import CheckIcon from '@/assets/icons/check-black.svg';
+import { routes } from '@/data/site';
+---
+
+<section class="glossary-closing" aria-labelledby="glossary-closing-title">
+  <span class="glossary-closing__badge" aria-hidden="true"><CheckIcon /></span>
+  <div class="container glossary-closing__inner">
+    <h2 id="glossary-closing-title" class="glossary-closing__title">
+      ¿Listo para seguir aprendiendo?
+    </h2>
+    <p class="glossary-closing__text">
+      Vuelve a consultar este glosario cuando lo necesites mientras avanzas por los módulos de la
+      guía.
+    </p>
+  </div>
+</section>
+
+<nav class="glossary-back" aria-label="Volver">
+  <a class="glossary-back__link" href={routes.home}>Volver al inicio</a>
+</nav>
+
+<style>
+  .glossary-closing {
+    position: relative;
+    padding-block: calc(121 * var(--dpx)) calc(80 * var(--dpx));
+    background: var(--color-blue);
+    color: var(--color-white);
+    text-align: center;
+  }
+
+  /* Yellow circle overlapping the top edge of the band. */
+  .glossary-closing__badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: max(4.5rem, calc(136 * var(--dpx)));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    translate: -50% -56%;
+  }
+
+  .glossary-closing__badge :global(svg) {
+    width: 30%;
+    height: auto;
+  }
+
+  .glossary-closing__title {
+    font-size: var(--fs-h3);
+  }
+
+  .glossary-closing__text {
+    max-width: calc(782 * var(--dpx));
+    margin: calc(50 * var(--dpx)) auto 0;
+    font-size: var(--fs-sm);
+  }
+
+  .glossary-back {
+    display: grid;
+    place-items: center;
+    min-height: calc(215 * var(--dpx));
+    padding: 2rem var(--gutter);
+    background: var(--color-dark);
+  }
+
+  .glossary-back__link {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(392 * var(--dpx));
+    min-height: max(2.75rem, calc(84 * var(--dpx)));
+    padding: 0.5rem 2rem;
+    border-radius: 100px;
+    background: var(--color-yellow);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  .glossary-back__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+  }
+
+  @media (max-width: 899px) {
+    .glossary-closing {
+      padding-block: 4rem 3rem;
+    }
+
+    .glossary-closing__text {
+      margin-top: 1rem;
+    }
+  }
+</style>

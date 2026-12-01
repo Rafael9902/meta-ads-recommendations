@@ -10,7 +10,6 @@ export interface Props {
 }
 
 const { social, theme, ownerName } = Astro.props;
-const { width, height, scale = 1 } = social.box;
 const isExternal = social.href.startsWith('http');
 const label = `${socialLabels[social.network]} de ${ownerName}`;
 ---
@@ -18,21 +17,19 @@ const label = `${socialLabels[social.network]} de ${ownerName}`;
 <a
   class="social"
   href={social.href}
-  style={{ '--w': width, '--h': height, '--scale': scale }}
   {...isExternal && { target: '_blank', rel: 'noopener noreferrer' }}
 >
-  <Image class="social__icon" src={socialIcons[theme][social.network]} alt="" width={176} />
+  <Image class="social__icon" src={socialIcons[theme][social.network]} alt="" height={100} />
   <span class="visually-hidden">{label}{isExternal && ' (se abre en una pestaña nueva)'}</span>
 </a>
 
 <style>
+  /* Icons are trimmed to the glyph, so one shared height keeps them consistent and uncropped. */
   .social {
-    display: block;
-    width: calc(var(--w) * var(--dpx));
-    height: calc(var(--h) * var(--dpx));
-    min-width: 28px;
-    min-height: 28px;
-    overflow: hidden;
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: var(--radius-sm);
     transition: translate var(--duration) var(--ease);
   }
@@ -42,9 +39,8 @@ const label = `${socialLabels[social.network]} de ${ownerName}`;
   }
 
   .social__icon {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    scale: var(--scale);
+    width: auto;
+    height: max(1.75rem, calc(48 * var(--dpx)));
+    object-fit: contain;
   }
 </style>

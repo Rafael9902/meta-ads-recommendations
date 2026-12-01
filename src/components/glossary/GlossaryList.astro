@@ -1,0 +1,141 @@
+---
+import type { GlossaryTerm } from '@/data/glossary';
+import { normalizeForSearch } from '@/utils/text';
+
+interface Props {
+  groups: { letter: string; terms: GlossaryTerm[] }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<section class="glossary-list" aria-label="Términos del glosario">
+  <div class="container">
+    <p class="visually-hidden" aria-live="polite" data-glossary-status></p>
+
+    <div class="glossary-list__groups">
+    {
+      groups.map((group) => (
+        <section
+          class="glossary-list__group"
+          aria-labelledby={`letra-${group.letter}`}
+          data-letter-group={group.letter}
+        >
+          <h2 id={`letra-${group.letter}`} class="visually-hidden">
+            Letra {group.letter}
+          </h2>
+          <dl class="glossary-list__grid">
+            {group.terms.map((entry) => (
+              <div
+                class="glossary-card"
+                data-term
+                data-letter={group.letter}
+                data-search={normalizeForSearch(entry.term)}
+              >
+                <dt class="glossary-card__term">{entry.term}</dt>
+                <dd class="glossary-card__definition">{entry.definition}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+    </div>
+
+    <p class="glossary-list__empty" hidden data-glossary-empty>
+      No encontramos términos que coincidan con tu búsqueda. Prueba con otra palabra o elige una
+      letra.
+    </p>
+  </div>
+</section>
+
+<style>
+  .glossary-list {
+    padding-block: calc(108 * var(--dpx)) calc(135 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  /* Gap (not sibling margins) so hidden groups never leave space above the first visible one. */
+  .glossary-list__groups {
+    display: grid;
+    gap: calc(148 * var(--dpx));
+  }
+
+  .glossary-list__group[hidden] {
+    display: none;
+  }
+
+  .glossary-list__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(48 * var(--dpx)) calc(42 * var(--dpx));
+    /* Cards start at x=100 on the 1920px artboard (container gutter is 83). */
+    padding-inline: calc(17 * var(--dpx));
+  }
+
+  .glossary-card {
+    display: grid;
+    align-content: start;
+    gap: calc(12 * var(--dpx));
+    min-height: calc(182 * var(--dpx));
+    padding: calc(28 * var(--dpx)) calc(30 * var(--dpx));
+    border: 1px solid var(--color-text);
+    border-radius: clamp(1rem, 1.56vw, 1.875rem); /* 30 */
+  }
+
+  .glossary-card[hidden] {
+    display: none;
+  }
+
+  .glossary-card__term {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.406vw, 1.6875rem); /* 27 */
+    line-height: 1.1;
+  }
+
+  .glossary-card__definition {
+    margin: 0;
+    font-size: clamp(0.9375rem, 1.146vw, 1.375rem); /* 22 */
+  }
+
+  .glossary-list__empty {
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    background: var(--color-light);
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+
+  .glossary-list__empty[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .glossary-list__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .glossary-list {
+      padding-block: 2.5rem 3rem;
+    }
+
+    .glossary-list__groups {
+      gap: 1rem;
+    }
+
+    .glossary-card {
+      min-height: 0;
+      padding: 1.25rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .glossary-list__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

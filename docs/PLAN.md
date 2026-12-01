@@ -78,7 +78,7 @@ recommendations, M2 yellow video + blue recommendations, M2 key points in a 2×2
 | Checklist | M1, M5 | Persist in `localStorage` (`checklist:<module>`) via `src/scripts/storage.ts` |
 | Quiz | M2, M6 | Correct / try-again feedback; answers persist in `localStorage` (`quiz:<module>`) |
 | Budget calculator | M4 | daily × days, `Intl.NumberFormat('es-CO')` COP |
-| Glossary | /glosario | Live search, A–Z filter, clear |
+| Glossary | /glosario | Letter filter shows only terms starting with that letter; accent-insensitive search on term names; letter and search reset each other; "Limpiar búsqueda" resets both |
 
 ## 5. Responsive
 
@@ -101,7 +101,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
 3. Modules 2–8 — Modules 2–8 ✅ approved (M8 name pending client review)
-4. Glosario
+4. Glosario — ✅ approved
 5. Responsive / a11y / performance pass
 6. Deploy
 
@@ -113,6 +113,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 - Production domain — `recomendaciones-meta-ads.com` (set in `astro.config.mjs`); shared for now through a Cloudflare tunnel from a local machine.
 - Footer differs between frames (Home has no copyright; Module 1 has only copyright).
   Unified to: brand + links + copyright on every page.
-- Glosario label says "MÓDULO 8" — to confirm.
+- Glosario label said "MÓDULO 8" in Figma (copy-paste) — removed.
+- Glosario: Figma had the ROI and "Presupuesto total" definitions mixed up; ROI fixed, "Presupuesto total" definition written from Module 4 — to confirm.
 - Module 8 name: "Analiza tus resultados" (page) vs "Mide tus resultados" (menu) — kept as in Figma, to confirm.
 - Hosting / domain.
