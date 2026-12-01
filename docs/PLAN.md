@@ -100,19 +100,19 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
-3. Modules 2–8 — Modules 2–7 ✅ approved
+3. Modules 2–8 — Modules 2–8 ✅ approved (M8 name pending client review)
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy
 
 ## 8. Pending from the client (mocked for now)
 
-- Video URLs per module — every module uses a test YouTube video (`TEST_VIDEO_URL` in `src/data/modules.ts`).
+- Video URLs — each module has its own YouTube URL in `src/data/modules.ts`.
 - Valentina Avendaño's email — mocked in `src/data/creators.ts` (other social links come from Figma).
-- Meta policies link — real URL taken from Figma (M5). Metrics link for module 8 still to come.
+- External links — Meta policies (M5) and metrics video (M8) taken from Figma.
 - Production domain — `recomendaciones-meta-ads.com` (set in `astro.config.mjs`); shared for now through a Cloudflare tunnel from a local machine.
 - Footer differs between frames (Home has no copyright; Module 1 has only copyright).
   Unified to: brand + links + copyright on every page.
 - Glosario label says "MÓDULO 8" — to confirm.
-- Module 8 name: "Analiza tus resultados" (page) vs "Mide tus resultados" (menu) — to confirm.
+- Module 8 name: "Analiza tus resultados" (page) vs "Mide tus resultados" (menu) — kept as in Figma, to confirm.
 - Hosting / domain.

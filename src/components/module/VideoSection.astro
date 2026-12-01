@@ -97,6 +97,16 @@ const { url, title, tone = 'blue', cta } = Astro.props;
     transition: transform var(--duration) var(--ease);
   }
 
+  /* On the yellow band the button turns blue and the white arrow is dropped (Module 8). */
+  .video-section[data-tone='yellow'] .video-section__cta-link {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  .video-section[data-tone='yellow'] .video-section__cta-arrow {
+    display: none;
+  }
+
   .video-section__cta-link:hover {
     transform: translateY(-2px);
   }

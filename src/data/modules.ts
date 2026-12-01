@@ -1,6 +1,3 @@
-// MOCK: test video used by every module until the real videos are provided.
-const TEST_VIDEO_URL = 'https://youtu.be/heNNrEaCp_M';
-
 export interface Module {
   number: number;
   slug: string;
@@ -21,7 +18,7 @@ export const modules: Module[] = [
     title: 'Configura tu cuenta publicitaria',
     menuTitle: 'Configura tu cuenta',
     summary: 'Cómo crear y preparar tu cuenta publicitaria.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/heNNrEaCp_M',
   },
   {
     number: 2,
@@ -78,7 +75,7 @@ export const modules: Module[] = [
     title: 'Analiza tus resultados',
     menuTitle: 'Mide tus resultados',
     summary: 'Cómo medir tus anuncios y mejorar sus resultados.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/riQLQI0MJZ0',
   },
 ];
 

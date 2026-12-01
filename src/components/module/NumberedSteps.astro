@@ -7,8 +7,9 @@ interface Props {
   /**
    * `pills`: gray pills in two columns read top-to-bottom, on white (Module 5).
    * `tiles`: blue tiles in a white frame, three columns read left-to-right, on gray (Module 7).
+   * `cards`: gray cards with a big blue number and a yellow offset shadow, last row centered (Module 8).
    */
-  layout?: 'pills' | 'tiles';
+  layout?: 'pills' | 'tiles' | 'cards';
 }
 
 const { content, layout = 'pills' } = Astro.props;
@@ -134,6 +135,51 @@ const rows = Math.ceil(steps.length / 2);
     font-size: var(--fs-xs);
   }
 
+  /* ---- Cards (Module 8) ---- */
+  [data-layout='cards'] {
+    padding-block: calc(113 * var(--dpx)) calc(150 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  [data-layout='cards'] .steps__title {
+    /* Title starts at x=113 on the 1920px artboard (container gutter is 83). */
+    padding-left: calc(30 * var(--dpx));
+  }
+
+  /* Flex-wrap centers the incomplete last row (4 + 3 in the design). */
+  [data-layout='cards'] .steps__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(71 * var(--dpx)) calc(47 * var(--dpx));
+    margin-top: calc(86 * var(--dpx));
+  }
+
+  [data-layout='cards'] .step {
+    flex: 0 1 calc(389 * var(--dpx));
+  }
+
+  [data-layout='cards'] .step__body {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(48 * var(--dpx));
+    min-height: calc(295 * var(--dpx));
+    padding: calc(40 * var(--dpx)) calc(40 * var(--dpx)) calc(32 * var(--dpx));
+    border-radius: clamp(1rem, 1.56vw, 1.875rem); /* 30 */
+    background: var(--color-light);
+    box-shadow: calc(16 * var(--dpx)) calc(21 * var(--dpx)) 0 var(--color-yellow);
+    text-align: center;
+  }
+
+  [data-layout='cards'] .step__number {
+    font-size: var(--fs-h3);
+    color: var(--color-blue);
+  }
+
+  [data-layout='cards'] .step__text {
+    font-size: var(--fs-sm);
+  }
+
   @media (max-width: 1099px) {
     [data-layout='tiles'] .steps__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,11 +223,25 @@ const rows = Math.ceil(steps.length / 2);
       gap: 1rem;
       padding-inline: 1.25rem;
     }
+    [data-layout='cards'] .step {
+      flex-basis: calc(50% - 0.75rem);
+    }
+
+    [data-layout='cards'] .step__body {
+      gap: 0.75rem;
+      min-height: 0;
+      padding: 1.25rem 1rem;
+      box-shadow: 0.5rem 0.5rem 0 var(--color-yellow);
+    }
   }
 
   @media (max-width: 599px) {
     [data-layout='tiles'] .steps__list {
       grid-template-columns: 1fr;
+    }
+
+    [data-layout='cards'] .step {
+      flex-basis: 100%;
     }
   }
 </style>

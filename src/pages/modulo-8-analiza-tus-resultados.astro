@@ -1,0 +1,24 @@
+---
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import Recommendations from '@/components/module/Recommendations.astro';
+import KeyPoints from '@/components/module/KeyPoints.astro';
+import NumberedSteps from '@/components/module/NumberedSteps.astro';
+import { getModule } from '@/data/modules';
+import {
+  intro,
+  metricsLink,
+  effectiveCampaign,
+  keyPoints,
+  recommendations,
+  nextCampaignTips,
+} from '@/data/content/modulo-8';
+
+const module = getModule(8);
+---
+
+<ModuleLayout module={module} intro={intro} videoTone="yellow" videoCta={metricsLink}>
+  <Recommendations content={effectiveCampaign} tone="white" layout="cards" />
+  <KeyPoints content={keyPoints} accent="yellow" cardTone="white" />
+  <Recommendations content={recommendations} tone="blue" itemTone="white" />
+  <NumberedSteps content={nextCampaignTips} layout="cards" />
+</ModuleLayout>

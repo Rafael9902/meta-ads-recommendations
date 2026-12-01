@@ -6,22 +6,36 @@ import type { RecommendationsBlock } from '@/data/content/types';
 
 interface Props {
   content: RecommendationsBlock;
-  /** `yellow`: yellow band with blue checks. `blue`: blue band, white title, yellow checks. */
-  tone?: 'yellow' | 'blue';
-  /** Item card fill. With `white` cards the checks are blue on either band (Module 5). */
+  /** Section background; on `blue` the title is white. */
+  tone?: 'yellow' | 'blue' | 'white';
+  /** Item card fill. */
   itemTone?: 'light' | 'white';
+  /** Check color. Defaults to yellow on the blue band and blue elsewhere. */
+  checkColor?: 'blue' | 'yellow';
+  /**
+   * `list`: one full-width card per line (recommendations).
+   * `cards`: two columns of cards with a blue offset shadow (Module 8 "¿Cómo saber…?").
+   */
+  layout?: 'list' | 'cards';
 }
 
-const { content, tone = 'yellow', itemTone = 'light' } = Astro.props;
+const {
+  content,
+  tone = 'yellow',
+  itemTone = 'light',
+  checkColor = tone === 'blue' ? 'yellow' : 'blue',
+  layout = 'list',
+} = Astro.props;
 const { title, items } = content;
 const headingId = `${slugify(title)}-title`;
-const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : CheckBlueIcon;
+const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
 ---
 
 <section
   class="recommendations"
   data-tone={tone}
   data-item-tone={itemTone}
+  data-layout={layout}
   aria-labelledby={headingId}
 >
   <div class="container">
@@ -48,6 +62,10 @@ const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : Ch
 
   .recommendations[data-tone='blue'] {
     background: var(--color-blue);
+  }
+
+  .recommendations[data-tone='white'] {
+    background: var(--color-white);
   }
 
   .recommendations[data-tone='blue'] .section-title {
@@ -89,6 +107,31 @@ const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : Ch
     min-width: 1.25rem;
   }
 
+  /* ---- Cards layout (Module 8) ---- */
+  [data-layout='cards'] {
+    padding-block: calc(102 * var(--dpx)) calc(114 * var(--dpx));
+  }
+
+  [data-layout='cards'] .section-title {
+    /* Title starts at x=142 on the 1920px artboard (container gutter is 83). */
+    padding-left: calc(59 * var(--dpx));
+  }
+
+  [data-layout='cards'] .recommendations__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(63 * var(--dpx)) calc(91 * var(--dpx));
+    margin: calc(90 * var(--dpx)) 0 0;
+    padding-inline: calc(66 * var(--dpx)) calc(82 * var(--dpx));
+  }
+
+  [data-layout='cards'] .recommendation {
+    gap: calc(40 * var(--dpx));
+    min-height: calc(134 * var(--dpx));
+    padding-left: calc(51 * var(--dpx));
+    box-shadow: calc(16 * var(--dpx)) calc(19 * var(--dpx)) 0 var(--color-blue);
+    font-size: var(--fs-md);
+  }
+
   @media (max-width: 899px) {
     .recommendations {
       padding-block: 3rem;
@@ -102,6 +145,25 @@ const CheckIcon = tone === 'blue' && itemTone === 'light' ? CheckYellowIcon : Ch
     .recommendation {
       gap: 0.75rem;
       padding: 1rem 1.25rem;
+    }
+
+    .recommendations[data-layout='cards'] {
+      padding-block: 3rem;
+    }
+
+    [data-layout='cards'] .section-title {
+      padding-left: 0;
+    }
+
+    [data-layout='cards'] .recommendations__list {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      padding-inline: 0 0.5rem;
+    }
+
+    [data-layout='cards'] .recommendation {
+      box-shadow: 0.5rem 0.5rem 0 var(--color-blue);
     }
   }
 </style>
