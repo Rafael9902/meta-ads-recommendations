@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 /** Shapes of the content blocks shared by the module pages. */
 
 export interface KeyPoint {
@@ -31,6 +33,8 @@ export interface ChecklistBlock {
 export interface QuizOption {
   label: string;
   correct?: boolean;
+  /** Optional photo answer; when present the option is shown as an image card. */
+  image?: { src: ImageMetadata; alt: string };
 }
 
 export interface QuizQuestion {
@@ -41,7 +45,7 @@ export interface QuizQuestion {
 
 export interface QuizBlock {
   title: string;
-  intro: string;
+  intro?: string;
   questions: QuizQuestion[];
 }
 

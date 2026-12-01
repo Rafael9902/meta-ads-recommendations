@@ -59,7 +59,7 @@ wrapping the module's own sections from `src/components/module/`. The text lives
 | `KeyPoints` | "Qué debes tener en cuenta" cards |
 | `Recommendations` | Yellow band with check list |
 | `Checklist` | Checklist saved in `localStorage` |
-| `Quiz` | "Juega y Aprende" (one or more correct options per question) |
+| `Quiz` | "Juega y Aprende" (M2) / "Actividad interactiva" (M6, `variant="activity"`, photo answers) |
 | `ComparisonTable` | Real `<table>` comparing options; stacked cards on phones (M4 budget types) |
 | `BudgetCalculator` | Daily COP × days form with live thousands formatting (M4, Figma node `182:52`) |
 | `NumberedSteps` | Numbered steps in two columns (M5 "¿Qué hacer si Meta rechaza tu anuncio?") |
@@ -75,8 +75,8 @@ recommendations, M2 yellow video + blue recommendations, M2 key points in a 2×2
 |---|---|---|
 | Page navigation | Global | Astro `ClientRouter`: swaps pages without reload + view-transition animation; links prefetched on hover |
 | Menu drawer | Global | Open/close, Esc, focus trap |
-| Checklist | M1, M5 | Persist in `localStorage` |
-| Quiz | M2 | Correct / try-again feedback |
+| Checklist | M1, M5 | Persist in `localStorage` (`checklist:<module>`) via `src/scripts/storage.ts` |
+| Quiz | M2, M6 | Correct / try-again feedback; answers persist in `localStorage` (`quiz:<module>`) |
 | Budget calculator | M4 | daily × days, `Intl.NumberFormat('es-CO')` COP |
 | Glossary | /glosario | Live search, A–Z filter, clear |
 
@@ -100,7 +100,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
-3. Modules 2–8 — Modules 2–5 ✅ approved
+3. Modules 2–8 — Modules 2–6 ✅ approved
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy

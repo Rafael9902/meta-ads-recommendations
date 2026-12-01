@@ -61,7 +61,7 @@ export const modules: Module[] = [
     title: 'Crea contenido atractivo',
     menuTitle: 'Crear contenido atractivo',
     summary: 'Cómo crear anuncios atractivos para tu restaurante.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/tSi6Dn1H36Y',
   },
   {
     number: 7,

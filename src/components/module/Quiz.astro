@@ -1,31 +1,44 @@
 ---
+import { Image } from 'astro:assets';
 import { slugify } from '@/utils/slug';
 import type { QuizBlock } from '@/data/content/types';
 
 interface Props {
   content: QuizBlock;
+  /**
+   * `compact`: gray cards on white with white answer pills (Module 2 "Juega y Aprende").
+   * `activity`: white cards on gray, larger prompts, gray pills (Module 6 "Actividad interactiva").
+   */
+  variant?: 'compact' | 'activity';
+  /** Unique key used to remember the visitor's answers in this browser. */
+  storageKey: string;
 }
 
-const { title, intro, questions } = Astro.props.content;
+const { content, variant = 'compact', storageKey } = Astro.props;
+const { title, intro, questions } = content;
 const headingId = `${slugify(title)}-title`;
 ---
 
-<section class="quiz" aria-labelledby={headingId}>
+<section class="quiz" data-variant={variant} aria-labelledby={headingId}>
   <div class="container">
-    <div class="quiz__inner">
+    <div class="quiz__inner" data-quiz={storageKey}>
       <h2 id={headingId} class="section-title quiz__title">{title}</h2>
-      <p class="quiz__intro">{intro}</p>
+      {intro && <p class="quiz__intro">{intro}</p>}
 
       <ol class="quiz__questions" role="list">
         {
           questions.map((question, index) => {
-            const promptId = `quiz-q${index + 1}`;
+            const promptId = `${headingId}-q${index + 1}`;
+            const withImages = question.options.some((option) => option.image);
             return (
               <li class="quiz__card" role="group" aria-labelledby={promptId} data-quiz-question>
                 <h3 id={promptId} class="quiz__prompt">
                   {index + 1}. {question.prompt}
                 </h3>
-                <ul class="quiz__options" role="list">
+                <ul
+                  class:list={['quiz__options', { 'quiz__options--images': withImages }]}
+                  role="list"
+                >
                   {question.options.map((option) => (
                     <li>
                       <button
@@ -33,8 +46,19 @@ const headingId = `${slugify(title)}-title`;
                         type="button"
                         data-correct={String(Boolean(option.correct))}
                       >
-                        <span class="quiz__label">{option.label}</span>
-                        <span class="quiz__feedback" aria-hidden="true" />
+                        {option.image && (
+                          <Image
+                            class="quiz__image"
+                            src={option.image.src}
+                            alt={option.image.alt}
+                            widths={[340, 680, 1020]}
+                            sizes="(max-width: 699px) 90vw, 36vw"
+                          />
+                        )}
+                        <span class="quiz__bar">
+                          <span class="quiz__label">{option.label}</span>
+                          <span class="quiz__feedback" aria-hidden="true" />
+                        </span>
                       </button>
                     </li>
                   ))}
@@ -45,6 +69,11 @@ const headingId = `${slugify(title)}-title`;
           })
         }
       </ol>
+
+      <div class="quiz__footer">
+        <button class="quiz__reset" type="button" data-quiz-reset hidden>Reiniciar actividad</button>
+        <p class="visually-hidden" aria-live="polite" data-quiz-reset-status></p>
+      </div>
     </div>
   </div>
 </section>
@@ -58,13 +87,53 @@ const headingId = `${slugify(title)}-title`;
 
 <style>
   .quiz {
+    --section-bg: var(--color-white);
+    --card-bg: var(--color-light);
+    --bar-bg: var(--color-white);
+
     padding-block: calc(122 * var(--dpx)) calc(98 * var(--dpx));
-    background: var(--color-white);
+    background: var(--section-bg);
+  }
+
+  .quiz[data-variant='activity'] {
+    --section-bg: var(--color-light);
+    --card-bg: var(--color-white);
+    --bar-bg: var(--color-light);
+
+    padding-block: calc(123 * var(--dpx)) calc(160 * var(--dpx));
   }
 
   .quiz__inner {
     /* Title starts at x=127 on the 1920px artboard (container gutter is 83). */
     padding-inline: calc(44 * var(--dpx));
+  }
+
+  .quiz__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: calc(32 * var(--dpx));
+  }
+
+  .quiz__reset {
+    min-height: max(2.75rem, calc(64 * var(--dpx)));
+    padding: 0.5rem calc(40 * var(--dpx));
+    border: 2px solid var(--color-blue);
+    border-radius: 100px;
+    background: var(--color-white);
+    font-size: var(--fs-xs);
+    color: var(--color-blue);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  .quiz__reset:hover {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  .quiz__reset[hidden] {
+    display: none;
   }
 
   .quiz__intro {
@@ -81,7 +150,7 @@ const headingId = `${slugify(title)}-title`;
   .quiz__card {
     padding: calc(45 * var(--dpx)) calc(40 * var(--dpx)) calc(56 * var(--dpx));
     border-radius: clamp(1.5rem, 3.125vw, 3.75rem); /* 60 */
-    background: var(--color-light);
+    background: var(--card-bg);
   }
 
   .quiz__prompt {
@@ -96,24 +165,54 @@ const headingId = `${slugify(title)}-title`;
     margin-top: calc(44 * var(--dpx));
   }
 
+  /* Photo answers: two image cards side by side. */
+  .quiz__options--images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(116 * var(--dpx));
+    max-width: calc(1476 * var(--dpx));
+    margin-inline: auto;
+  }
+
   .quiz__option {
+    display: grid;
+    gap: calc(38 * var(--dpx));
+    width: 100%;
+    text-align: left;
+  }
+
+  .quiz__image {
+    width: 100%;
+    aspect-ratio: 680 / 560;
+    object-fit: cover;
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .quiz__option:hover .quiz__image {
+    transform: scale(1.01);
+  }
+
+  .quiz__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    width: 100%;
     min-height: max(2.75rem, calc(68 * var(--dpx)));
     padding: 0.5rem calc(36 * var(--dpx)) 0.5rem calc(51 * var(--dpx));
     border: 2px solid transparent;
     border-radius: 100px;
-    background: var(--color-white);
+    background: var(--bar-bg);
     font-size: var(--fs-sm);
-    text-align: left;
     transition: border-color var(--duration) var(--ease);
   }
 
-  .quiz__option:hover {
+  .quiz__option:hover .quiz__bar {
     border-color: var(--color-gray);
+  }
+
+  .quiz__options--images .quiz__label {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
   }
 
   .quiz__feedback {
@@ -121,7 +220,7 @@ const headingId = `${slugify(title)}-title`;
     color: var(--color-dark);
   }
 
-  .quiz__option[data-state='correct'] {
+  .quiz__option[data-state='correct'] .quiz__bar {
     border-color: var(--color-blue);
   }
 
@@ -129,8 +228,48 @@ const headingId = `${slugify(title)}-title`;
     color: var(--color-blue);
   }
 
+  /* ---- Activity variant (Module 6) ---- */
+  [data-variant='activity'] .quiz__inner {
+    padding-inline: 0;
+  }
+
+  [data-variant='activity'] .quiz__title {
+    padding-left: calc(9 * var(--dpx));
+  }
+
+  [data-variant='activity'] .quiz__questions {
+    gap: calc(61 * var(--dpx));
+    margin-top: calc(46 * var(--dpx));
+    margin-inline: calc(-15 * var(--dpx));
+  }
+
+  [data-variant='activity'] .quiz__card {
+    padding: calc(45 * var(--dpx)) calc(55 * var(--dpx)) calc(75 * var(--dpx));
+    border-radius: clamp(1.5rem, 2.6vw, 3.125rem); /* 50 */
+  }
+
+  [data-variant='activity'] .quiz__prompt {
+    padding-left: calc(52 * var(--dpx));
+    font-size: var(--fs-lg);
+  }
+
+  [data-variant='activity'] .quiz__options {
+    gap: calc(18 * var(--dpx));
+    margin-top: calc(50 * var(--dpx));
+  }
+
+  [data-variant='activity'] .quiz__options--images {
+    gap: calc(116 * var(--dpx));
+  }
+
+  [data-variant='activity'] .quiz__bar {
+    min-height: max(2.75rem, calc(82 * var(--dpx)));
+    padding-left: calc(61 * var(--dpx));
+  }
+
   @media (max-width: 899px) {
-    .quiz {
+    .quiz,
+    .quiz[data-variant='activity'] {
       padding-block: 3rem;
     }
 
@@ -142,26 +281,55 @@ const headingId = `${slugify(title)}-title`;
       margin-top: 0.75rem;
     }
 
-    .quiz__questions {
+    .quiz__questions,
+    [data-variant='activity'] .quiz__questions {
       gap: 1rem;
-      margin-top: 1.5rem;
+      margin: 1.5rem 0 0;
     }
 
-    .quiz__card {
+    .quiz__card,
+    [data-variant='activity'] .quiz__card {
       padding: 1.25rem 1rem 1.5rem;
     }
 
-    .quiz__prompt {
+    .quiz__prompt,
+    [data-variant='activity'] .quiz__prompt {
       padding-left: 0.25rem;
     }
 
-    .quiz__options {
+    .quiz__options,
+    [data-variant='activity'] .quiz__options {
       gap: 0.5rem;
       margin-top: 1rem;
     }
 
+    .quiz__options--images,
+    [data-variant='activity'] .quiz__options--images {
+      gap: 1rem;
+    }
+
     .quiz__option {
+      gap: 0.5rem;
+    }
+
+    .quiz__bar,
+    [data-variant='activity'] .quiz__bar {
       padding-inline: 1.25rem;
+    }
+
+    .quiz__footer {
+      margin-top: 1rem;
+    }
+
+    .quiz__reset {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 499px) {
+    .quiz__options--images,
+    [data-variant='activity'] .quiz__options--images {
+      grid-template-columns: 1fr;
     }
   }
 </style>

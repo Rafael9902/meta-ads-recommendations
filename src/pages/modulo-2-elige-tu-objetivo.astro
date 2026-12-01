@@ -12,5 +12,5 @@ const module = getModule(2);
 <ModuleLayout module={module} intro={intro} videoTone="yellow">
   <KeyPoints content={keyPoints} layout="grid" accent="blue" tone="white" />
   <Recommendations content={recommendations} tone="blue" />
-  <Quiz content={quiz} />
+  <Quiz content={quiz} storageKey={module.slug} />
 </ModuleLayout>
