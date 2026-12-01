@@ -60,6 +60,8 @@ wrapping the module's own sections from `src/components/module/`. The text lives
 | `Recommendations` | Yellow band with check list |
 | `Checklist` | Checklist saved in `localStorage` |
 | `Quiz` | "Juega y Aprende" (one or more correct options per question) |
+| `ComparisonTable` | Real `<table>` comparing options; stacked cards on phones (M4 budget types) |
+| `BudgetCalculator` | Daily COP × days form with live thousands formatting (M4, Figma node `182:52`) |
 | `DetailCards` | White cards with yellow title strip, paragraphs and optional note (M3 segmentation types) |
 | `ModuleNav` | "Página Inicio" / "Módulo anterior" / "Siguiente módulo" |
 
@@ -97,7 +99,7 @@ dev server (`pnpm dev --port 4322`); the public tunnel serves the last approved 
 
 1. Setup + shared shell (header, menu, footer) + **Home** — ✅ approved
 2. Module 1 (defines the module template) — ✅ approved
-3. Modules 2–8 — Module 2 ✅ approved · Module 3 ✅ built, awaiting review
+3. Modules 2–8 — Modules 2–4 ✅ approved
 4. Glosario
 5. Responsive / a11y / performance pass
 6. Deploy

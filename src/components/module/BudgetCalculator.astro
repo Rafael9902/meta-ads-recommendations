@@ -1,0 +1,300 @@
+---
+import ArrowIcon from '@/assets/icons/arrow-button.svg';
+import type { BudgetCalculatorCopy } from '@/data/content/types';
+
+interface Props {
+  copy: BudgetCalculatorCopy;
+}
+
+const { title, intro, dailyLabel, daysLabel, submitLabel } = Astro.props.copy;
+---
+
+<section class="calculator-section" aria-labelledby="calculator-title">
+  <div class="container">
+    <form class="calculator" data-budget-calculator>
+      <div class="calculator__intro">
+        <h2 id="calculator-title" class="calculator__title">{title}</h2>
+        <p>{intro}</p>
+      </div>
+
+      <div class="calculator__body">
+        <div class="calculator__fields">
+          <div class="calculator__field">
+            <label for="calculator-daily">{dailyLabel}</label>
+            <div class="calculator__input">
+              <input
+                id="calculator-daily"
+                name="daily"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="0"
+                required
+                aria-describedby="calculator-daily-unit"
+              />
+              <span id="calculator-daily-unit">COP</span>
+            </div>
+          </div>
+
+          <div class="calculator__field">
+            <label for="calculator-days">{daysLabel}</label>
+            <div class="calculator__input">
+              <input
+                id="calculator-days"
+                name="days"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="365"
+                step="1"
+                placeholder="0"
+                required
+                aria-describedby="calculator-days-unit"
+              />
+              <span id="calculator-days-unit">días</span>
+            </div>
+          </div>
+
+          <button class="calculator__submit" type="submit">
+            {submitLabel}
+            <ArrowIcon class="calculator__submit-icon" aria-hidden="true" />
+          </button>
+        </div>
+
+        <output class="calculator__result" for="calculator-daily calculator-days" aria-live="polite">
+          <div class="calculator__summary-row">
+            <span>Inversión diaria</span>
+            <strong data-result="daily">$0 COP</strong>
+          </div>
+          <div class="calculator__summary-stack">
+            <span>Duración de la campaña</span>
+            <strong class="calculator__days" data-result="days">0 días</strong>
+          </div>
+          <hr class="calculator__divider" />
+          <div class="calculator__total">
+            <span class="calculator__total-label">Inversión publicitaria estimada</span>
+            <p class="calculator__total-value">
+              <span data-result="total">$0</span>
+              <small>COP</small>
+            </p>
+          </div>
+        </output>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { onPageLoad } from '@/scripts/lifecycle';
+  import { initBudgetCalculators } from '@/scripts/budget-calculator';
+
+  onPageLoad(initBudgetCalculators);
+</script>
+
+<style>
+  .calculator-section {
+    /* The Figma component is drawn at 1024px; on the 1920px page it fills the section at 1.6×. */
+    --k: max(0.9px, calc(1.6 * var(--dpx)));
+
+    padding-block: calc(142 * var(--dpx));
+    background: var(--color-light);
+  }
+
+  .calculator {
+    display: grid;
+    gap: calc(28 * var(--k));
+    max-width: calc(1024 * var(--k));
+    margin-inline: auto;
+    padding: calc(32 * var(--k));
+    border: 1px solid var(--color-border);
+    border-radius: calc(24 * var(--k));
+    background: var(--color-white);
+    color: var(--color-dark);
+  }
+
+  .calculator__intro {
+    display: grid;
+    gap: calc(16 * var(--k));
+    font-size: calc(16 * var(--k));
+    line-height: 1.6;
+  }
+
+  .calculator__title {
+    font-size: calc(32 * var(--k));
+    line-height: 1.2;
+  }
+
+  .calculator__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(40 * var(--k));
+    align-items: start;
+  }
+
+  .calculator__fields {
+    display: grid;
+    gap: calc(24 * var(--k));
+    justify-items: start;
+  }
+
+  .calculator__field {
+    display: grid;
+    gap: calc(10 * var(--k));
+    width: 100%;
+    font-size: calc(15 * var(--k));
+    line-height: 1.5;
+  }
+
+  .calculator__field label {
+    font-weight: 600;
+  }
+
+  .calculator__input {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--k));
+    height: calc(56 * var(--k));
+    padding-inline: calc(16 * var(--k));
+    border: 1px solid var(--color-blue);
+    border-radius: calc(12 * var(--k));
+    background: var(--color-white);
+  }
+
+  .calculator__input:focus-within {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  .calculator__input input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: calc(18 * var(--k));
+    color: var(--color-dark);
+    outline: none;
+    appearance: textfield;
+  }
+
+  .calculator__input input::-webkit-inner-spin-button,
+  .calculator__input input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+
+  .calculator__input span {
+    font-size: calc(14 * var(--k));
+    color: var(--color-gray-dark);
+  }
+
+  .calculator__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(12 * var(--k));
+    padding: calc(18 * var(--k)) calc(24 * var(--k));
+    border-radius: calc(12 * var(--k));
+    background: var(--color-yellow);
+    font-size: calc(16 * var(--k));
+    font-weight: 600;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .calculator__submit:hover {
+    transform: translateY(-2px);
+  }
+
+  .calculator__submit-icon {
+    width: calc(20 * var(--k));
+    height: auto;
+  }
+
+  .calculator__result {
+    display: grid;
+    gap: calc(24 * var(--k));
+    padding: calc(28 * var(--k));
+    border-radius: calc(12 * var(--k));
+    background: var(--color-blue-soft);
+    font-size: calc(14 * var(--k));
+  }
+
+  .calculator__summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .calculator__summary-row strong {
+    font-size: calc(15 * var(--k));
+  }
+
+  .calculator__summary-stack {
+    display: grid;
+    gap: calc(8 * var(--k));
+  }
+
+  .calculator__days {
+    font-size: calc(18 * var(--k));
+  }
+
+  .calculator__divider {
+    height: 1px;
+    border: 0;
+    background: var(--color-blue);
+    opacity: 0.25;
+  }
+
+  .calculator__total {
+    display: grid;
+    gap: calc(12 * var(--k));
+  }
+
+  .calculator__total-label {
+    font-size: calc(15 * var(--k));
+    font-weight: 600;
+  }
+
+  .calculator__total-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(8 * var(--k));
+    font-family: var(--font-display);
+    font-size: calc(42 * var(--k));
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .calculator__total-value small {
+    font-family: var(--font-body);
+    font-size: calc(15 * var(--k));
+    font-weight: 600;
+  }
+
+  @media (max-width: 899px) {
+    .calculator-section {
+      --k: 1px;
+      padding-block: 3rem;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .calculator {
+      padding: 1.25rem;
+    }
+
+    .calculator__body {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .calculator__submit {
+      justify-self: stretch;
+      justify-content: center;
+    }
+
+    /* Keeps "$1.800.000 COP" on one line on phones. */
+    .calculator__total-value {
+      font-size: 2.125rem;
+    }
+  }
+</style>

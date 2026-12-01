@@ -1,0 +1,158 @@
+---
+import type { ComparisonBlock } from '@/data/content/types';
+
+interface Props {
+  content: ComparisonBlock;
+}
+
+const { title, columns, rows } = Astro.props.content;
+---
+
+<section class="comparison" aria-labelledby="comparison-title">
+  <div class="container">
+    <h2 id="comparison-title" class="section-title comparison__title">{title}</h2>
+
+    <table class="comparison__table" aria-labelledby="comparison-title">
+      <colgroup>
+        <col class="comparison__col-label" />
+        {columns.map(() => <col />)}
+      </colgroup>
+      <thead>
+        <tr>
+          <td></td>
+          {columns.map((column) => <th scope="col">{column}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {row.cells.map((cell, index) => (
+                <td data-label={columns[index]}>{cell}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .comparison {
+    padding-block: calc(80 * var(--dpx)) calc(137 * var(--dpx));
+    background: var(--color-white);
+  }
+
+  .comparison__title {
+    text-align: center;
+  }
+
+  .comparison__table {
+    width: 100%;
+    max-width: calc(1662 * var(--dpx));
+    margin: calc(50 * var(--dpx)) auto 0;
+    border-collapse: separate;
+    border-spacing: 0 calc(8 * var(--dpx));
+  }
+
+  /* Label column ends at x≈685 of the 1920px artboard; option columns are centered after it. */
+  .comparison__col-label {
+    width: 33%;
+  }
+
+  .comparison__table th,
+  .comparison__table td {
+    height: calc(100 * var(--dpx));
+    padding: 0.5rem 1rem;
+    background: var(--color-light);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .comparison__table th {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-md);
+  }
+
+  .comparison__table td {
+    font-size: var(--fs-xs);
+  }
+
+  .comparison__table tbody th {
+    padding-left: calc(56 * var(--dpx));
+    text-align: left;
+  }
+
+  /* Rounded "bar" per row: round the outer cells only. */
+  .comparison__table tr > :first-child {
+    border-radius: clamp(0.75rem, 1.04vw, 1.25rem) 0 0 clamp(0.75rem, 1.04vw, 1.25rem);
+  }
+
+  .comparison__table tr > :last-child {
+    border-radius: 0 clamp(0.75rem, 1.04vw, 1.25rem) clamp(0.75rem, 1.04vw, 1.25rem) 0;
+  }
+
+  @media (max-width: 899px) {
+    .comparison {
+      padding-block: 3rem;
+    }
+
+    .comparison__table {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* Phones: one card per row, each value labeled with its column. */
+  @media (max-width: 699px) {
+    .comparison__table,
+    .comparison__table tbody,
+    .comparison__table tr,
+    .comparison__table th,
+    .comparison__table td {
+      display: block;
+    }
+
+    .comparison__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .comparison__table tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .comparison__table tr {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--color-light);
+    }
+
+    .comparison__table tr > :first-child,
+    .comparison__table tr > :last-child {
+      border-radius: 0;
+    }
+
+    .comparison__table th,
+    .comparison__table td {
+      height: auto;
+      padding: 0.75rem 1.25rem;
+      text-align: left;
+    }
+
+    .comparison__table tbody th {
+      padding: 1rem 1.25rem 0.25rem;
+    }
+
+    .comparison__table td::before {
+      content: attr(data-label) ': ';
+      font-family: var(--font-display);
+    }
+  }
+</style>

@@ -45,7 +45,7 @@ export const modules: Module[] = [
     title: 'Define tu presupuesto',
     menuTitle: 'Define tu presupuesto',
     summary: 'Cómo definir tu presupuesto para anuncios y campañas.',
-    videoUrl: TEST_VIDEO_URL,
+    videoUrl: 'https://youtu.be/4N1iwQxiHrs',
   },
   {
     number: 5,

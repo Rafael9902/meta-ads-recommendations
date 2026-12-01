@@ -49,3 +49,18 @@ export interface DetailCardsBlock {
   title: string;
   cards: DetailCard[];
 }
+
+export interface ComparisonBlock {
+  title: string;
+  /** Column headings, one per compared option (the first column holds the row labels). */
+  columns: string[];
+  rows: { label: string; cells: string[] }[];
+}
+
+export interface BudgetCalculatorCopy {
+  title: string;
+  intro: string;
+  dailyLabel: string;
+  daysLabel: string;
+  submitLabel: string;
+}

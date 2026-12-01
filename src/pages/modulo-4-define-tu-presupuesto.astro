@@ -1,0 +1,24 @@
+---
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import ComparisonTable from '@/components/module/ComparisonTable.astro';
+import KeyPoints from '@/components/module/KeyPoints.astro';
+import Recommendations from '@/components/module/Recommendations.astro';
+import BudgetCalculator from '@/components/module/BudgetCalculator.astro';
+import { getModule } from '@/data/modules';
+import {
+  intro,
+  budgetTypes,
+  keyPoints,
+  recommendations,
+  calculator,
+} from '@/data/content/modulo-4';
+
+const module = getModule(4);
+---
+
+<ModuleLayout module={module} intro={intro} videoTone="yellow">
+  <ComparisonTable content={budgetTypes} />
+  <KeyPoints content={keyPoints} accent="blue" />
+  <Recommendations content={recommendations} tone="blue" />
+  <BudgetCalculator copy={calculator} />
+</ModuleLayout>
