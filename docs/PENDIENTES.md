@@ -10,7 +10,6 @@ Estado al 1 de diciembre de 2026: **todas las páginas del diseño de Figma est�
 |---|---|
 | **Nombre del Módulo 8** | La página dice "Analiza tus resultados" y el menú dice "Mide tus resultados". Pendiente de revisión. |
 | **Definición de "Presupuesto total"** (Glosario) | En Figma tenía por error el texto del ROI. Redactamos una a partir de la tabla del Módulo 4; hay que confirmarla. |
-| **Videos** | La mayoría de los enlaces parecen videos musicales (Vevo). Confirmar si son los videos finales o todavía de prueba. |
 | **Cuadros amarillos de las tarjetas** | En Figma están vacíos. ¿Deberían llevar íconos? |
 | **Correcciones de texto** | Se corrigieron tildes, gramática, errores de copiado en el Glosario y la etiqueta "MÓDULO 8" del Glosario. Conviene que las autoras las lean una vez. |
 
