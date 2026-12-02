@@ -6,6 +6,16 @@ import Creators from '@/components/home/Creators.astro';
 import { site } from '@/data/site';
 import { modules, moduleHref } from '@/data/modules';
 
+// Lets Google show the guide's name instead of the bare domain in search results.
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: site.shortName,
+  url: new URL('/', Astro.site).href,
+  inLanguage: site.lang,
+};
+
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
@@ -22,7 +32,7 @@ const courseJsonLd = {
 };
 ---
 
-<BaseLayout jsonLd={[courseJsonLd]}>
+<BaseLayout jsonLd={[websiteJsonLd, courseJsonLd]}>
   <Hero />
   <Purpose />
   <Creators />
