@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import guideCover from '@/assets/images/videos/portada-guia.jpg';
+import type { MaterialIconName } from '@/components/icons/material';
 
 export interface Module {
   number: number;
@@ -17,6 +18,8 @@ export interface Module {
    * the cover (the cover uploaded to YouTube is smaller than 1280px). Others use YouTube's.
    */
   videoCover?: ImageMetadata;
+  /** Icon on the module's card on the home page. */
+  icon: MaterialIconName;
 }
 
 export const modules: Module[] = [
@@ -27,6 +30,7 @@ export const modules: Module[] = [
     menuTitle: 'Configura tu cuenta',
     summary: 'Cómo crear y preparar tu cuenta publicitaria.',
     videoUrl: 'https://youtu.be/UDCp3hzwjrU',
+    icon: 'settings',
   },
   {
     number: 2,
@@ -35,6 +39,7 @@ export const modules: Module[] = [
     menuTitle: 'Elige tu objetivo',
     summary: 'Qué objetivo publicitario elegir según lo que quieres lograr.',
     videoUrl: 'https://youtu.be/7X632R9oNNE',
+    icon: 'target',
     videoCover: guideCover,
   },
   {
@@ -44,6 +49,7 @@ export const modules: Module[] = [
     menuTitle: 'Llega a tu público',
     summary: 'Cómo segmentar y llegar a las personas adecuadas.',
     videoUrl: 'https://youtu.be/sKqa4q0DjpY',
+    icon: 'group',
     videoCover: guideCover,
   },
   {
@@ -53,6 +59,7 @@ export const modules: Module[] = [
     menuTitle: 'Define tu presupuesto',
     summary: 'Cómo definir tu presupuesto para anuncios y campañas.',
     videoUrl: 'https://youtu.be/wKZcyc84lkc',
+    icon: 'credit_card',
   },
   {
     number: 5,
@@ -61,6 +68,7 @@ export const modules: Module[] = [
     menuTitle: 'Anúnciate con confianza',
     summary: 'Reglas de Meta para publicar anuncios correctamente.',
     videoUrl: 'https://youtu.be/Zd2ovZCOEZo',
+    icon: 'verified_user',
   },
   {
     number: 6,
@@ -69,6 +77,7 @@ export const modules: Module[] = [
     menuTitle: 'Crear contenido atractivo',
     summary: 'Cómo crear anuncios atractivos para tu restaurante.',
     videoUrl: 'https://youtu.be/4QFbpb3C7dI',
+    icon: 'image',
   },
   {
     number: 7,
@@ -77,6 +86,7 @@ export const modules: Module[] = [
     menuTitle: 'Evita errores comunes',
     summary: 'Errores frecuentes en campañas y cómo evitarlos.',
     videoUrl: 'https://youtu.be/AZzmTFaf7Ks',
+    icon: 'warning',
   },
   {
     number: 8,
@@ -86,6 +96,7 @@ export const modules: Module[] = [
     menuTitle: 'Mide tus resultados',
     summary: 'Cómo medir tus anuncios y mejorar sus resultados.',
     videoUrl: 'https://youtu.be/VPApCfUZAsI',
+    icon: 'bar_chart',
   },
 ];
 

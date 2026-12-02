@@ -1,5 +1,6 @@
 /**
- * Material Symbols (Rounded, filled) used on the "Qué debes tener en cuenta" cards.
+ * Material Symbols (Rounded, filled) used on the "Qué debes tener en cuenta" cards and the
+ * home page's module cards.
  * Imported one by one so only these icons end up in the pages (no icon font, no request to Google).
  * Browse others at https://fonts.google.com/icons and add them here by name.
  */
@@ -35,6 +36,11 @@ import BarChartIcon from '@material-symbols/svg-400/rounded/bar_chart-fill.svg';
 import PaidIcon from '@material-symbols/svg-400/rounded/paid-fill.svg';
 import FactCheckIcon from '@material-symbols/svg-400/rounded/fact_check-fill.svg';
 import TrendingUpIcon from '@material-symbols/svg-400/rounded/trending_up-fill.svg';
+import SettingsIcon from '@material-symbols/svg-400/rounded/settings-fill.svg';
+import GroupIcon from '@material-symbols/svg-400/rounded/group-fill.svg';
+import CreditCardIcon from '@material-symbols/svg-400/rounded/credit_card-fill.svg';
+import ImageIcon from '@material-symbols/svg-400/rounded/image-fill.svg';
+import WarningIcon from '@material-symbols/svg-400/rounded/warning-fill.svg';
 
 export const materialIcons = {
   storefront: StorefrontIcon,
@@ -69,6 +75,11 @@ export const materialIcons = {
   paid: PaidIcon,
   fact_check: FactCheckIcon,
   trending_up: TrendingUpIcon,
+  settings: SettingsIcon,
+  group: GroupIcon,
+  credit_card: CreditCardIcon,
+  image: ImageIcon,
+  warning: WarningIcon,
 } as const;
 
 export type MaterialIconName = keyof typeof materialIcons;

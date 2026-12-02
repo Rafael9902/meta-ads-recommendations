@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import Purpose from '@/components/home/Purpose.astro';
+import ModulesOverview from '@/components/home/ModulesOverview.astro';
 import Creators from '@/components/home/Creators.astro';
 import { site } from '@/data/site';
 import { modules, moduleHref } from '@/data/modules';
@@ -35,5 +36,6 @@ const courseJsonLd = {
 <BaseLayout jsonLd={[websiteJsonLd, courseJsonLd]}>
   <Hero />
   <Purpose />
+  <ModulesOverview />
   <Creators />
 </BaseLayout>

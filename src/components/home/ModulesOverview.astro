@@ -1,0 +1,211 @@
+---
+import ArrowIcon from '@material-symbols/svg-400/rounded/arrow_forward.svg';
+import { materialIcons } from '@/components/icons/material';
+import { modules, moduleHref, formatModuleNumber } from '@/data/modules';
+---
+
+<section id="modulos" class="modules" aria-labelledby="modules-title">
+  <div class="container">
+    <header class="modules__header">
+      <p class="modules__eyebrow">Aprende a gestionar tus campañas paso a paso</p>
+      <h2 id="modules-title" class="modules__title">Explora los módulos</h2>
+      <p class="modules__intro">
+        Descubre los ocho módulos que te acompañarán en el proceso de planificación, creación y
+        evaluación de tus anuncios en Meta Ads.
+      </p>
+    </header>
+
+    <ul class="modules__list" role="list">
+      {
+        modules.map((module, index) => {
+          const Icon = materialIcons[module.icon];
+          return (
+            <li>
+              <a
+                class="module-card lift-on-hover"
+                href={moduleHref(module)}
+                data-accent={index % 2 === 0 ? 'yellow' : 'blue'}
+              >
+                <span class="module-card__top">
+                  <span class="module-card__number" aria-hidden="true">
+                    {formatModuleNumber(module.number)}
+                  </span>
+                  <span class="module-card__icon" aria-hidden="true">
+                    <Icon fill="currentColor" />
+                  </span>
+                </span>
+                <span class="module-card__title">
+                  <span class="visually-hidden">Módulo {module.number}: </span>
+                  {module.title}
+                </span>
+                <span class="module-card__text">{module.summary}</span>
+                <span class="module-card__more" aria-hidden="true">
+                  Ver módulo <ArrowIcon class="module-card__arrow" fill="currentColor" />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .modules {
+    padding-block: calc(145 * var(--dpx)) calc(170 * var(--dpx));
+    background: var(--color-light);
+  }
+
+  .modules__header {
+    max-width: 62rem;
+    /* Lines up with the Propósito text (x=159 on the 1920px artboard). */
+    padding-left: calc(76 * var(--dpx));
+  }
+
+  .modules__eyebrow {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+  }
+
+  .modules__title {
+    margin-top: calc(16 * var(--dpx));
+    font-size: var(--fs-h2);
+  }
+
+  .modules__intro {
+    margin-top: calc(24 * var(--dpx));
+    font-size: var(--fs-sm);
+    color: var(--color-gray-dark);
+    text-wrap: pretty;
+  }
+
+  .modules__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(32 * var(--dpx));
+    margin-top: calc(64 * var(--dpx));
+    padding-inline: calc(76 * var(--dpx));
+  }
+
+  .module-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: max(1.25rem, calc(36 * var(--dpx)));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .module-card:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  .module-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .module-card__number {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: 1;
+    color: var(--color-gray);
+  }
+
+  .module-card__icon {
+    display: grid;
+    place-items: center;
+    width: max(2.75rem, calc(64 * var(--dpx)));
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--color-yellow);
+    color: var(--color-text);
+  }
+
+  .module-card[data-accent='blue'] .module-card__icon {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  .module-card__icon :global(svg) {
+    width: 55%;
+    height: auto;
+  }
+
+  .module-card__title {
+    margin-top: max(1.25rem, calc(32 * var(--dpx)));
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    line-height: 1.15;
+  }
+
+  .module-card__text {
+    flex-grow: 1;
+    margin-top: 0.75rem;
+    font-size: var(--fs-xs);
+    color: var(--color-gray-dark);
+  }
+
+  .module-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: max(1rem, calc(28 * var(--dpx)));
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    color: var(--color-blue);
+  }
+
+  .module-card__arrow {
+    width: 1.1em;
+    height: 1.1em;
+    transition: translate var(--duration) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .module-card:hover {
+      border-color: var(--color-blue);
+    }
+
+    .module-card:hover .module-card__arrow {
+      translate: 0.25rem 0;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .modules__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: 0;
+    }
+
+    .modules__header {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .modules {
+      padding-block: 3.5rem 4rem;
+    }
+
+    .modules__list {
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .modules__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
