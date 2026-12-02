@@ -114,13 +114,19 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     transform: translateY(-2px);
   }
 
+  /*
+   * One shape everywhere (1800:945, a bit wider than 16:9). The width is the smallest of:
+   * the content width, the 1800px design maximum, and whatever keeps the whole video
+   * visible below the sticky header (with 4rem of breathing room). Laptops shrink it,
+   * tall monitors don't. The thumbnail is cropped slightly; YouTube adds thin side bars.
+   */
   .video-section__frame {
-    /*
-     * Wider than 16:9 on desktop: 1800px wide at the 945px height a 1680px 16:9 box has.
-     * The thumbnail is cropped slightly top/bottom; YouTube adds side bars when playing.
-     */
     --video-ratio: 1800 / 945;
-    max-width: calc(1800 * var(--dpx));
+    width: min(
+      100%,
+      calc(1800 * var(--dpx)),
+      (100svh - var(--header-height) - 4rem) * 1800 / 945
+    );
     margin-inline: auto;
   }
 
@@ -146,9 +152,9 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
       display: none;
     }
 
+    /* Phones and tablets: full content width (the height limit only matters on laptops). */
     .video-section__frame {
-      --video-ratio: 16 / 9;
-      max-width: none;
+      width: 100%;
     }
   }
 </style>
