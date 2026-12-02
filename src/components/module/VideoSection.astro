@@ -114,22 +114,10 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     transform: translateY(-2px);
   }
 
-  /*
-   * At least the full content width, as in Figma (x=83 to 1837 on the 1920px artboard).
-   * On screens wider than the 1920px page it fills the window width (minus the side
-   * margins), centered; it may be taller than the visible area.
-   */
   .video-section__frame {
-    --video-w: 100%;
-    width: var(--video-w);
-    margin-left: calc((100% - var(--video-w)) / 2);
-  }
-
-  /* Wider than the 1920px page: the video ignores the page max width and fills the window. */
-  @media (min-width: 1921px) {
-    .video-section__frame {
-      --video-w: calc(100vw - 2 * var(--gutter));
-    }
+    /* Same 785px height as the Figma frame, at the video's real 16:9 ratio. */
+    max-width: calc(1396 * var(--dpx));
+    margin-inline: auto;
   }
 
   @media (max-width: 899px) {
@@ -152,6 +140,10 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
 
     .video-section__cta-arrow {
       display: none;
+    }
+
+    .video-section__frame {
+      max-width: none;
     }
   }
 </style>

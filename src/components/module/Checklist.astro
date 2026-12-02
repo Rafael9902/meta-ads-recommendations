@@ -107,10 +107,11 @@ const items: ChecklistItem[] = content.items.map((item) =>
 
   .checklist__box {
     flex-shrink: 0;
+    -webkit-appearance: none;
     appearance: none;
-    width: calc(44 * var(--dpx));
-    min-width: 1.5rem;
-    aspect-ratio: 1;
+    /* Explicit width and height: iOS Safari sizes aspect-ratio boxes from the pre-min width (squashed oval). */
+    width: max(1.5rem, calc(44 * var(--dpx)));
+    height: max(1.5rem, calc(44 * var(--dpx)));
     margin: 0;
     border: 1px solid var(--color-gray-dark);
     border-radius: clamp(0.375rem, 0.52vw, 0.625rem); /* 10 */
