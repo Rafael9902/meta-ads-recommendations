@@ -1,18 +1,23 @@
 ---
 import { Image } from 'astro:assets';
-import restaurant from '@/assets/images/home/restaurant.png';
+import restaurant from '@/assets/images/home/restaurant.jpg';
+import { getModule, moduleHref } from '@/data/modules';
 ---
 
 <section id="proposito" class="purpose" aria-labelledby="purpose-title">
   <div class="container purpose__inner">
     <div class="purpose__content">
-      <h2 id="purpose-title" class="purpose__title">Nuestro <br />Propósito</h2>
+      <h2 id="purpose-title" class="purpose__title">
+        ¡Haz que tu restaurante sea el próximo del que todos hablen!
+      </h2>
       <p class="purpose__text">
-        Esta guía tiene como propósito fortalecer los conocimientos de las MIPYMES del sector
-        gastronómico de Bucaramanga sobre el uso de Meta Ads mediante videos explicativos, recursos
-        prácticos y actividades interactivas que faciliten el aprendizaje y la aplicación de la
-        publicidad digital en sus negocios.
+        Queremos que tu restaurante llegue a más personas y gane mayor visibilidad en el entorno
+        digital. Por eso, esta guía te brinda herramientas y recomendaciones para aprender a utilizar
+        Meta Ads de manera efectiva, a través de videos explicativos, recursos prácticos y
+        actividades interactivas que te ayudarán a comprender y aplicar la publicidad digital en tu
+        negocio.
       </p>
+      <a class="purpose__cta" href={moduleHref(getModule(1))}>¡Comienza aquí!</a>
     </div>
 
     <div class="purpose__media">
@@ -20,7 +25,7 @@ import restaurant from '@/assets/images/home/restaurant.png';
         class="purpose__image"
         src={restaurant}
         alt="Interior de un restaurante con mesas de madera, sillas tejidas y lámparas colgantes."
-        widths={[480, 636]}
+        widths={[480, 800, 1200, 1900]}
         sizes="(max-width: 899px) 90vw, 45vw"
       />
     </div>
@@ -36,26 +41,46 @@ import restaurant from '@/assets/images/home/restaurant.png';
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, calc(900 / 1754 * 100%));
     gap: 2.5rem;
-    padding-block: var(--section-pad) calc(169 * var(--dpx));
+    padding-block: max(3.5rem, calc(144 * var(--dpx))) max(3.5rem, calc(119 * var(--dpx)));
   }
 
   .purpose__content {
     display: flex;
     flex-direction: column;
-    /* Title lines up with the top of the photo; the text follows 33px below (Figma). */
+    /* Title lines up with the top of the photo; the text follows 58px below (Figma). */
     justify-content: flex-start;
-    gap: max(1.25rem, calc(33 * var(--dpx)));
-    /* Text starts at x=159 on the 1920px artboard. */
-    padding-left: calc(76 * var(--dpx));
+    gap: max(1.25rem, calc(58 * var(--dpx)));
+    /* Text starts at x=132 on the 1920px artboard. */
+    padding-left: calc(49 * var(--dpx));
   }
 
   .purpose__title {
-    font-size: var(--fs-h1);
+    max-width: 733px;
+    font-size: clamp(1.875rem, 3.281vw, 3.9375rem); /* 63 */
   }
 
   .purpose__text {
-    max-width: 647px;
-    font-size: var(--fs-xl);
+    max-width: 613px;
+    font-size: clamp(1.125rem, 1.771vw, 2.125rem); /* 34 */
+  }
+
+  .purpose__cta {
+    display: inline-grid;
+    place-items: center;
+    align-self: flex-start;
+    min-height: max(3rem, calc(84 * var(--dpx)));
+    padding: 0.5rem max(1.75rem, calc(57 * var(--dpx)));
+    border-radius: 100px;
+    background: var(--color-blue);
+    font-size: clamp(1.5rem, 2.604vw, 3.125rem); /* 50 */
+    line-height: 1;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .purpose__cta:hover {
+    transform: translateY(-2px);
   }
 
   .purpose__media {
@@ -63,7 +88,7 @@ import restaurant from '@/assets/images/home/restaurant.png';
     isolation: isolate;
     /* Leaves room for the offset blue shape behind the photo. */
     margin-right: calc(28 * var(--dpx));
-    margin-bottom: calc(27 * var(--dpx));
+    margin-bottom: calc(31 * var(--dpx));
   }
 
   .purpose__media::before {
@@ -73,12 +98,12 @@ import restaurant from '@/assets/images/home/restaurant.png';
     z-index: -1;
     background: var(--color-blue);
     border-radius: var(--radius-xl);
-    translate: calc(28 * var(--dpx)) calc(27 * var(--dpx));
+    translate: calc(28 * var(--dpx)) calc(31 * var(--dpx));
   }
 
   .purpose__image {
     width: 100%;
-    aspect-ratio: 872 / 720;
+    aspect-ratio: 872 / 817;
     object-fit: cover;
     border-radius: var(--radius-xl);
   }
@@ -86,7 +111,6 @@ import restaurant from '@/assets/images/home/restaurant.png';
   @media (max-width: 899px) {
     .purpose__inner {
       grid-template-columns: 1fr;
-      padding-bottom: var(--section-pad);
     }
 
     .purpose__content {

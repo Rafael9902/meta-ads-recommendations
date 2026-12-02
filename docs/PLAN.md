@@ -7,7 +7,7 @@ UDI thesis project. Design source: Figma file `raaqOf5dV39xRQ6tSvVTiK` ("Page 1"
 
 | Route | Figma frame | Node | Notes |
 |---|---|---|---|
-| `/` | Frame 2 | `17:33` | Hero, Nuestro Propósito, Creadoras (`#creadoras`), footer |
+| `/` | Frame 2 | `17:33` | Hero, Propósito (`#proposito`), Explora los módulos (`#modulos`), Creadoras (`#creadoras`), footer |
 | `/modulo-1-configura-tu-cuenta` | Frame 7 | `105:52` | Checklist |
 | `/modulo-2-elige-tu-objetivo` | Frame 8 | `110:85` | Quiz "Juega y Aprende" |
 | `/modulo-3-llega-a-tu-publico` | Frame 9 | `130:52` | |

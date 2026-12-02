@@ -19,7 +19,8 @@ const attributes = Astro.props;
       data-menu-open
     >
       <MenuIcon class="header__menu-icon" aria-hidden="true" />
-      <span class="visually-hidden">Abrir menú de aprendizaje</span>
+      <span class="header__menu-label">Contenido</span>
+      <span class="visually-hidden">: abrir menú de aprendizaje</span>
     </button>
 
     <nav class="header__nav" aria-label="Accesos rápidos">
@@ -55,10 +56,13 @@ const attributes = Astro.props;
   }
 
   .header__menu-button {
-    display: grid;
-    place-items: center;
-    width: 48px;
+    --menu-icon-height: clamp(26px, 1.5625vw, 30px);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 0.885vw, 1.0625rem);
     height: 48px;
+    /* Keeps the icon where it was in its 48px box, lined up with the menu's close button. */
+    padding-inline: calc((48px - var(--menu-icon-height) * 35 / 39) / 2) 0.5rem;
     margin-left: -6px;
     border-radius: var(--radius-sm);
     transition:
@@ -68,10 +72,17 @@ const attributes = Astro.props;
 
   /* Same height as the shortcut icons (26–30px), keeping the drawing's 35:39 shape. */
   .header__menu-icon {
+    flex: none;
     width: auto;
-    height: clamp(26px, 1.5625vw, 30px);
+    height: var(--menu-icon-height);
     aspect-ratio: 35 / 39;
     overflow: visible;
+  }
+
+  .header__menu-label {
+    /* Same size as "Inicio" (Figma draws it at 46px; made smaller on request). */
+    font-size: clamp(1.125rem, 1.458vw, 1.75rem);
+    line-height: 1;
   }
 
   .header__nav {

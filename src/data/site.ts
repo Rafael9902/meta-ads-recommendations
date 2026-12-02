@@ -9,6 +9,8 @@ export const site = {
   description:
     'Aprende a planificar, crear y gestionar campañas publicitarias en Meta Ads para impulsar la presencia digital de tu restaurante.',
   tagline: 'Guía educativa sobre Meta Ads para restaurantes.',
+  /** Program and university, shown in the footer (one line each). */
+  affiliation: ['Publicidad y Marketing Digital', 'Universidad de Investigación y Desarrollo - UDI'],
   locale: 'es_CO',
   lang: 'es-CO',
   copyright: '© 2026 Guía de recomendaciones Meta Ads. Proyecto de grado — UDI.',
