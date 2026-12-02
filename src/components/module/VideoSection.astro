@@ -115,8 +115,12 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
   }
 
   .video-section__frame {
-    /* Same 785px height as the Figma frame, at the video's real 16:9 ratio. */
-    max-width: calc(1396 * var(--dpx));
+    /*
+     * Wider than 16:9 on desktop: 1800px wide at the 945px height a 1680px 16:9 box has.
+     * The thumbnail is cropped slightly top/bottom; YouTube adds side bars when playing.
+     */
+    --video-ratio: 1800 / 945;
+    max-width: calc(1800 * var(--dpx));
     margin-inline: auto;
   }
 
@@ -143,6 +147,7 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     }
 
     .video-section__frame {
+      --video-ratio: 16 / 9;
       max-width: none;
     }
   }

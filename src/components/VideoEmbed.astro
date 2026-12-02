@@ -64,7 +64,8 @@ const id = getYouTubeId(url);
 <style>
   .video {
     position: relative;
-    aspect-ratio: 16 / 9;
+    /* 16:9 unless the parent sets --video-ratio (a wider box shows side bars once playing). */
+    aspect-ratio: var(--video-ratio, 16 / 9);
     overflow: hidden;
     border-radius: clamp(0.75rem, 1.3vw, 1.5625rem); /* 25 */
     background: var(--color-white);
