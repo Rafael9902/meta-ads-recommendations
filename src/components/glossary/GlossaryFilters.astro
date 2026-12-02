@@ -99,7 +99,7 @@ const available = new Set(activeLetters);
     min-height: max(2.75rem, calc(67 * var(--dpx)));
     padding: 0.5rem 1rem 0.5rem max(2.75rem, calc(71 * var(--dpx)));
     border: 1px solid var(--color-text);
-    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    border-radius: clamp(0.75rem, 20 * var(--unit), 1.25rem); /* 20 */
     background: var(--color-white);
     font: inherit;
     font-size: var(--fs-xs);
@@ -151,7 +151,7 @@ const available = new Set(activeLetters);
     border: 0.5px solid var(--color-text);
     border-radius: 5px;
     background: var(--color-white);
-    font-size: clamp(0.9375rem, 1.04vw, 1.25rem); /* 20 */
+    font-size: clamp(0.9375rem, 20 * var(--unit), 1.25rem); /* 20 */
     transition:
       background-color var(--duration) var(--ease),
       color var(--duration) var(--ease);

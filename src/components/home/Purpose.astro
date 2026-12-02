@@ -39,9 +39,9 @@ import { getModule, moduleHref } from '@/data/modules';
 
   .purpose__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, calc(900 / 1754 * 100%));
+    grid-template-columns: minmax(0, 1fr) calc(900 * var(--dpx));
     gap: 2.5rem;
-    padding-block: max(3.5rem, calc(144 * var(--dpx))) max(3.5rem, calc(119 * var(--dpx)));
+    padding-block: calc(120 * var(--dpx)) calc(100 * var(--dpx));
   }
 
   .purpose__content {
@@ -56,12 +56,12 @@ import { getModule, moduleHref } from '@/data/modules';
 
   .purpose__title {
     max-width: 733px;
-    font-size: clamp(1.875rem, 3.281vw, 3.9375rem); /* 63 */
+    font-size: clamp(1.875rem, 63 * var(--unit), 3.9375rem); /* 63 */
   }
 
   .purpose__text {
     max-width: 613px;
-    font-size: clamp(1.125rem, 1.771vw, 2.125rem); /* 34 */
+    font-size: clamp(1.125rem, 34 * var(--unit), 2.125rem); /* 34 */
   }
 
   .purpose__cta {
@@ -72,7 +72,7 @@ import { getModule, moduleHref } from '@/data/modules';
     padding: 0.5rem max(1.75rem, calc(57 * var(--dpx)));
     border-radius: 100px;
     background: var(--color-blue);
-    font-size: clamp(1.5rem, 2.604vw, 3.125rem); /* 50 */
+    font-size: clamp(1.5rem, 50 * var(--unit), 3.125rem); /* 50 */
     line-height: 1;
     color: var(--color-white);
     text-decoration: none;
@@ -111,11 +111,16 @@ import { getModule, moduleHref } from '@/data/modules';
   @media (max-width: 899px) {
     .purpose__inner {
       grid-template-columns: 1fr;
+      padding-block: 3.5rem;
     }
 
     .purpose__content {
       padding-left: 0;
       justify-content: flex-start;
+    }
+
+    .purpose__image {
+      aspect-ratio: 3 / 2;
     }
 
     .purpose__media {

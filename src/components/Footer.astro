@@ -41,7 +41,7 @@ const { accent = 'blue', ...attributes } = Astro.props;
 
 <style>
   .footer {
-    border-top: clamp(6px, 0.625vw, 12px) solid var(--color-blue);
+    border-top: clamp(6px, 12 * var(--unit), 12px) solid var(--color-blue);
     background: var(--color-dark);
     color: var(--color-white);
   }
@@ -55,8 +55,8 @@ const { accent = 'blue', ...attributes } = Astro.props;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 2.5rem;
-    padding-top: clamp(2.5rem, 4.4vw, 5.3rem);
-    padding-bottom: clamp(2rem, 3.4vw, 4rem);
+    padding-top: clamp(2.5rem, 84 * var(--unit), 5.3rem);
+    padding-bottom: clamp(2rem, 65 * var(--unit), 4rem);
   }
 
   .footer__brand {
@@ -71,12 +71,12 @@ const { accent = 'blue', ...attributes } = Astro.props;
 
   .footer__tagline {
     max-width: 583px;
-    margin-top: clamp(1rem, 2.4vw, 2.9rem);
+    margin-top: clamp(1rem, 46 * var(--unit), 2.9rem);
     font-size: var(--fs-md);
   }
 
   .footer__affiliation {
-    margin-top: clamp(1.25rem, 2.3vw, 2.75rem);
+    margin-top: clamp(1.25rem, 44 * var(--unit), 2.75rem);
     font-size: var(--fs-md);
   }
 
@@ -87,7 +87,7 @@ const { accent = 'blue', ...attributes } = Astro.props;
 
   .footer__nav {
     /* Aligns the column with x=1304 of the 1920px artboard. */
-    flex-basis: clamp(14rem, 27.8vw, 33.4rem);
+    flex-basis: clamp(14rem, 534 * var(--unit), 33.4rem);
   }
 
   .footer__nav-title {
@@ -99,8 +99,8 @@ const { accent = 'blue', ...attributes } = Astro.props;
 
   .footer__links {
     display: grid;
-    gap: clamp(0.5rem, 0.6vw, 0.75rem);
-    margin-top: clamp(1rem, 2.3vw, 2.75rem);
+    gap: clamp(0.5rem, 12 * var(--unit), 0.75rem);
+    margin-top: clamp(1rem, 44 * var(--unit), 2.75rem);
     font-size: var(--fs-md);
   }
 
@@ -113,7 +113,7 @@ const { accent = 'blue', ...attributes } = Astro.props;
   }
 
   .footer__copyright {
-    padding-block: clamp(1.25rem, 2vw, 2.25rem);
+    padding-block: clamp(1.25rem, 38 * var(--unit), 2.25rem);
     border-top: 1px solid var(--color-light);
     font-size: var(--fs-sm);
     text-align: center;

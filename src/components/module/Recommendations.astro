@@ -56,7 +56,7 @@ const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
 
 <style>
   .recommendations {
-    padding-block: calc(73 * var(--dpx)) calc(88 * var(--dpx));
+    padding-block: calc(73 * var(--dpx));
     background: var(--color-yellow);
   }
 
@@ -84,7 +84,7 @@ const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
   .recommendations__list {
     display: grid;
     gap: calc(21 * var(--dpx));
-    margin-top: calc(70 * var(--dpx));
+    margin-top: calc(48 * var(--dpx));
     /* Cards are 10px wider than the content column on each side. */
     margin-inline: calc(-10 * var(--dpx));
   }
@@ -93,9 +93,9 @@ const CheckIcon = checkColor === 'yellow' ? CheckYellowIcon : CheckBlueIcon;
     display: flex;
     align-items: center;
     gap: calc(17 * var(--dpx));
-    min-height: calc(144 * var(--dpx));
+    min-height: calc(120 * var(--dpx));
     padding: calc(24 * var(--dpx)) calc(38 * var(--dpx));
-    border-radius: clamp(1rem, 1.56vw, 1.875rem); /* 30 */
+    border-radius: clamp(1rem, 30 * var(--unit), 1.875rem); /* 30 */
     background: var(--color-light);
     font-size: var(--fs-sm);
   }

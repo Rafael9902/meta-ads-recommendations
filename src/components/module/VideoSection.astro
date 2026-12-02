@@ -42,12 +42,22 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
 
 <style>
   .video-section {
-    padding-block: calc(92 * var(--dpx)) calc(115 * var(--dpx));
+    --video-pad: 2rem;
+    /* Height taken by the text and button under the video, when there are any. */
+    --cta-gap: 0px;
+    --cta-height: 0px;
+
+    padding-block: var(--video-pad);
     background: var(--color-blue);
   }
 
   .video-section[data-tone='yellow'] {
     background: var(--color-yellow);
+  }
+
+  .video-section:has(.video-section__cta) {
+    --cta-gap: calc(36 * var(--dpx));
+    --cta-height: max(2.75rem, calc(66 * var(--dpx)));
   }
 
   .video-section__cta {
@@ -56,7 +66,7 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 1rem 2rem;
-    margin-top: calc(36 * var(--dpx));
+    margin-top: var(--cta-gap);
     /* Text starts at x=137 on the 1920px artboard (container gutter is 83). */
     padding-inline: calc(54 * var(--dpx)) calc(34 * var(--dpx));
   }
@@ -90,7 +100,7 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
     display: inline-grid;
     place-items: center;
     min-width: calc(288 * var(--dpx));
-    min-height: max(2.75rem, calc(66 * var(--dpx)));
+    min-height: var(--cta-height);
     padding: 0.5rem 1.5rem;
     border-radius: 40px;
     background: var(--color-yellow);
@@ -116,16 +126,15 @@ const { url, title, tone = 'blue', cta, cover } = Astro.props;
 
   /*
    * One shape everywhere (1800:945, a bit wider than 16:9). The width is the smallest of:
-   * the content width, the 1800px design maximum, and whatever keeps the whole video
-   * visible below the sticky header (with 4rem of breathing room). Laptops shrink it,
-   * tall monitors don't. The thumbnail is cropped slightly; YouTube adds thin side bars.
+   * the content width, the 1800px design maximum, and whatever keeps the whole band
+   * (video, padding and button) on one screen. Laptops shrink it, tall monitors don't. The thumbnail is cropped slightly; YouTube adds thin side bars.
    */
   .video-section__frame {
     --video-ratio: 1800 / 945;
     width: min(
       100%,
-      calc(1800 * var(--dpx)),
-      (100svh - var(--header-height) - 4rem) * 1800 / 945
+      1800px,
+      (var(--screen) - 2 * var(--video-pad) - var(--cta-gap) - var(--cta-height)) * 1800 / 945
     );
     margin-inline: auto;
   }

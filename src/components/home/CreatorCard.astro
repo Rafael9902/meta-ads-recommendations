@@ -39,7 +39,7 @@ const { creator } = Astro.props;
 <style>
   .creator {
     display: grid;
-    grid-template-columns: clamp(7.5rem, 15.885vw, 19.0625rem) minmax(0, 1fr);
+    grid-template-columns: clamp(7.5rem, 305 * var(--unit), 19.0625rem) minmax(0, 1fr);
     gap: calc(30 * var(--dpx));
     column-gap: max(1rem, calc(30 * var(--dpx)));
   }

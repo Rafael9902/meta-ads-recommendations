@@ -52,7 +52,7 @@ const headingId = `${slugify(title)}-title`;
                             src={option.image.src}
                             alt={option.image.alt}
                             widths={[340, 680, 1020]}
-                            sizes="(max-width: 699px) 90vw, 36vw"
+                            sizes="(max-width: 699px) 90vw, 22vw"
                           />
                         )}
                         <span class="quiz__bar">
@@ -97,7 +97,7 @@ const headingId = `${slugify(title)}-title`;
     --card-bg: var(--color-light);
     --bar-bg: var(--color-white);
 
-    padding-block: calc(122 * var(--dpx)) calc(98 * var(--dpx));
+    padding-block: calc(44 * var(--dpx));
     background: var(--section-bg);
   }
 
@@ -106,23 +106,26 @@ const headingId = `${slugify(title)}-title`;
     --card-bg: var(--color-white);
     --bar-bg: var(--color-light);
 
-    padding-block: calc(123 * var(--dpx)) calc(160 * var(--dpx));
+    /* Extra room below for the closing band's badge, which overlaps this section. */
+    padding-block: calc(36 * var(--dpx)) calc(76 * var(--dpx));
   }
 
   .quiz__inner {
+    position: relative;
     /* Title starts at x=127 on the 1920px artboard (container gutter is 83). */
     padding-inline: calc(44 * var(--dpx));
   }
 
+  /* Level with the title, so showing the button doesn't make the section taller. */
   .quiz__footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: calc(32 * var(--dpx));
+    position: absolute;
+    top: 0;
+    right: calc(44 * var(--dpx));
   }
 
   .quiz__reset {
-    min-height: max(2.75rem, calc(64 * var(--dpx)));
-    padding: 0.5rem calc(40 * var(--dpx));
+    min-height: max(2.25rem, calc(64 * var(--dpx)));
+    padding: 0.25rem calc(40 * var(--dpx));
     border: 2px solid var(--color-blue);
     border-radius: 100px;
     background: var(--color-white);
@@ -143,19 +146,25 @@ const headingId = `${slugify(title)}-title`;
   }
 
   .quiz__intro {
-    margin-top: calc(40 * var(--dpx));
+    margin-top: calc(16 * var(--dpx));
     font-size: var(--fs-sm);
   }
 
   .quiz__questions {
     display: grid;
-    gap: calc(42 * var(--dpx));
-    margin-top: calc(60 * var(--dpx));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(20 * var(--dpx));
+    margin-top: calc(24 * var(--dpx));
+  }
+
+  /* The question with photos fills the left column; the others stack on the right. */
+  .quiz__card:has(.quiz__options--images) {
+    grid-row: span 2;
   }
 
   .quiz__card {
-    padding: calc(45 * var(--dpx)) calc(40 * var(--dpx)) calc(56 * var(--dpx));
-    border-radius: clamp(1.5rem, 3.125vw, 3.75rem); /* 60 */
+    padding: calc(22 * var(--dpx)) calc(36 * var(--dpx));
+    border-radius: clamp(1.5rem, 60 * var(--unit), 3.75rem); /* 60 */
     background: var(--card-bg);
   }
 
@@ -167,21 +176,20 @@ const headingId = `${slugify(title)}-title`;
 
   .quiz__options {
     display: grid;
-    gap: calc(16 * var(--dpx));
-    margin-top: calc(44 * var(--dpx));
+    gap: calc(10 * var(--dpx));
+    margin-top: calc(16 * var(--dpx));
   }
 
   /* Photo answers: two image cards side by side. */
   .quiz__options--images {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(116 * var(--dpx));
-    max-width: calc(1476 * var(--dpx));
-    margin-inline: auto;
+    gap: calc(32 * var(--dpx));
   }
 
   .quiz__option {
     display: grid;
-    gap: calc(38 * var(--dpx));
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(20 * var(--dpx));
     width: 100%;
     text-align: left;
   }
@@ -190,7 +198,7 @@ const headingId = `${slugify(title)}-title`;
     width: 100%;
     aspect-ratio: 680 / 560;
     object-fit: cover;
-    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    border-radius: clamp(0.75rem, 20 * var(--unit), 1.25rem); /* 20 */
     transition: transform var(--duration) var(--ease);
   }
 
@@ -203,8 +211,8 @@ const headingId = `${slugify(title)}-title`;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: max(2.75rem, calc(68 * var(--dpx)));
-    padding: 0.5rem calc(36 * var(--dpx)) 0.5rem calc(51 * var(--dpx));
+    min-height: max(2rem, calc(60 * var(--dpx)));
+    padding: 0.25rem calc(36 * var(--dpx)) 0.25rem calc(36 * var(--dpx));
     border: 2px solid transparent;
     border-radius: 100px;
     background: var(--bar-bg);
@@ -214,6 +222,12 @@ const headingId = `${slugify(title)}-title`;
 
   .quiz__option:hover .quiz__bar {
     border-color: var(--color-blue);
+  }
+
+  /* Narrow photo answers: the feedback drops below the label instead of overflowing. */
+  .quiz__options--images .quiz__bar {
+    flex-wrap: wrap;
+    gap: 0 1rem;
   }
 
   .quiz__options--images .quiz__label {
@@ -252,7 +266,7 @@ const headingId = `${slugify(title)}-title`;
   }
 
   .quiz__explanation {
-    margin-top: calc(32 * var(--dpx));
+    margin-top: calc(12 * var(--dpx));
     padding-left: calc(22 * var(--dpx));
     font-size: var(--fs-xs);
     color: var(--color-gray-dark);
@@ -266,10 +280,6 @@ const headingId = `${slugify(title)}-title`;
     color: var(--color-text);
   }
 
-  [data-variant='activity'] .quiz__explanation {
-    padding-left: calc(52 * var(--dpx));
-  }
-
   /* ---- Activity variant (Module 6) ---- */
   [data-variant='activity'] .quiz__inner {
     padding-inline: 0;
@@ -280,33 +290,15 @@ const headingId = `${slugify(title)}-title`;
   }
 
   [data-variant='activity'] .quiz__questions {
-    gap: calc(61 * var(--dpx));
-    margin-top: calc(46 * var(--dpx));
     margin-inline: calc(-15 * var(--dpx));
   }
 
   [data-variant='activity'] .quiz__card {
-    padding: calc(45 * var(--dpx)) calc(55 * var(--dpx)) calc(75 * var(--dpx));
-    border-radius: clamp(1.5rem, 2.6vw, 3.125rem); /* 50 */
+    border-radius: clamp(1.5rem, 50 * var(--unit), 3.125rem); /* 50 */
   }
 
   [data-variant='activity'] .quiz__prompt {
-    padding-left: calc(52 * var(--dpx));
-    font-size: var(--fs-lg);
-  }
-
-  [data-variant='activity'] .quiz__options {
-    gap: calc(18 * var(--dpx));
-    margin-top: calc(50 * var(--dpx));
-  }
-
-  [data-variant='activity'] .quiz__options--images {
-    gap: calc(116 * var(--dpx));
-  }
-
-  [data-variant='activity'] .quiz__bar {
-    min-height: max(2.75rem, calc(82 * var(--dpx)));
-    padding-left: calc(61 * var(--dpx));
+    font-size: var(--fs-sm);
   }
 
   @media (max-width: 899px) {
@@ -350,13 +342,24 @@ const headingId = `${slugify(title)}-title`;
       gap: 1rem;
     }
 
+    /* Tablets: the question with photos goes on top, full width. */
+    .quiz__card:has(.quiz__options--images) {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+
+    .quiz__image {
+      aspect-ratio: 3 / 2;
+    }
+
     .quiz__option {
       gap: 0.5rem;
     }
 
     .quiz__bar,
     [data-variant='activity'] .quiz__bar {
-      padding-inline: 1.25rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 1.25rem;
     }
 
     .quiz__explanation,
@@ -366,11 +369,19 @@ const headingId = `${slugify(title)}-title`;
     }
 
     .quiz__footer {
+      position: static;
       margin-top: 1rem;
     }
 
     .quiz__reset {
       width: 100%;
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .quiz__questions {
+      grid-template-columns: 1fr;
     }
   }
 

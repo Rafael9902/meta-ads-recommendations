@@ -90,11 +90,11 @@ const headingId = `${slugify(title)}-title`;
 
   /* Rounded "bar" per row: round the outer cells only. */
   .comparison__table tr > :first-child {
-    border-radius: clamp(0.75rem, 1.04vw, 1.25rem) 0 0 clamp(0.75rem, 1.04vw, 1.25rem);
+    border-radius: clamp(0.75rem, 20 * var(--unit), 1.25rem) 0 0 clamp(0.75rem, 20 * var(--unit), 1.25rem);
   }
 
   .comparison__table tr > :last-child {
-    border-radius: 0 clamp(0.75rem, 1.04vw, 1.25rem) clamp(0.75rem, 1.04vw, 1.25rem) 0;
+    border-radius: 0 clamp(0.75rem, 20 * var(--unit), 1.25rem) clamp(0.75rem, 20 * var(--unit), 1.25rem) 0;
   }
 
   @media (max-width: 899px) {

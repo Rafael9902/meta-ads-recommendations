@@ -1,10 +1,18 @@
 /*
  * Design tokens extracted from Figma (file "Untitled", Page 1).
- * The design is drawn at 1920px wide. Fluid sizes use clamp(min, vw, max)
- * where `max` is the Figma value and `vw` = figmaPx / 19.2, so the page
- * matches Figma at 1920px and scales down smoothly.
+ * The design is drawn at 1920px wide. Fluid sizes use clamp(min, figmaPx * --unit, max),
+ * so the page matches Figma at 1920px and scales down smoothly.
+ *
+ * Every section fits on one screen: --unit follows the width OR the height of the window,
+ * whichever is tighter. The rule for new sections: size them with --dpx / --fs-* (not vw)
+ * and keep them at most 1080 Figma px tall.
  */
 :root {
+  /* Height left for a section below the sticky header. */
+  --screen: calc(100svh - var(--header-height));
+  /* One Figma px on this screen. */
+  --unit: min(100vw / 1920, var(--screen) / 1080);
+
   /* Colors */
   --color-blue: #3670ff;
   --color-yellow: #f9d602;
@@ -22,16 +30,16 @@
   --font-body: 'Inder', system-ui, sans-serif;
   --leading-tight: 1.06;
 
-  --fs-display: clamp(2.75rem, 6.667vw, 8rem); /* 128 */
-  --fs-title: clamp(2.25rem, 5vw, 6rem); /* 96 */
-  --fs-h1: clamp(2.25rem, 4.583vw, 5.5rem); /* 88 */
-  --fs-h2: clamp(1.875rem, 3.385vw, 4.0625rem); /* 65 */
-  --fs-h3: clamp(1.5rem, 2.5vw, 3rem); /* 48 */
-  --fs-xl: clamp(1.125rem, 2.083vw, 2.5rem); /* 40 */
-  --fs-lg: clamp(1.0625rem, 1.875vw, 2.25rem); /* 36 */
-  --fs-md: clamp(1rem, 1.667vw, 2rem); /* 32 */
-  --fs-sm: clamp(0.9375rem, 1.458vw, 1.75rem); /* 28 */
-  --fs-xs: clamp(0.875rem, 1.25vw, 1.5rem); /* 24 */
+  --fs-display: clamp(2.75rem, 128 * var(--unit), 8rem); /* 128 */
+  --fs-title: clamp(2.25rem, 96 * var(--unit), 6rem); /* 96 */
+  --fs-h1: clamp(2.25rem, 88 * var(--unit), 5.5rem); /* 88 */
+  --fs-h2: clamp(1.875rem, 65 * var(--unit), 4.0625rem); /* 65 */
+  --fs-h3: clamp(1.5rem, 48 * var(--unit), 3rem); /* 48 */
+  --fs-xl: clamp(1.125rem, 40 * var(--unit), 2.5rem); /* 40 */
+  --fs-lg: clamp(1.0625rem, 36 * var(--unit), 2.25rem); /* 36 */
+  --fs-md: clamp(1rem, 32 * var(--unit), 2rem); /* 32 */
+  --fs-sm: clamp(0.9375rem, 28 * var(--unit), 1.75rem); /* 28 */
+  --fs-xs: clamp(0.875rem, 24 * var(--unit), 1.5rem); /* 24 */
 
   /* Layout */
   --page-max: 1920px;
@@ -39,19 +47,27 @@
   --header-height: clamp(4rem, 5.417vw, 6.5rem); /* 104 */
   /* Left padding of the header; the menu's close button lines up with the menu button. */
   --header-pad-left: clamp(1rem, 2.24vw, 2.6875rem); /* 43 */
-  --section-pad: clamp(3.5rem, 10.156vw, 12.1875rem); /* 195 */
+  --section-pad: clamp(3.5rem, 195 * var(--unit), 12.1875rem); /* 195 */
 
   /* Shapes */
-  --radius-xl: clamp(2rem, 4.948vw, 5.9375rem); /* 95 */
-  --radius-lg: clamp(1.5rem, 2.344vw, 2.8125rem); /* 45 */
+  --radius-xl: clamp(2rem, 95 * var(--unit), 5.9375rem); /* 95 */
+  --radius-lg: clamp(1.5rem, 45 * var(--unit), 2.8125rem); /* 45 */
   --radius-md: 1.5rem; /* 24 */
   --radius-sm: 0.5rem; /* 8 */
 
-  /* One Figma pixel, scaled with the viewport (never below half a px). */
-  --dpx: clamp(0.5px, calc(100vw / 1920), 1px);
+  /* --unit for spacing and boxes: never below 0.45px, never above Figma's size. */
+  --dpx: clamp(0.45px, var(--unit), 1px);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 240ms;
   --shadow-hover: 0 16px 32px rgb(23 23 23 / 0.1);
+}
+
+/* Phones and tablets stack their content, so only the width sets the scale. */
+@media (max-width: 899px) {
+  :root {
+    --unit: calc(100vw / 1920);
+    --dpx: max(0.5px, var(--unit));
+  }
 }

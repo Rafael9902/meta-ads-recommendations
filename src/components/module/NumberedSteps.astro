@@ -116,7 +116,7 @@ const framed = layout === 'tiles';
   /* White frame around a blue tile. */
   [data-layout='tiles'] .step {
     padding-block: calc(26 * var(--dpx));
-    border-radius: clamp(0.75rem, 1.04vw, 1.25rem); /* 20 */
+    border-radius: clamp(0.75rem, 20 * var(--unit), 1.25rem); /* 20 */
     background: var(--color-white);
   }
 
@@ -167,7 +167,7 @@ const framed = layout === 'tiles';
     gap: calc(48 * var(--dpx));
     min-height: calc(295 * var(--dpx));
     padding: calc(40 * var(--dpx)) calc(40 * var(--dpx)) calc(32 * var(--dpx));
-    border-radius: clamp(1rem, 1.56vw, 1.875rem); /* 30 */
+    border-radius: clamp(1rem, 30 * var(--unit), 1.875rem); /* 30 */
     background: var(--color-light);
     box-shadow: calc(16 * var(--dpx)) calc(21 * var(--dpx)) 0 var(--color-yellow);
     text-align: center;
@@ -191,7 +191,7 @@ const framed = layout === 'tiles';
     font-size: var(--fs-sm);
   }
 
-  @media (max-width: 1099px) {
+  @media (max-width: 899px) {
     [data-layout='tiles'] .steps__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;

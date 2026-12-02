@@ -67,7 +67,7 @@ const id = getYouTubeId(url);
     /* 16:9 unless the parent sets --video-ratio (a wider box shows side bars once playing). */
     aspect-ratio: var(--video-ratio, 16 / 9);
     overflow: hidden;
-    border-radius: clamp(0.75rem, 1.3vw, 1.5625rem); /* 25 */
+    border-radius: clamp(0.75rem, 25 * var(--unit), 1.5625rem); /* 25 */
     background: var(--color-white);
   }
 
@@ -95,7 +95,7 @@ const id = getYouTubeId(url);
 
   .video__play {
     position: relative;
-    width: clamp(4rem, 7vw, 8.5rem);
+    width: clamp(4rem, 134 * var(--unit), 8.5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--color-yellow);
