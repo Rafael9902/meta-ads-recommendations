@@ -26,7 +26,7 @@ import { getModule, moduleHref } from '@/data/modules';
         src={restaurant}
         alt="Interior de un restaurante con mesas de madera, sillas tejidas y lámparas colgantes."
         widths={[480, 800, 1200, 1900]}
-        sizes="(max-width: 899px) 90vw, 45vw"
+        sizes="(max-width: 899px) 90vw, 60vw"
       />
     </div>
   </div>
@@ -37,9 +37,10 @@ import { getModule, moduleHref } from '@/data/modules';
     background: var(--color-yellow);
   }
 
+  /* The text keeps Figma's line breaks on every screen; the photo takes the remaining width. */
   .purpose__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) calc(900 * var(--dpx));
+    grid-template-columns: calc(782 * var(--dpx)) minmax(0, 1fr);
     gap: 2.5rem;
     padding-block: calc(120 * var(--dpx)) calc(100 * var(--dpx));
   }
@@ -55,12 +56,11 @@ import { getModule, moduleHref } from '@/data/modules';
   }
 
   .purpose__title {
-    max-width: 733px;
     font-size: clamp(1.875rem, 63 * var(--unit), 3.9375rem); /* 63 */
   }
 
   .purpose__text {
-    max-width: 613px;
+    max-width: calc(613 * var(--dpx));
     font-size: clamp(1.125rem, 34 * var(--unit), 2.125rem); /* 34 */
   }
 
@@ -103,7 +103,7 @@ import { getModule, moduleHref } from '@/data/modules';
 
   .purpose__image {
     width: 100%;
-    aspect-ratio: 872 / 817;
+    height: calc(817 * var(--dpx));
     object-fit: cover;
     border-radius: var(--radius-xl);
   }
@@ -119,7 +119,12 @@ import { getModule, moduleHref } from '@/data/modules';
       justify-content: flex-start;
     }
 
+    .purpose__text {
+      max-width: none;
+    }
+
     .purpose__image {
+      height: auto;
       aspect-ratio: 3 / 2;
     }
 

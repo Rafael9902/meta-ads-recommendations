@@ -53,7 +53,7 @@ const headingId = `${slugify(title)}-title`;
 
   .comparison__table {
     width: 100%;
-    max-width: calc(1662 * var(--dpx));
+    max-width: 94.8%; /* 1662 of the 1754px content width */
     margin: calc(50 * var(--dpx)) auto 0;
     border-collapse: separate;
     border-spacing: 0 calc(8 * var(--dpx));
@@ -103,6 +103,7 @@ const headingId = `${slugify(title)}-title`;
     }
 
     .comparison__table {
+      max-width: none;
       margin-top: 1.5rem;
     }
   }

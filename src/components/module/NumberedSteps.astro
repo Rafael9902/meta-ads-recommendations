@@ -158,7 +158,8 @@ const framed = layout === 'tiles';
   }
 
   [data-layout='cards'] .step {
-    flex: 0 1 calc(389 * var(--dpx));
+    /* Always four per row. */
+    flex: 0 1 calc((100% - 3 * 47 * var(--dpx)) / 4 - 14 * var(--dpx));
   }
 
   [data-layout='cards'] .step__body {

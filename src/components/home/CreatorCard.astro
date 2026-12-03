@@ -62,7 +62,7 @@ const { creator } = Astro.props;
   }
 
   .creator__role {
-    max-width: 438px;
+    max-width: calc(438 * var(--dpx));
     margin-top: calc(14 * var(--dpx));
     font-size: var(--fs-md);
   }
@@ -74,6 +74,12 @@ const { creator } = Astro.props;
     margin-top: auto;
     padding-top: 1rem;
     padding-bottom: calc(21 * var(--dpx));
+  }
+
+  @media (max-width: 899px) {
+    .creator__role {
+      max-width: 438px;
+    }
   }
 
   /* Phones: one centered column (photo, name, role, social links). */

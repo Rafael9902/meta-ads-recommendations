@@ -67,7 +67,8 @@ const items: ChecklistItem[] = content.items.map((item) =>
   }
 
   .checklist__inner {
-    max-width: calc(1328 * var(--dpx) + 44 * var(--dpx));
+    /* 1372 of the 1754px content width, also when the height sets the scale. */
+    max-width: 78.2%;
     /* Boxes start at x=127 on the 1920px artboard (container gutter is 83). */
     padding-left: calc(44 * var(--dpx));
   }
@@ -194,6 +195,7 @@ const items: ChecklistItem[] = content.items.map((item) =>
     .checklist__inner,
     .checklist__title,
     .checklist__intro {
+      max-width: none;
       padding-left: 0;
     }
 
