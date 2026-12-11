@@ -4,10 +4,12 @@ compatibility_date = "2026-12-01"
 # Tiny script that only redirects www → canonical domain; see worker/index.ts.
 main = "worker/index.ts"
 
-routes = [
-  { pattern = "guia-recomendaciones-restaurantes.com", custom_domain = true },
-  { pattern = "www.guia-recomendaciones-restaurantes.com", custom_domain = true },
-]
+# No custom domains: the site is served by GitHub Pages (see .github/workflows/pages.yml)
+# because some Colombian ISPs block this zone's Cloudflare IPs. To move back, re-add:
+# routes = [
+#   { pattern = "guia-recomendaciones-restaurantes.com", custom_domain = true },
+#   { pattern = "www.guia-recomendaciones-restaurantes.com", custom_domain = true },
+# ]
 
 [assets]
 directory = "./dist"
