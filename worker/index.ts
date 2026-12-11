@@ -3,7 +3,7 @@
  * It only normalizes the address — https and no "www" — with a 301 redirect;
  * everything else is served from the static assets.
  */
-const CANONICAL_HOST = 'recomendaciones-meta-ads.com';
+const CANONICAL_HOST = 'guia-recomendaciones-restaurantes.com';
 
 interface Env {
   /** Static assets binding configured in wrangler.toml. */

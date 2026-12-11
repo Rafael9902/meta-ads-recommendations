@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE_URL = 'https://recomendaciones-meta-ads.com';
+const SITE_URL = 'https://guia-recomendaciones-restaurantes.com';
 
 export default defineConfig({
   site: SITE_URL,

@@ -34,14 +34,14 @@ To edit text, change the files in `src/data/` — components only receive data t
 
 ## Hosting
 
-The site is served by Cloudflare (Workers with static assets) at <https://recomendaciones-meta-ads.com>.
+The site is served by Cloudflare (Workers with static assets) at <https://guia-recomendaciones-restaurantes.com>.
 
 **Every push to `main` deploys automatically** (Cloudflare Workers Builds, connected to this GitHub
 repo, with build cache enabled): Cloudflare runs `pnpm build` and then `npx wrangler deploy`.
 Builds, logs and rollbacks are in the Cloudflare dashboard under Workers & Pages →
 `recomendaciones-meta-ads` → Deployments.
 
-- `wrangler.toml` — project name, custom domains (`recomendaciones-meta-ads.com` and `www`) and asset settings.
-- `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://recomendaciones-meta-ads.com`.
+- `wrangler.toml` — project name, custom domains (`guia-recomendaciones-restaurantes.com` and `www`) and asset settings.
+- `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://guia-recomendaciones-restaurantes.com`.
 - `public/_headers` — security headers, HSTS and long-term caching for `/_astro/*`.
 - Unknown URLs are answered with `src/pages/404.astro`.

@@ -5,8 +5,8 @@ compatibility_date = "2026-12-01"
 main = "worker/index.ts"
 
 routes = [
-  { pattern = "recomendaciones-meta-ads.com", custom_domain = true },
-  { pattern = "www.recomendaciones-meta-ads.com", custom_domain = true },
+  { pattern = "guia-recomendaciones-restaurantes.com", custom_domain = true },
+  { pattern = "www.guia-recomendaciones-restaurantes.com", custom_domain = true },
 ]
 
 [assets]
