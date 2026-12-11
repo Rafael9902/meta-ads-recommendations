@@ -39,7 +39,7 @@ The site is served by Cloudflare (Workers with static assets) at <https://guia-r
 **Every push to `main` deploys automatically** (Cloudflare Workers Builds, connected to this GitHub
 repo, with build cache enabled): Cloudflare runs `pnpm build` and then `npx wrangler deploy`.
 Builds, logs and rollbacks are in the Cloudflare dashboard under Workers & Pages →
-`recomendaciones-meta-ads` → Deployments.
+`guia-recomendaciones-restaurantes` → Deployments.
 
 - `wrangler.toml` — project name, custom domains (`guia-recomendaciones-restaurantes.com` and `www`) and asset settings.
 - `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://guia-recomendaciones-restaurantes.com`.

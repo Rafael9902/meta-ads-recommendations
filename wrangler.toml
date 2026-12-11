@@ -1,5 +1,5 @@
 # Cloudflare Worker + static assets for the site (deploy with `pnpm run deploy`).
-name = "recomendaciones-meta-ads"
+name = "guia-recomendaciones-restaurantes"
 compatibility_date = "2026-12-01"
 # Tiny script that only redirects www → canonical domain; see worker/index.ts.
 main = "worker/index.ts"
