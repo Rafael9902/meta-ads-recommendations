@@ -34,14 +34,17 @@ To edit text, change the files in `src/data/` — components only receive data t
 
 ## Hosting
 
-The site is served by Cloudflare (Workers with static assets) at <https://guia-recomendaciones-restaurantes.com>.
+The site is served by **GitHub Pages** at <https://guia-recomendaciones-restaurantes.com>.
 
-**Every push to `main` deploys automatically** (Cloudflare Workers Builds, connected to this GitHub
-repo, with build cache enabled): Cloudflare runs `pnpm build` and then `npx wrangler deploy`.
-Builds, logs and rollbacks are in the Cloudflare dashboard under Workers & Pages →
-`guia-recomendaciones-restaurantes` → Deployments.
+**Every push to `main` deploys automatically**: `.github/workflows/pages.yml` runs `pnpm build`
+and publishes `dist/` to GitHub Pages (see the repo's Actions tab). GitHub handles HTTPS and the
+`www` → apex redirect.
 
-- `wrangler.toml` — project name, custom domains (`guia-recomendaciones-restaurantes.com` and `www`) and asset settings.
-- `worker/index.ts` — tiny script that redirects `http://` and `www.` to `https://guia-recomendaciones-restaurantes.com`.
-- `public/_headers` — security headers, HSTS and long-term caching for `/_astro/*`.
+- The domain is registered at Cloudflare. Its DNS has 4 `A` records (`185.199.108–111.153`) and a
+  `www` CNAME to `rafael9902.github.io`, all **DNS only** (grey cloud).
+- `public/CNAME` — the custom domain for GitHub Pages.
+- Why not Cloudflare: some Colombian ISPs block the shared Cloudflare IPs assigned to this domain,
+  so the site was unreachable there. The Cloudflare Worker (`wrangler.toml`, `worker/index.ts`,
+  `public/_headers`) still builds but has no custom domain; re-add the routes in `wrangler.toml`
+  and switch the DNS back to move the site to Cloudflare again.
 - Unknown URLs are answered with `src/pages/404.astro`.
